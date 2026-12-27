@@ -1,0 +1,396 @@
+{
+  "split_strategy": "Chronological Holdout: Train 2023-2024, Test 2025",
+  "credit_train_n": 28755,
+  "credit_test_n": 18281,
+  "fraud_train_n": 138433,
+  "fraud_test_n": 81567,
+  "models": [
+    {
+      "task_type": "Credit Default",
+      "model_name": "Dummy Baseline",
+      "dataset_split": "2025_Holdout",
+      "precision": 0.0587,
+      "recall": 0.0943,
+      "f1": 0.0724,
+      "roc_auc": 0.5075,
+      "pr_auc": 0.0507,
+      "brier_score": 0.1206,
+      "tp": 86,
+      "fp": 1379,
+      "tn": 15990,
+      "fn": 826
+    },
+    {
+      "task_type": "Credit Default",
+      "model_name": "Logistic Regression",
+      "dataset_split": "2025_Holdout",
+      "precision": 0.1475,
+      "recall": 0.5077,
+      "f1": 0.2286,
+      "roc_auc": 0.7694,
+      "pr_auc": 0.1586,
+      "brier_score": 0.2038,
+      "tp": 463,
+      "fp": 2676,
+      "tn": 14693,
+      "fn": 449
+    },
+    {
+      "task_type": "Credit Default",
+      "model_name": "Random Forest",
+      "dataset_split": "2025_Holdout",
+      "precision": 0.1773,
+      "recall": 0.3311,
+      "f1": 0.231,
+      "roc_auc": 0.7591,
+      "pr_auc": 0.1502,
+      "brier_score": 0.1696,
+      "tp": 302,
+      "fp": 1401,
+      "tn": 15968,
+      "fn": 610
+    },
+    {
+      "task_type": "Credit Default",
+      "model_name": "XGBoost (Weighted)",
+      "dataset_split": "2025_Holdout",
+      "precision": 0.1601,
+      "recall": 0.4309,
+      "f1": 0.2335,
+      "roc_auc": 0.763,
+      "pr_auc": 0.1534,
+      "brier_score": 0.1824,
+      "tp": 393,
+      "fp": 2061,
+      "tn": 15308,
+      "fn": 519
+    },
+    {
+      "task_type": "Credit Default",
+      "model_name": "XGBoost (Calibrated)",
+      "dataset_split": "2025_Holdout",
+      "precision": 0.1601,
+      "recall": 0.4309,
+      "f1": 0.2335,
+      "roc_auc": 0.763,
+      "pr_auc": 0.1534,
+      "brier_score": 0.0483,
+      "tp": 393,
+      "fp": 2061,
+      "tn": 15308,
+      "fn": 519
+    },
+    {
+      "task_type": "Fraud Detection",
+      "model_name": "Dummy Baseline",
+      "dataset_split": "2025_Holdout",
+      "precision": 0.0214,
+      "recall": 0.021,
+      "f1": 0.0212,
+      "roc_auc": 0.502,
+      "pr_auc": 0.0176,
+      "brier_score": 0.0339,
+      "tp": 30,
+      "fp": 1372,
+      "tn": 78769,
+      "fn": 1396
+    },
+    {
+      "task_type": "Fraud Detection",
+      "model_name": "Logistic Regression",
+      "dataset_split": "2025_Holdout",
+      "precision": 0.8224,
+      "recall": 0.7209,
+      "f1": 0.7683,
+      "roc_auc": 0.9892,
+      "pr_auc": 0.8292,
+      "brier_score": 0.0342,
+      "tp": 1028,
+      "fp": 222,
+      "tn": 79919,
+      "fn": 398
+    },
+    {
+      "task_type": "Fraud Detection",
+      "model_name": "Random Forest",
+      "dataset_split": "2025_Holdout",
+      "precision": 0.7991,
+      "recall": 0.7279,
+      "f1": 0.7618,
+      "roc_auc": 0.9923,
+      "pr_auc": 0.8347,
+      "brier_score": 0.0243,
+      "tp": 1038,
+      "fp": 261,
+      "tn": 79880,
+      "fn": 388
+    },
+    {
+      "task_type": "Fraud Detection",
+      "model_name": "XGBoost (Imbalanced)",
+      "dataset_split": "2025_Holdout",
+      "precision": 0.8192,
+      "recall": 0.8008,
+      "f1": 0.8099,
+      "roc_auc": 0.9947,
+      "pr_auc": 0.8864,
+      "brier_score": 0.0224,
+      "tp": 1142,
+      "fp": 252,
+      "tn": 79889,
+      "fn": 284
+    },
+    {
+      "task_type": "Fraud Detection",
+      "model_name": "Isolation Forest (Unsupervised)",
+      "dataset_split": "2025_Holdout",
+      "precision": 0.4635,
+      "recall": 0.4944,
+      "f1": 0.4785,
+      "roc_auc": 0.9398,
+      "pr_auc": 0.4605,
+      "brier_score": 0.0293,
+      "tp": 705,
+      "fp": 816,
+      "tn": 79325,
+      "fn": 721
+    }
+  ],
+  "top_shap_features": [
+    {
+      "feature_name": "credit_score_at_orig",
+      "mean_abs_shap": 0.6710000038146973,
+      "mean_shap_default": 0.3152500092983246,
+      "direction_hint": "Increases Default Risk",
+      "rank_order": 1
+    },
+    {
+      "feature_name": "interest_rate",
+      "mean_abs_shap": 0.3968699872493744,
+      "mean_shap_default": 0.05009999871253967,
+      "direction_hint": "Increases Default Risk",
+      "rank_order": 2
+    },
+    {
+      "feature_name": "dti_ratio",
+      "mean_abs_shap": 0.32315000891685486,
+      "mean_shap_default": 0.028459999710321426,
+      "direction_hint": "Increases Default Risk",
+      "rank_order": 3
+    },
+    {
+      "feature_name": "employment_years",
+      "mean_abs_shap": 0.12487000226974487,
+      "mean_shap_default": -0.0009500000160187483,
+      "direction_hint": "Mixed / Minor",
+      "rank_order": 4
+    },
+    {
+      "feature_name": "ltv_ratio",
+      "mean_abs_shap": 0.07109999656677246,
+      "mean_shap_default": -0.027140000835061073,
+      "direction_hint": "Decreases Default Risk",
+      "rank_order": 5
+    },
+    {
+      "feature_name": "annual_income",
+      "mean_abs_shap": 0.051339998841285706,
+      "mean_shap_default": -0.004209999926388264,
+      "direction_hint": "Mixed / Minor",
+      "rank_order": 6
+    },
+    {
+      "feature_name": "unemployment_rate_pct",
+      "mean_abs_shap": 0.04374999925494194,
+      "mean_shap_default": -0.007000000216066837,
+      "direction_hint": "Mixed / Minor",
+      "rank_order": 7
+    },
+    {
+      "feature_name": "tenure_months",
+      "mean_abs_shap": 0.04295000061392784,
+      "mean_shap_default": -0.009030000306665897,
+      "direction_hint": "Mixed / Minor",
+      "rank_order": 8
+    },
+    {
+      "feature_name": "loan_amount",
+      "mean_abs_shap": 0.04121999815106392,
+      "mean_shap_default": -0.02053000032901764,
+      "direction_hint": "Decreases Default Risk",
+      "rank_order": 9
+    },
+    {
+      "feature_name": "region_risk_index",
+      "mean_abs_shap": 0.03773999959230423,
+      "mean_shap_default": -0.007000000216066837,
+      "direction_hint": "Mixed / Minor",
+      "rank_order": 10
+    },
+    {
+      "feature_name": "age",
+      "mean_abs_shap": 0.036729998886585236,
+      "mean_shap_default": -0.010119999758899212,
+      "direction_hint": "Decreases Default Risk",
+      "rank_order": 11
+    },
+    {
+      "feature_name": "term_months",
+      "mean_abs_shap": 0.03156999871134758,
+      "mean_shap_default": 0.009410000406205654,
+      "direction_hint": "Mixed / Minor",
+      "rank_order": 12
+    },
+    {
+      "feature_name": "housing_status_Family/Other",
+      "mean_abs_shap": 0.027710000053048134,
+      "mean_shap_default": -0.002319999970495701,
+      "direction_hint": "Mixed / Minor",
+      "rank_order": 13
+    },
+    {
+      "feature_name": "product_name_Auto Loan",
+      "mean_abs_shap": 0.02355000004172325,
+      "mean_shap_default": 0.001769999973475933,
+      "direction_hint": "Mixed / Minor",
+      "rank_order": 14
+    },
+    {
+      "feature_name": "education_level_Bachelor's",
+      "mean_abs_shap": 0.013179999776184559,
+      "mean_shap_default": -0.0008800000068731606,
+      "direction_hint": "Mixed / Minor",
+      "rank_order": 15
+    }
+  ],
+  "fairness_audit": {
+    "gender": {
+      "groups": [
+        {
+          "group": "Female",
+          "n": 8783,
+          "actual_default_rate_pct": 4.91,
+          "avg_pred_pd_pct": 8.08,
+          "high_risk_flag_rate_pct": 23.66,
+          "tpr_recall": 0.58,
+          "fpr": 0.219
+        },
+        {
+          "group": "Male",
+          "n": 9121,
+          "actual_default_rate_pct": 5.11,
+          "avg_pred_pd_pct": 8.0,
+          "high_risk_flag_rate_pct": 22.51,
+          "tpr_recall": 0.603,
+          "fpr": 0.205
+        },
+        {
+          "group": "Non-Binary/Other",
+          "n": 377,
+          "actual_default_rate_pct": 3.98,
+          "avg_pred_pd_pct": 8.15,
+          "high_risk_flag_rate_pct": 22.81,
+          "tpr_recall": 0.733,
+          "fpr": 0.207
+        }
+      ],
+      "disparate_impact_ratio": 0.951,
+      "passes_080_rule": true
+    },
+    "age_band": {
+      "groups": [
+        {
+          "group": "21-29",
+          "n": 3149,
+          "actual_default_rate_pct": 6.38,
+          "avg_pred_pd_pct": 10.07,
+          "high_risk_flag_rate_pct": 29.53,
+          "tpr_recall": 0.677,
+          "fpr": 0.269
+        },
+        {
+          "group": "30-39",
+          "n": 5016,
+          "actual_default_rate_pct": 4.53,
+          "avg_pred_pd_pct": 8.55,
+          "high_risk_flag_rate_pct": 24.74,
+          "tpr_recall": 0.559,
+          "fpr": 0.233
+        },
+        {
+          "group": "40-49",
+          "n": 5449,
+          "actual_default_rate_pct": 5.12,
+          "avg_pred_pd_pct": 7.66,
+          "high_risk_flag_rate_pct": 21.95,
+          "tpr_recall": 0.591,
+          "fpr": 0.199
+        },
+        {
+          "group": "50-59",
+          "n": 3301,
+          "actual_default_rate_pct": 4.45,
+          "avg_pred_pd_pct": 6.98,
+          "high_risk_flag_rate_pct": 19.78,
+          "tpr_recall": 0.592,
+          "fpr": 0.179
+        },
+        {
+          "group": "60+",
+          "n": 1366,
+          "actual_default_rate_pct": 4.25,
+          "avg_pred_pd_pct": 5.61,
+          "high_risk_flag_rate_pct": 14.42,
+          "tpr_recall": 0.466,
+          "fpr": 0.13
+        }
+      ],
+      "disparate_impact_ratio": 0.488,
+      "passes_080_rule": false
+    }
+  },
+  "calibration": {
+    "raw_pred": [
+      0.0593,
+      0.1394,
+      0.2197,
+      0.3072,
+      0.4018,
+      0.5038,
+      0.6125,
+      0.7476
+    ],
+    "raw_true": [
+      0.0079,
+      0.0136,
+      0.0162,
+      0.025,
+      0.0381,
+      0.0525,
+      0.0814,
+      0.1646
+    ],
+    "cal_pred": [
+      0.0021,
+      0.0074,
+      0.0157,
+      0.029,
+      0.0504,
+      0.086,
+      0.1486,
+      0.3043
+    ],
+    "cal_true": [
+      0.0079,
+      0.0136,
+      0.0162,
+      0.025,
+      0.0381,
+      0.0525,
+      0.0814,
+      0.1646
+    ],
+    "brier_raw": 0.1824,
+    "brier_cal": 0.0483
+  }
+}

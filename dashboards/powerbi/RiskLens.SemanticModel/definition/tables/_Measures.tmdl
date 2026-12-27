@@ -1,0 +1,518 @@
+table _Measures
+	lineageTag: 71e84e3f-b58d-40a5-adb8-77987ec0f228
+
+	/// Total booked/originated loans.
+	measure 'Total Loans' = COUNTROWS('fact_loans')
+		formatString: #,0
+		displayFolder: 01 Portfolio & Volume
+		lineageTag: 0a2736c3-18f4-4e02-a4a6-b4b3b7fc7c16
+
+	/// Loans not yet paid off.
+	measure 'Active Loans' = CALCULATE(COUNTROWS('fact_loans'), 'fact_loans'[is_paid_off] = 0)
+		formatString: #,0
+		displayFolder: 01 Portfolio & Volume
+		lineageTag: bef22c2e-ce81-4a4c-95e0-caf27caf26b3
+
+	/// Total distinct bank customers.
+	measure 'Total Customers' = DISTINCTCOUNT('dim_customer'[customer_id])
+		formatString: #,0
+		displayFolder: 01 Portfolio & Volume
+		lineageTag: f4c4d7a9-d689-4fb8-a683-a18be1af8d75
+
+	/// Total originated loan principal.
+	measure 'Total Portfolio Value' = SUM('fact_loans'[loan_amount])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 01 Portfolio & Volume
+		lineageTag: a0622c72-0c77-438e-93a0-b5bcd223632d
+
+	/// Current remaining principal balance.
+	measure 'Total Outstanding Balance' = SUM('fact_loans'[outstanding_balance])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 01 Portfolio & Volume
+		lineageTag: 75eaa0ef-6608-4c2e-90a1-f772257d4d05
+
+	/// Cumulative interest earned on loans.
+	measure 'Total Interest Income' = SUM('fact_loans'[interest_paid])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 01 Portfolio & Volume
+		lineageTag: 4b962c22-5ab6-40dd-80c2-adacc649b433
+
+	/// Cumulative loan servicing cost.
+	measure 'Total Servicing Cost' = SUM('fact_loans'[servicing_cost])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 01 Portfolio & Volume
+		lineageTag: 06222827-9d4c-40df-854d-d61b89ce9647
+
+	/// Interest - Servicing - Net Loss - 50% ECL provision.
+	measure 'Total Risk-Adjusted Profit' = SUM('fact_loans'[risk_adjusted_profit])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 01 Portfolio & Volume
+		lineageTag: 9bd26d27-85e2-432e-bb3a-3ed1e81600fb
+
+	/// Mean originated loan amount.
+	measure 'Average Loan Size' = DIVIDE([Total Portfolio Value], [Total Loans], 0)
+		formatString: $#,0;($#,0);$0
+		displayFolder: 01 Portfolio & Volume
+		lineageTag: 7f1f26bb-d5ec-40c2-8b4f-71aa8e93c3e4
+
+	/// Balance-weighted average interest rate.
+	measure 'Weighted Avg APR' = DIVIDE(SUMX('fact_loans', 'fact_loans'[loan_amount] * 'fact_loans'[interest_rate]), [Total Portfolio Value], 0)
+		formatString: 0.00%
+		displayFolder: 01 Portfolio & Volume
+		lineageTag: 5c0b8a18-05e6-43a3-80ca-f9babe96ce33
+
+	/// Risk-adjusted profit over originated volume.
+	measure 'RAROC Proxy %' = DIVIDE([Total Risk-Adjusted Profit], [Total Portfolio Value], 0)
+		formatString: 0.00%
+		displayFolder: 01 Portfolio & Volume
+		lineageTag: 16ee96ef-c3e6-449b-9a4d-d64aab0472ae
+
+	/// Total submitted loan applications.
+	measure 'Total Applications' = COUNTROWS('fact_loan_applications')
+		formatString: #,0
+		displayFolder: 02 Underwriting
+		lineageTag: d2c6d75e-11c1-487a-b812-b1dcd684091b
+
+	/// Approved loan applications.
+	measure 'Approved Applications' = CALCULATE(COUNTROWS('fact_loan_applications'), 'fact_loan_applications'[is_approved] = 1)
+		formatString: #,0
+		displayFolder: 02 Underwriting
+		lineageTag: 58672a61-dc9b-4264-a39a-a85432084653
+
+	/// Rejected loan applications.
+	measure 'Rejected Applications' = CALCULATE(COUNTROWS('fact_loan_applications'), 'fact_loan_applications'[is_approved] = 0)
+		formatString: #,0
+		displayFolder: 02 Underwriting
+		lineageTag: 07736cdd-a104-448f-a06c-ee49ef754bdd
+
+	/// Share of applications approved.
+	measure 'Approval Rate %' = DIVIDE([Approved Applications], [Total Applications], 0)
+		formatString: 0.00%
+		displayFolder: 02 Underwriting
+		lineageTag: 588c9653-3f07-400e-938b-1d57049dade4
+
+	/// Share of applications rejected.
+	measure 'Rejection Rate %' = DIVIDE([Rejected Applications], [Total Applications], 0)
+		formatString: 0.00%
+		displayFolder: 02 Underwriting
+		lineageTag: 5f8ec185-7e18-4e90-9bd0-bb202ec3442d
+
+	/// Count of defaulted loans.
+	measure 'Defaulted Loans' = CALCULATE(COUNTROWS('fact_loans'), 'fact_loans'[is_default] = 1)
+		formatString: #,0
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 3d80096c-6629-4b51-bc4f-4db1fcad6414
+
+	/// Default count divided by total loans.
+	measure 'Loan Default Rate %' = DIVIDE([Defaulted Loans], [Total Loans], 0)
+		formatString: 0.00%
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 075644a6-986c-40f7-8cdd-31239b119d51
+
+	/// Outstanding balance 90+ DPD or defaulted.
+	measure 'NPL Balance' = CALCULATE(SUM('fact_loans'[outstanding_balance]), 'fact_loans'[is_npl] = 1)
+		formatString: $#,0;($#,0);$0
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: ad4f12d0-8002-4faf-930d-be682aba4983
+
+	/// Regulatory Non-Performing Loan ratio.
+	measure 'NPL Ratio (Balance) %' = DIVIDE([NPL Balance], [Total Outstanding Balance], 0)
+		formatString: 0.00%
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 82d60ede-4979-44f7-8533-bc002e6e8872
+
+	/// Share of loans classified as NPL.
+	measure 'NPL Ratio (Count) %' = DIVIDE(CALCULATE(COUNTROWS('fact_loans'), 'fact_loans'[is_npl] = 1), [Total Loans], 0)
+		formatString: 0.00%
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 3c1b6e2e-a682-46ff-b8b5-199f25000c81
+
+	/// Mean credit score at loan origination.
+	measure 'Avg Credit Score' = AVERAGE('fact_loans'[credit_score_at_orig])
+		formatString: 0.0
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 5bb06dd1-0885-4c6b-a0fe-903e92422455
+
+	/// Average Debt-to-Income ratio.
+	measure 'Avg DTI Ratio %' = AVERAGE('fact_loans'[dti_ratio])
+		formatString: 0.00%
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: c9de928b-8145-47f0-bd4b-3e00aeb02d30
+
+	/// Average Loan-to-Value for secured loans.
+	measure 'Avg LTV (Collateralized) %' = CALCULATE(AVERAGE('fact_loans'[ltv_ratio]), 'fact_loans'[ltv_ratio] > 0)
+		formatString: 0.00%
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 69a62e30-1d25-497a-824d-7ca593621936
+
+	/// Mean Probability of Default.
+	measure 'Avg PD %' = AVERAGE('fact_loans'[pd_estimate])
+		formatString: 0.00%
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: a5d69e8f-99aa-4270-a1c4-0c4d6d4324c6
+
+	/// Mean Loss Given Default.
+	measure 'Avg LGD %' = AVERAGE('fact_loans'[lgd_estimate])
+		formatString: 0.00%
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 9d5532ee-26a4-4de5-8446-a7091eab21fb
+
+	/// Total Exposure at Default.
+	measure 'Total EAD' = SUM('fact_loans'[ead_amount])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 4fa4b1aa-dd74-43a3-ad10-9eb79f924dbb
+
+	/// Baseline IFRS 9 ECL = SUM(PD * LGD * EAD).
+	measure 'Expected Credit Loss (ECL)' = SUM('fact_loans'[expected_credit_loss])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 3d4e65f8-1e2e-4ff2-b943-946cd15f5e3e
+
+	/// Total gross charge-off amount.
+	measure 'Gross Charge-Offs' = SUM('fact_loans'[gross_charge_off])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 62135a62-38ab-46fd-b680-5ff13531d71b
+
+	/// Gross charge-offs minus recoveries.
+	measure 'Total Net Credit Loss' = SUM('fact_loans'[net_loss])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 84d05261-6b18-4f90-8630-4c30eb09e586
+
+	/// Allowance coverage relative to balance.
+	measure 'ECL Coverage Ratio %' = DIVIDE([Expected Credit Loss (ECL)], [Total Outstanding Balance], 0)
+		formatString: 0.00%
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 27f32753-6d98-4b82-83d6-a357ba1b9bc7
+
+	/// Share of visible filtered portfolio (ALLSELECTED).
+	measure 'Portfolio Share % (All Selected)' = DIVIDE([Total Outstanding Balance], CALCULATE([Total Outstanding Balance], ALLSELECTED('fact_loans')), 0)
+		formatString: 0.00%
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 7df37cf1-f36c-43ee-bdf2-65ae191dce61
+
+	/// Portfolio at Risk >= 30 DPD.
+	measure 'PAR 30+ Balance' = CALCULATE(SUM('fact_loans'[outstanding_balance]), FILTER('fact_loans', 'fact_loans'[days_past_due] >= 30 && 'fact_loans'[is_paid_off] = 0))
+		formatString: $#,0;($#,0);$0
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: b87868cd-e649-4e6d-a5d9-c770cf61a251
+
+	/// PAR 30+ divided by outstanding balance.
+	measure 'PAR 30+ Ratio %' = DIVIDE([PAR 30+ Balance], [Total Outstanding Balance], 0)
+		formatString: 0.00%
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: ed02068c-dd31-4ca4-bbc1-f96056621faa
+
+	/// Active loans 30+ DPD divided by active loans.
+	measure 'Delinquency Rate 30+ (Count) %' = DIVIDE(CALCULATE(COUNTROWS('fact_loans'), 'fact_loans'[days_past_due] >= 30, 'fact_loans'[is_paid_off] = 0), [Active Loans], 0)
+		formatString: 0.00%
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: 50b2328f-d630-41bc-aed8-0a6e5343928a
+
+	/// Severe delinquency 90+ DPD.
+	measure 'PAR 90+ Balance' = CALCULATE(SUM('fact_loans'[outstanding_balance]), 'fact_loans'[days_past_due] >= 90, 'fact_loans'[is_paid_off] = 0)
+		formatString: $#,0;($#,0);$0
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: f3138ced-4b28-4170-bb6d-0b4a0264f607
+
+	/// Total cash recovered on defaulted loans.
+	measure 'Total Recoveries' = SUM('fact_loans'[recovery_amount])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: 145369f2-0dd7-4575-966c-da0e18c669f6
+
+	/// Recoveries divided by gross charge-offs.
+	measure 'Loan Recovery Rate %' = DIVIDE([Total Recoveries], [Gross Charge-Offs], 0)
+		formatString: 0.00%
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: 8e11c1ad-a97b-4544-a076-1f4a672c9378
+
+	/// Total scheduled repayment dollars. Slice dim_date for Loan Origination Date or dim_repayment_date for Repayment Due Date.
+	measure 'Total Scheduled Repayments' = SUM('fact_repayments'[scheduled_amount])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: dbbadca5-4258-4a05-9088-ee0c16de1be1
+
+	/// Total actual collected repayment dollars. Slice dim_date for Loan Origination Date or dim_repayment_date for Repayment Due Date.
+	measure 'Total Collected Repayments' = SUM('fact_repayments'[amount_paid])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: 4d65cdc8-d4b7-4667-a16a-ffedc7a769e3
+
+	/// Actual collected / scheduled.
+	measure 'Collection Efficiency %' = DIVIDE([Total Collected Repayments], [Total Scheduled Repayments], 0)
+		formatString: 0.00%
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: e0da06a0-1271-42ea-9571-e4d37cac1f57
+
+	/// Late payment penalty fees.
+	measure 'Late Fee Revenue' = SUM('fact_repayments'[late_fee])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: 8b1ee61b-d861-4f9f-a9a2-7943cca74677
+
+	/// Total monitored banking transactions.
+	measure 'Total Transactions' = COUNTROWS('fact_transactions')
+		formatString: #,0
+		displayFolder: 05 Fraud & Transactions
+		lineageTag: c53243da-4934-4fc2-8a9f-2dd76be15ee7
+
+	/// Total dollar volume processed.
+	measure 'Transaction Volume' = SUM('fact_transactions'[amount])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 05 Fraud & Transactions
+		lineageTag: 98a05aab-c2fd-47a2-b3bc-0fb20a5f105f
+
+	/// Confirmed fraud-flagged transactions.
+	measure 'Fraudulent Transactions' = CALCULATE(COUNTROWS('fact_transactions'), 'fact_transactions'[is_fraud] = 1)
+		formatString: #,0
+		displayFolder: 05 Fraud & Transactions
+		lineageTag: 0a7d1851-b5b4-4c2c-9cf8-42c1ab64faf7
+
+	/// Share of transactions flagged fraudulent.
+	measure 'Fraud Transaction Rate %' = DIVIDE([Fraudulent Transactions], [Total Transactions], 0)
+		formatString: 0.00%
+		displayFolder: 05 Fraud & Transactions
+		lineageTag: 29fc5615-9387-4a02-af99-a0f5924b0245
+
+	/// Total rule-engine alert queue volume.
+	measure 'Total Fraud Alerts' = COUNTROWS('fact_fraud_alerts')
+		formatString: #,0
+		displayFolder: 05 Fraud & Transactions
+		lineageTag: 081bb1c7-4471-4bcb-a1fe-13d54b7336ab
+
+	/// Gross confirmed fraud losses.
+	measure 'Confirmed Fraud Losses' = SUM('fact_fraud_alerts'[confirmed_fraud_loss])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 05 Fraud & Transactions
+		lineageTag: f1e00475-7794-4cfe-8ca4-d330d940c5e5
+
+	/// Fraud losses recovered.
+	measure 'Recovered Fraud Amount' = SUM('fact_fraud_alerts'[recovered_fraud_amount])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 05 Fraud & Transactions
+		lineageTag: 457ab084-6470-4ffa-aed9-e0092bb53854
+
+	/// Confirmed fraud loss minus recoveries.
+	measure 'Net Fraud Losses' = SUM('fact_fraud_alerts'[net_fraud_loss])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 05 Fraud & Transactions
+		lineageTag: 0c9f9fe0-88cb-404a-a601-e4031fe3145d
+
+	/// True positive alerts / total alerts.
+	measure 'Alert Precision %' = DIVIDE(CALCULATE(COUNTROWS('fact_fraud_alerts'), 'fact_fraud_alerts'[is_confirmed_fraud] = 1), [Total Fraud Alerts], 0)
+		formatString: 0.00%
+		displayFolder: 05 Fraud & Transactions
+		lineageTag: e19b97cc-af9d-48b1-8463-cfd2e0ccd7c5
+
+	/// Prior year originated portfolio.
+	measure 'Portfolio PY' = CALCULATE([Total Portfolio Value], SAMEPERIODLASTYEAR('dim_date'[full_date]))
+		formatString: $#,0;($#,0);$0
+		displayFolder: 06 Time Intelligence
+		lineageTag: 14033a01-eae9-4806-9ed8-cba9af286945
+
+	/// Year-over-year origination growth.
+	measure 'Portfolio YoY Growth %' = VAR _py = [Portfolio PY] RETURN IF(ISBLANK(_py) || _py = 0, BLANK(), DIVIDE([Total Portfolio Value] - _py, _py))
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 06 Time Intelligence
+		lineageTag: 55058e4a-7143-4c96-a2d3-1aea01dd6ef9
+
+	/// Prior month originated portfolio.
+	measure 'Portfolio PM' = CALCULATE([Total Portfolio Value], PREVIOUSMONTH('dim_date'[full_date]))
+		formatString: $#,0;($#,0);$0
+		displayFolder: 06 Time Intelligence
+		lineageTag: 25d3d8e6-b4af-4b5b-8779-962a5b375526
+
+	/// Month-over-month origination growth.
+	measure 'Portfolio MoM Growth %' = DIVIDE([Total Portfolio Value] - [Portfolio PM], [Portfolio PM], 0)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 06 Time Intelligence
+		lineageTag: 9ba07b57-7de0-442a-9e7a-04064187a01a
+
+	/// Year-to-date originated portfolio.
+	measure 'Portfolio YTD' = TOTALYTD([Total Portfolio Value], 'dim_date'[full_date])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 06 Time Intelligence
+		lineageTag: ff99fee2-bee5-4239-8154-600b39f8f2bd
+
+	/// Trailing 3-month cumulative ECL.
+	measure 'ECL Rolling 3M' = CALCULATE([Expected Credit Loss (ECL)], DATESINPERIOD('dim_date'[full_date], MAX('dim_date'[full_date]), -3, MONTH))
+		formatString: $#,0;($#,0);$0
+		displayFolder: 06 Time Intelligence
+		lineageTag: cbc54cb0-4229-4aa4-9337-0923de34fbe9
+
+	/// Calibrated XGBoost predicted PD.
+	measure 'ML Predicted Avg PD %' = AVERAGE('fact_risk_predictions'[pred_pd_calibrated])
+		formatString: 0.00%
+		displayFolder: 07 Predictive ML
+		lineageTag: 5bc09cdd-956f-4e12-b3ce-9d492c4a12d4
+
+	/// Expected credit loss using ML calibrated PD.
+	measure 'ML Predicted ECL' = SUM('fact_risk_predictions'[expected_loss_ml])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 07 Predictive ML
+		lineageTag: 6b36a297-418b-48d0-a399-a052688a7683
+
+	/// Loans >= 15% calibrated PD.
+	measure 'High-Risk ML Flagged Loans' = CALCULATE(COUNTROWS('fact_risk_predictions'), 'fact_risk_predictions'[predicted_default_flag] = 1)
+		formatString: #,0
+		displayFolder: 07 Predictive ML
+		lineageTag: d1ebb749-a45d-49fd-ba48-57357b320a55
+
+	/// Context-aware page header title.
+	measure 'Dynamic Title - Executive' = "RiskLens Executive Overview | " & IF(HASONEVALUE('dim_branch'[region]), SELECTEDVALUE('dim_branch'[region]), "All 6 Regions") & " | Balance: " & FORMAT([Total Outstanding Balance], "$#,0,,""M""")
+		displayFolder: 07 Predictive ML
+		lineageTag: df04c236-d9b8-4b4b-b11c-f5b5a5da1617
+
+	/// What-if ECL applying PD, LGD & recovery shocks.
+	measure 'Stressed ECL' = SUMX(FILTER('fact_loans', 'fact_loans'[is_paid_off] = 0), MIN(0.99, 'fact_loans'[pd_estimate] * 'Param_PD_Multiplier'[PD Multiplier Value]) * MIN(0.98, MAX(0.05, 1 - (1 - 'fact_loans'[lgd_estimate]) * 'Param_Recovery_Multiplier'[Recovery Multiplier Value] + 'Param_LGD_Delta'[LGD Delta Value])) * 'fact_loans'[ead_amount])
+		formatString: $#,0;($#,0);$0
+		displayFolder: 08 Stress Testing
+		lineageTag: 7a8e3450-42cd-43f8-af84-497735ae5dbb
+
+	/// Incremental ECL impact vs baseline.
+	measure 'Stressed ECL Delta' = VAR _d = [Stressed ECL] - [Baseline Active ECL] RETURN IF(ABS(_d) < 1, 0, _d)
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: 08 Stress Testing
+		lineageTag: 6d45b485-32eb-4a88-9851-483355231157
+
+	/// Percentage ECL increase under stress.
+	measure 'Stressed ECL Uplift %' = VAR _p = DIVIDE([Stressed ECL Delta], [Baseline Active ECL], 0) RETURN IF(ABS(_p) < 0.00005, 0, _p)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 08 Stress Testing
+		lineageTag: b84e1e82-43ad-42aa-bdb3-672bfc3902b9
+
+	/// Annualized NII impact of interest rate shock.
+	measure 'Rate Shock Interest Delta' = SUMX(FILTER('fact_loans', 'fact_loans'[is_paid_off] = 0), 'fact_loans'[outstanding_balance] * ('Param_Rate_Shock_bps'[Rate Shock bps Value] / 10000))
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: 08 Stress Testing
+		lineageTag: 1625d5fa-caed-4179-aa97-7ba1f1311eab
+
+	/// Projected profit under combined rate & credit stress.
+	measure 'Stressed Risk-Adjusted Profit' = [Total Risk-Adjusted Profit] + [Rate Shock Interest Delta] - [Stressed ECL Delta]
+		formatString: $#,0;($#,0);$0
+		displayFolder: 08 Stress Testing
+		lineageTag: 2c96e65d-cc85-4ba8-b1a5-dda2c209ae5f
+
+	/// Total repayment dollars using explicit ALL(dim_date) so origination-date slicers never hide scheduled installments when analyzing dim_repayment_date.
+	measure 'Scheduled Repayments (By Due Date)' = CALCULATE([Total Scheduled Repayments], REMOVEFILTERS('dim_date'))
+		formatString: $#,0;($#,0);$0
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: bf2d79cc-c1f6-4e28-9432-f9f554f81232
+
+	/// Actual collected repayment dollars sliced purely by dim_repayment_date (removes origination-date filter while keeping product/branch/customer filters).
+	measure 'Collected Repayments (By Due Date)' = CALCULATE([Total Collected Repayments], REMOVEFILTERS('dim_date'))
+		formatString: $#,0;($#,0);$0
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: 1ab849f4-029c-4d66-b7a3-76dc05cc0bc5
+
+	/// Collection efficiency evaluated purely by Repayment Due Date (dim_repayment_date).
+	measure 'Collection Efficiency % (By Due Date)' = DIVIDE([Collected Repayments (By Due Date)], [Scheduled Repayments (By Due Date)], 0)
+		formatString: 0.00%
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: a5e9fa15-6c41-4ef8-9193-d532b96e1837
+
+	/// Baseline ECL across active (unpaid) loans.
+	measure 'Baseline Active ECL' = CALCULATE([Expected Credit Loss (ECL)], 'fact_loans'[is_paid_off] = 0)
+		formatString: $#,0;($#,0);$0
+		displayFolder: 08 Stress Testing
+		lineageTag: eb873021-8192-4546-8582-d7d83c57d243
+
+	/// Channel share of visible loan applications.
+	measure 'Application Share %' = DIVIDE([Total Applications], CALCULATE([Total Applications], ALLSELECTED('fact_loan_applications')), 0)
+		formatString: 0.00%
+		displayFolder: 02 Underwriting
+		lineageTag: 43aa8765-dd81-4329-aca0-14b5c9bdb638
+
+	/// On-schedule repayment efficiency excluding lump-sum post-default recoveries (96.97% portfolio baseline).
+	measure 'Regular Collection Efficiency %' = DIVIDE(CALCULATE(SUM('fact_repayments'[amount_paid]), 'fact_repayments'[is_recovery_event] = 0), CALCULATE(SUM('fact_repayments'[scheduled_amount]), 'fact_repayments'[is_recovery_event] = 0), 0)
+		formatString: 0.00%
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: ee02ddbf-c2f2-4627-beeb-52d3df81a411
+
+	/// Lump-sum post-default recovery cash recorded on final installment rows.
+	measure 'Recovery Cash Collected' = CALCULATE(SUM('fact_repayments'[amount_paid]), 'fact_repayments'[is_recovery_event] = 1)
+		formatString: $#,0;($#,0);$0
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: 21668263-bae9-4c52-b8f1-200c9fcd79a7
+
+	/// Maximum Days Past Due across filtered loans.
+	measure 'Max Days Past Due' = MAX('fact_loans'[days_past_due])
+		formatString: #,0
+		displayFolder: 04 Delinquency & Recovery
+		lineageTag: 836c537d-932d-4d5a-8879-24479e521ec4
+
+	/// Mean absolute exact TreeSHAP impact on default log-odds (2025 holdout).
+	measure 'SHAP Mean |Impact|' = AVERAGE('fact_shap_summary'[mean_abs_shap])
+		formatString: 0.0000
+		displayFolder: 07 Predictive ML
+		lineageTag: 2c525293-6e90-42b5-b343-827bf2eb48c2
+
+	/// Mean signed TreeSHAP value among defaulted loans.
+	measure 'SHAP Mean Directional (Defaults)' = AVERAGE('fact_shap_summary'[mean_shap_default])
+		formatString: +0.0000;-0.0000;0.0000
+		displayFolder: 07 Predictive ML
+		lineageTag: ff436766-8d13-470d-a184-520160269ac9
+
+	/// Historical monthly originated-cohort ECL (2023-2025).
+	measure 'Forecast ECL (Actual)' = CALCULATE(SUM('fact_loss_forecast'[expected_loss_usd]), 'fact_loss_forecast'[series_type] = "Actual")
+		formatString: $#,0;($#,0);$0
+		displayFolder: 07 Predictive ML
+		lineageTag: 96bf1414-421d-4b5e-a1fd-c17eefc08b6b
+
+	/// Projected 2026 monthly ECL (OLS trend + Fourier seasonality).
+	measure 'Forecast ECL (Projected 2026)' = CALCULATE(SUM('fact_loss_forecast'[expected_loss_usd]), 'fact_loss_forecast'[series_type] = "Forecast")
+		formatString: $#,0;($#,0);$0
+		displayFolder: 07 Predictive ML
+		lineageTag: 29138a42-d5c1-41c1-9cb7-b5304c4f8691
+
+	/// Lower 95% prediction interval bound (2026 forecast).
+	measure 'Forecast ECL Lower 95% CI' = CALCULATE(SUM('fact_loss_forecast'[lower_ci_95]), 'fact_loss_forecast'[series_type] = "Forecast")
+		formatString: $#,0;($#,0);$0
+		displayFolder: 07 Predictive ML
+		lineageTag: 26dba1b5-72d7-49df-a19a-aed70168a4b7
+
+	/// Upper 95% prediction interval bound (2026 forecast).
+	measure 'Forecast ECL Upper 95% CI' = CALCULATE(SUM('fact_loss_forecast'[upper_ci_95]), 'fact_loss_forecast'[series_type] = "Forecast")
+		formatString: $#,0;($#,0);$0
+		displayFolder: 07 Predictive ML
+		lineageTag: 71c44105-005f-4868-802a-4a93d841c596
+
+	/// Heatmap bg color: <5% Teal, 5-8% Amber, >=8% Red.
+	measure 'Risk Default Color' = SWITCH(TRUE(), ISBLANK([Loan Default Rate %]), "#FFFFFF", [Loan Default Rate %] >= 0.08, "#FEE2E2", [Loan Default Rate %] >= 0.05, "#FEF3C7", "#CCFBF1")
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 25c33488-3287-440d-8d01-6131ffe762f0
+
+	/// Clear header preventing unfiltered confusion on Borrower 360.
+	measure 'Dynamic Title - Borrower 360' = "Borrower 360 | " & IF(HASONEVALUE('dim_customer'[customer_id]), "Customer: " & SELECTEDVALUE('dim_customer'[customer_id]), "Portfolio View — Right-click a Borrower on Page 3 to Drill Through")
+		displayFolder: 07 Predictive ML
+		lineageTag: a4854e8e-0112-490d-bd2b-4236ae374edf
+
+	/// Teal=Improved, Slate=Unchanged, Red=Deteriorated.
+	measure 'Migration Status Color' = SWITCH(TRUE(), SELECTEDVALUE('fact_credit_score_history'[prior_risk_tier]) = SELECTEDVALUE('fact_credit_score_history'[current_risk_tier]), "#E2E8F0", MAX('fact_credit_score_history'[current_risk_tier_sort]) < MAX('fact_credit_score_history'[prior_risk_tier_sort]), "#CCFBF1", MAX('fact_credit_score_history'[current_risk_tier_sort]) > MAX('fact_credit_score_history'[prior_risk_tier_sort]), "#FEE2E2", "#FFFFFF")
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 05a97537-4fe2-46fa-b5d8-c60362ea7ff7
+
+	/// Accessible severity font/bar color.
+	measure 'Severity Color' = SWITCH(SELECTEDVALUE('fact_fraud_alerts'[severity]), "Critical", "#DC2626", "High", "#D97706", "Medium", "#0D9488", "#475569")
+		displayFolder: 05 Fraud & Transactions
+		lineageTag: 188de9ee-47c0-44d3-a7ec-a33e5e67b7b9
+
+	/// Risk heatmap background fill (<5% teal, 5-8% amber, >=8% red).
+	measure 'Default Rate Severity Color' = SWITCH(TRUE(), ISBLANK([Loan Default Rate %]), "#FFFFFF", [Loan Default Rate %] >= 0.08, "#FEE2E2", [Loan Default Rate %] >= 0.05, "#FEF3C7", "#CCFBF1")
+		displayFolder: 03 Credit Risk & ECL
+		lineageTag: 309d8066-ad7c-4126-8374-1780b211bc97
+
+	column _Anchor
+		dataType: int64
+		isHidden
+		lineageTag: 9753fb68-b555-44d5-be8b-ff6d4fd79e03
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = {1}
+

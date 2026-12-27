@@ -1,0 +1,95 @@
+table fact_model_metrics
+	lineageTag: 97d3ede5-a898-498c-84f7-072f3a2ea382
+
+	column task_type
+		dataType: string
+		lineageTag: f8421158-6187-458e-8b8d-9fb9bdcb9431
+		summarizeBy: none
+		sourceColumn: task_type
+
+	column model_name
+		dataType: string
+		lineageTag: 89c58f5b-bddf-4dee-a292-102ae22032c3
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column dataset_split
+		dataType: string
+		lineageTag: 7eb7fbc4-792a-49d7-a47f-dee10f9b7264
+		summarizeBy: none
+		sourceColumn: dataset_split
+
+	column precision_val
+		dataType: double
+		lineageTag: 32a6f65a-ee6e-4d23-8e6d-c59298e9f83f
+		summarizeBy: sum
+		sourceColumn: precision_val
+
+	column recall_val
+		dataType: double
+		lineageTag: 79c0ebe8-d330-4ba0-afc4-196686e27676
+		summarizeBy: sum
+		sourceColumn: recall_val
+
+	column f1_val
+		dataType: double
+		lineageTag: ebe1f529-61c1-4025-a6f2-5149f14c2e06
+		summarizeBy: sum
+		sourceColumn: f1_val
+
+	column roc_auc
+		dataType: double
+		lineageTag: d9aec444-8758-4bf1-b1a7-20da00475c57
+		summarizeBy: sum
+		sourceColumn: roc_auc
+
+	column pr_auc
+		dataType: double
+		lineageTag: 5d9e2495-824e-4ab5-aecc-81f5f097c7fa
+		summarizeBy: sum
+		sourceColumn: pr_auc
+
+	column brier_score
+		dataType: double
+		lineageTag: 0518ba89-70e0-4ebb-8f7a-4796e9bb6968
+		summarizeBy: sum
+		sourceColumn: brier_score
+
+	column tp
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6425427b-c187-4275-93d0-8ad01901e799
+		summarizeBy: sum
+		sourceColumn: tp
+
+	column fp
+		dataType: int64
+		formatString: #,0
+		lineageTag: aa3dd5c9-2d47-4e99-b5c6-9786d78e18d3
+		summarizeBy: sum
+		sourceColumn: fp
+
+	column tn
+		dataType: int64
+		formatString: #,0
+		lineageTag: 18e87dce-d620-4f7c-8fda-805687269b0f
+		summarizeBy: sum
+		sourceColumn: tn
+
+	column fn
+		dataType: int64
+		formatString: #,0
+		lineageTag: 121567fa-b3f6-4d0b-ae59-35c05734d00d
+		summarizeBy: sum
+		sourceColumn: fn
+
+	partition fact_model_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/fact_model_metrics.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"task_type", type text}, {"model_name", type text}, {"dataset_split", type text}, {"precision_val", type number}, {"recall_val", type number}, {"f1_val", type number}, {"roc_auc", type number}, {"pr_auc", type number}, {"brier_score", type number}, {"tp", Int64.Type}, {"fp", Int64.Type}, {"tn", Int64.Type}, {"fn", Int64.Type}})
+				in
+				    ChangedType
+

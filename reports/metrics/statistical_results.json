@@ -1,0 +1,349 @@
+{
+  "descriptive_stats": [
+    {
+      "metric": "loan_amount",
+      "count": 47036,
+      "mean": 81345.96,
+      "median": 32800.0,
+      "std": 112567.37,
+      "iqr": 73125.0,
+      "min": 1900.0,
+      "p95": 328800.0,
+      "max": 750000.0,
+      "skew": 2.484,
+      "kurtosis": 6.97
+    },
+    {
+      "metric": "outstanding_balance",
+      "count": 47036,
+      "mean": 67667.8,
+      "median": 20676.54,
+      "std": 109262.9,
+      "iqr": 61018.45,
+      "min": 0.0,
+      "p95": 308281.33,
+      "max": 744724.63,
+      "skew": 2.52,
+      "kurtosis": 7.134
+    },
+    {
+      "metric": "interest_rate",
+      "count": 47036,
+      "mean": 11.39,
+      "median": 9.86,
+      "std": 4.35,
+      "iqr": 7.1,
+      "min": 5.7,
+      "p95": 19.61,
+      "max": 27.44,
+      "skew": 0.746,
+      "kurtosis": -0.509
+    },
+    {
+      "metric": "credit_score_at_orig",
+      "count": 47036,
+      "mean": 697.68,
+      "median": 695.0,
+      "std": 56.93,
+      "iqr": 79.0,
+      "min": 517.0,
+      "p95": 796.0,
+      "max": 850.0,
+      "skew": 0.175,
+      "kurtosis": -0.284
+    },
+    {
+      "metric": "dti_ratio_pct",
+      "count": 47036,
+      "mean": 37.25,
+      "median": 36.36,
+      "std": 12.37,
+      "iqr": 17.01,
+      "min": 6.87,
+      "p95": 59.41,
+      "max": 72.0,
+      "skew": 0.271,
+      "kurtosis": -0.315
+    },
+    {
+      "metric": "pd_estimate_pct",
+      "count": 47036,
+      "mean": 6.85,
+      "median": 4.35,
+      "std": 7.15,
+      "iqr": 7.29,
+      "min": 0.4,
+      "p95": 21.97,
+      "max": 64.84,
+      "skew": 2.041,
+      "kurtosis": 5.271
+    },
+    {
+      "metric": "lgd_estimate_pct",
+      "count": 47036,
+      "mean": 49.84,
+      "median": 49.24,
+      "std": 18.71,
+      "iqr": 32.98,
+      "min": 12.0,
+      "p95": 76.53,
+      "max": 92.0,
+      "skew": -0.094,
+      "kurtosis": -1.209
+    },
+    {
+      "metric": "expected_credit_loss",
+      "count": 47036,
+      "mean": 1102.62,
+      "median": 430.12,
+      "std": 1956.59,
+      "iqr": 1139.39,
+      "min": 0.0,
+      "p95": 4461.94,
+      "max": 45982.92,
+      "skew": 5.055,
+      "kurtosis": 47.011
+    },
+    {
+      "metric": "annual_income",
+      "count": 28000,
+      "mean": 86586.38,
+      "median": 77400.0,
+      "std": 45253.95,
+      "iqr": 53400.0,
+      "min": 18000.0,
+      "p95": 171105.0,
+      "max": 489100.0,
+      "skew": 1.554,
+      "kurtosis": 4.501
+    },
+    {
+      "metric": "tx_amount",
+      "count": 220000,
+      "mean": 582.92,
+      "median": 195.65,
+      "std": 1554.34,
+      "iqr": 442.64,
+      "min": 8.0,
+      "p95": 2187.28,
+      "max": 75000.0,
+      "skew": 14.092,
+      "kurtosis": 368.759
+    }
+  ],
+  "welch_ttests": [
+    {
+      "test": "Credit Score (Default vs Non-Default)",
+      "group_1_mean": 655.9707,
+      "group_0_mean": 700.7649,
+      "t_stat": -49.805,
+      "p_value": 0.0,
+      "cohens_d": -0.85,
+      "significant_005": true
+    },
+    {
+      "test": "DTI Ratio (Default vs Non-Default)",
+      "group_1_mean": 0.4097,
+      "group_0_mean": 0.3697,
+      "t_stat": 18.416,
+      "p_value": 1.3484077996105776e-72,
+      "cohens_d": 0.33,
+      "significant_005": true
+    },
+    {
+      "test": "APR (Default vs Non-Default)",
+      "group_1_mean": 0.1374,
+      "group_0_mean": 0.1121,
+      "t_stat": 28.829,
+      "p_value": 1.0955515758859455e-164,
+      "cohens_d": 0.553,
+      "significant_005": true
+    },
+    {
+      "test": "Loan Amount USD (Default vs Non-Default)",
+      "group_1_mean": 58886.0408,
+      "group_0_mean": 83006.4272,
+      "t_stat": -14.9,
+      "p_value": 6.0990860157920755e-49,
+      "cohens_d": -0.238,
+      "significant_005": true
+    },
+    {
+      "test": "Borrower Income USD (Default vs Non-Default)",
+      "group_1_mean": 79636.0099,
+      "group_0_mean": 90134.7893,
+      "t_stat": -14.258,
+      "p_value": 5.367467287227531e-45,
+      "cohens_d": -0.245,
+      "significant_005": true
+    },
+    {
+      "test": "Tx Amount USD (Fraud vs Legit)",
+      "group_1_mean": 5251.5991,
+      "group_0_mean": 500.6625,
+      "t_stat": 37.806,
+      "p_value": 6.924021892379855e-266,
+      "cohens_d": 0.859,
+      "significant_005": true
+    },
+    {
+      "test": "24h Velocity (Fraud vs Legit)",
+      "group_1_mean": 7.582,
+      "group_0_mean": 2.7942,
+      "t_stat": 129.452,
+      "p_value": 0.0,
+      "cohens_d": 2.564,
+      "significant_005": true
+    },
+    {
+      "test": "Amt/Avg Ratio (Fraud vs Legit)",
+      "group_1_mean": 15.7548,
+      "group_0_mean": 1.5477,
+      "t_stat": 52.359,
+      "p_value": 0.0,
+      "cohens_d": 1.185,
+      "significant_005": true
+    },
+    {
+      "test": "Geo Distance km (Fraud vs Legit)",
+      "group_1_mean": 1938.1899,
+      "group_0_mean": 280.4788,
+      "t_stat": 34.497,
+      "p_value": 2.519913084355033e-227,
+      "cohens_d": 0.738,
+      "significant_005": true
+    }
+  ],
+  "chi_square_tests": [
+    {
+      "test": "Loan Product vs Default",
+      "chi2": 350.36,
+      "dof": 5,
+      "p_value": 1.4641345764181826e-73,
+      "cramers_v": 0.0863,
+      "significant_005": true
+    },
+    {
+      "test": "Region vs Default",
+      "chi2": 12.93,
+      "dof": 5,
+      "p_value": 0.024035079642831185,
+      "cramers_v": 0.0166,
+      "significant_005": true
+    },
+    {
+      "test": "Risk Tier vs Default",
+      "chi2": 3541.53,
+      "dof": 4,
+      "p_value": 0.0,
+      "cramers_v": 0.2744,
+      "significant_005": true
+    },
+    {
+      "test": "New Device Flag vs Fraud",
+      "chi2": 798.11,
+      "dof": 1,
+      "p_value": 1.3898653004114762e-175,
+      "cramers_v": 0.0602,
+      "significant_005": true
+    },
+    {
+      "test": "International Flag vs Fraud",
+      "chi2": 7138.39,
+      "dof": 1,
+      "p_value": 0.0,
+      "cramers_v": 0.1801,
+      "significant_005": true
+    },
+    {
+      "test": "Transaction Type vs Fraud",
+      "chi2": 8853.11,
+      "dof": 6,
+      "p_value": 0.0,
+      "cramers_v": 0.2006,
+      "significant_005": true
+    }
+  ],
+  "anova": {
+    "apr_by_product": {
+      "F": 59339.54,
+      "p_value": 0.0
+    },
+    "pd_by_region": {
+      "F": 40.31,
+      "p_value": 1.6372904692724703e-41
+    }
+  },
+  "confidence_intervals_95": {
+    "Portfolio Default Rate (%)": {
+      "point_est_pct": 6.884,
+      "ci_lower_95": 6.659,
+      "ci_upper_95": 7.116,
+      "n": 47036
+    },
+    "Portfolio NPL Count Ratio (%)": {
+      "point_est_pct": 8.774,
+      "ci_lower_95": 8.522,
+      "ci_upper_95": 9.033,
+      "n": 47036
+    },
+    "Application Approval Rate (%)": {
+      "point_est_pct": 85.52,
+      "ci_lower_95": 85.223,
+      "ci_upper_95": 85.812,
+      "n": 55000
+    },
+    "Transaction Fraud Rate (%)": {
+      "point_est_pct": 1.731,
+      "ci_lower_95": 1.678,
+      "ci_upper_95": 1.787,
+      "n": 220000
+    }
+  },
+  "outliers": [
+    {
+      "metric": "loan_amount",
+      "iqr_outliers": 6071,
+      "iqr_pct": 12.91,
+      "zscore_3_outliers": 1130,
+      "zscore_3_pct": 2.4
+    },
+    {
+      "metric": "dti_ratio",
+      "iqr_outliers": 88,
+      "iqr_pct": 0.19,
+      "zscore_3_outliers": 0,
+      "zscore_3_pct": 0.0
+    },
+    {
+      "metric": "expected_credit_loss",
+      "iqr_outliers": 4519,
+      "iqr_pct": 9.61,
+      "zscore_3_outliers": 989,
+      "zscore_3_pct": 2.1
+    },
+    {
+      "metric": "tx_amount",
+      "iqr_outliers": 24372,
+      "iqr_pct": 11.08,
+      "zscore_3_outliers": 2769,
+      "zscore_3_pct": 1.26
+    },
+    {
+      "metric": "tx_velocity_24h",
+      "iqr_outliers": 2447,
+      "iqr_pct": 1.11,
+      "zscore_3_outliers": 2447,
+      "zscore_3_pct": 1.11
+    }
+  ],
+  "forecast_diagnostics": {
+    "model": "OLS Linear Trend + Annual Fourier Harmonics",
+    "train_months": 36,
+    "forecast_months": 12,
+    "r2": 0.3167,
+    "mape_pct": 23.53,
+    "residual_std_usd": 380374.7,
+    "forecast_2026_total_ecl_usd": 22811468.91
+  }
+}

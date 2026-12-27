@@ -1,0 +1,5 @@
+role Risk_Executive
+	modelPermission: read
+
+	annotation PBI_Id = 6e376dd2-d7f8-418a-812e-90908591ca17
+

@@ -1,0 +1,53 @@
+table fact_shap_summary
+	lineageTag: f541a97f-9bb8-4535-93ac-56f9a4879c49
+
+	column feature_name
+		dataType: string
+		lineageTag: 134049f2-7df0-4936-b6d1-d7674c585afa
+		summarizeBy: none
+		sourceColumn: feature_name
+		sortByColumn: rank_order
+
+	column mean_abs_shap
+		dataType: double
+		lineageTag: 4fe3d3af-5baa-4185-9724-17257ac8e1c7
+		summarizeBy: sum
+		sourceColumn: mean_abs_shap
+
+	column mean_shap_default
+		dataType: double
+		lineageTag: acbbab41-a8cb-4943-8241-35bbe29edf12
+		summarizeBy: sum
+		sourceColumn: mean_shap_default
+
+	column direction_hint
+		dataType: string
+		lineageTag: ae81b8c2-5ec1-46bf-8bfc-d89f2185fdd9
+		summarizeBy: none
+		sourceColumn: direction_hint
+
+	column rank_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: a764cfe9-7f20-4141-8c01-f865fcfd55f3
+		summarizeBy: sum
+		sourceColumn: rank_order
+
+	column feature_display_name
+		dataType: string
+		lineageTag: 244e6ebb-ee75-4a3e-b68e-7ca1c43fabf3
+		summarizeBy: none
+		sourceColumn: feature_display_name
+		sortByColumn: rank_order
+
+	partition fact_shap_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/fact_shap_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"feature_name", type text}, {"mean_abs_shap", type number}, {"mean_shap_default", type number}, {"direction_hint", type text}, {"rank_order", Int64.Type}}),
+				    Added_display_name = Table.AddColumn(ChangedType, "feature_display_name", each if [feature_name] = "credit_score_at_orig" then "Credit Score at Origination" else if [feature_name] = "interest_rate" then "Interest Rate (APR)" else if [feature_name] = "dti_ratio" then "Debt-to-Income Ratio (DTI)" else if [feature_name] = "employment_years" then "Employment Tenure (Years)" else if [feature_name] = "ltv_ratio" then "Loan-to-Value Ratio (LTV)" else if [feature_name] = "loan_amount" then "Loan Amount ($)" else if [feature_name] = "annual_income" then "Annual Income ($)" else if [feature_name] = "region_risk_index" then "Regional Risk Index" else if [feature_name] = "tenure_months" then "Customer Tenure (Months)" else if [feature_name] = "term_months" then "Loan Term (Months)" else if [feature_name] = "unemployment_rate_pct" then "Regional Unemployment (%)" else if [feature_name] = "base_lgd" then "Product Base LGD" else if [feature_name] = "age" then "Borrower Age" else Text.Proper(Text.Replace([feature_name], "_", " ")), type text)
+				in
+				    Added_display_name
+

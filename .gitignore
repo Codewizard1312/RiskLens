@@ -1,0 +1,37 @@
+﻿# Environment & Secrets
+.env
+*.env
+*.pem
+*.key
+pgpass.conf
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large temporary artifacts / local DB caches
+data/processed/*.db
+data/processed/*.sqlite
+*.tmp
+*.log
+
+# Power BI local user cache
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+dashboards/powerbi/*.pbix.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local Power BI repair backups
+dashboards/powerbi/_backup_*/
+# Automation temp logs
+automation/*.log
+automation/tmp/

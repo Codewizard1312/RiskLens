@@ -1,0 +1,126 @@
+table fact_fraud_alerts
+	lineageTag: 6704274d-1e8e-49d2-8778-3acaaba43078
+
+	column alert_id
+		dataType: string
+		lineageTag: d824fe9c-3ee3-4bcb-9232-8a6b9c7c6ba8
+		summarizeBy: none
+		sourceColumn: alert_id
+
+	column transaction_id
+		dataType: string
+		lineageTag: 892db01d-72d0-480e-ab1c-17857e46ba7a
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 9634d1fc-4b82-4eca-83be-a6e774218626
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column branch_id
+		dataType: string
+		lineageTag: eb6d53a7-dab9-4f3e-96d2-af3cb742f9e6
+		summarizeBy: none
+		sourceColumn: branch_id
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2509d762-944a-4b58-91c4-440fd3ec6e4a
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column alert_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7b0a12fb-32fb-4959-af35-6de1de711388
+		summarizeBy: none
+		sourceColumn: alert_date
+
+		variation Variation
+			isDefault
+			relationship: 5194f419-0d78-4b08-82c7-0bf53ec0f8fb
+			defaultHierarchy: LocalDateTable_eb83b198-b631-4024-97e2-6951343d9baf.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column rule_risk_score
+		dataType: double
+		lineageTag: cfefd201-67dd-4c3f-bbc8-0bb2b917fe01
+		summarizeBy: sum
+		sourceColumn: rule_risk_score
+
+	column severity
+		dataType: string
+		lineageTag: fc71a3ef-5e7f-4246-bab5-dd6b69e7a69f
+		summarizeBy: none
+		sourceColumn: severity
+		sortByColumn: severity_sort
+
+	column alert_reason
+		dataType: string
+		lineageTag: c636d0a7-0801-442d-a1fe-467202665475
+		summarizeBy: none
+		sourceColumn: alert_reason
+
+	column alert_status
+		dataType: string
+		lineageTag: e8246cf3-0120-4e90-9a68-5d795035b901
+		summarizeBy: none
+		sourceColumn: alert_status
+
+	column is_confirmed_fraud
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8e00f01a-5d43-435f-abdd-76ed66a8d47c
+		summarizeBy: sum
+		sourceColumn: is_confirmed_fraud
+
+	column confirmed_fraud_loss
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 748d324c-2894-4932-a34b-bbb2945634b4
+		summarizeBy: sum
+		sourceColumn: confirmed_fraud_loss
+
+	column recovered_fraud_amount
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: efa81b2b-917b-4a51-a0ab-43ee0648dba0
+		summarizeBy: sum
+		sourceColumn: recovered_fraud_amount
+
+	column net_fraud_loss
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 4c229f3b-25ef-43a0-8b3c-49a06ce88797
+		summarizeBy: sum
+		sourceColumn: net_fraud_loss
+
+	column resolution_hours
+		dataType: double
+		lineageTag: 4aec8a3c-eea1-4a93-bd1a-bc550f29cf20
+		summarizeBy: sum
+		sourceColumn: resolution_hours
+
+	column severity_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c2069aa2-3ad9-4c56-9023-629c10e1fff4
+		summarizeBy: none
+		sourceColumn: severity_sort
+
+	partition fact_fraud_alerts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/fact_fraud_alerts.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"alert_id", type text}, {"transaction_id", type text}, {"customer_id", type text}, {"branch_id", type text}, {"date_key", Int64.Type}, {"alert_date", type date}, {"rule_risk_score", type number}, {"severity", type text}, {"alert_reason", type text}, {"alert_status", type text}, {"is_confirmed_fraud", Int64.Type}, {"confirmed_fraud_loss", type number}, {"recovered_fraud_amount", type number}, {"net_fraud_loss", type number}, {"resolution_hours", type number}}),
+				    Added_severity_sort = Table.AddColumn(ChangedType, "severity_sort", each if [severity] = "Critical" then 1 else if [severity] = "High" then 2 else if [severity] = "Medium" then 3 else 9, Int64.Type)
+				in
+				    Added_severity_sort
+

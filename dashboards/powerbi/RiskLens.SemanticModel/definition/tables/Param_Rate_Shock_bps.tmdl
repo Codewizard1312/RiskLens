@@ -1,0 +1,18 @@
+table Param_Rate_Shock_bps
+	lineageTag: 7de31103-f6c9-4512-a70b-3a7dc634fb76
+
+	measure 'Rate Shock bps Value' = SELECTEDVALUE('Param_Rate_Shock_bps'[Rate Shock bps], 0)
+		formatString: +0" bps";-0" bps";0" bps"
+		lineageTag: b4c6f1fd-88b6-4302-9c2f-8d9caf35f7c0
+
+	column 'Rate Shock bps'
+		dataType: int64
+		formatString: +0" bps";-0" bps";0" bps"
+		lineageTag: ac3f909f-8fff-467a-8558-06151a89217b
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition Param_Rate_Shock_bps = calculated
+		mode: import
+		source = GENERATESERIES(-100, 350, 25)
+

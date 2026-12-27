@@ -1,0 +1,16 @@
+feature_name,mean_abs_shap,mean_shap_default,direction_hint,rank_order
+credit_score_at_orig,0.671,0.31525,Increases Default Risk,1
+interest_rate,0.39687,0.0501,Increases Default Risk,2
+dti_ratio,0.32315,0.02846,Increases Default Risk,3
+employment_years,0.12487,-0.00095,Mixed / Minor,4
+ltv_ratio,0.0711,-0.02714,Decreases Default Risk,5
+annual_income,0.05134,-0.00421,Mixed / Minor,6
+unemployment_rate_pct,0.04375,-0.007,Mixed / Minor,7
+tenure_months,0.04295,-0.00903,Mixed / Minor,8
+loan_amount,0.04122,-0.02053,Decreases Default Risk,9
+region_risk_index,0.03774,-0.007,Mixed / Minor,10
+age,0.03673,-0.01012,Decreases Default Risk,11
+term_months,0.03157,0.00941,Mixed / Minor,12
+housing_status_Family/Other,0.02771,-0.00232,Mixed / Minor,13
+product_name_Auto Loan,0.02355,0.00177,Mixed / Minor,14
+education_level_Bachelor's,0.01318,-0.00088,Mixed / Minor,15

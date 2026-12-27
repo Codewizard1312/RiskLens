@@ -1,0 +1,97 @@
+﻿{
+  "project": "RiskLens",
+  "version": "v3.1",
+  "last_updated": "2026-12-27T12:55:00+05:30",
+  "known_defects_and_resolutions": [
+    {
+      "id": "RL-ERR-001",
+      "component": "SemanticModel/relationships.tmdl",
+      "error_message": "Ambiguous paths between 'fact_repayments' and 'dim_date'",
+      "root_cause": "Active dim_date -> fact_repayments AND active dim_date -> fact_loans -> fact_repayments created two directed filter paths.",
+      "failed_strategies": ["Leaving both active", "Bare USERELATIONSHIP on dim_date (risks multi-hop runtime ambiguity)"],
+      "successful_strategy": "Set fact_repayments.due_date_key -> dim_date.date_key inactive and added role-playing dim_repayment_date actively linked to due_date_key.",
+      "regression_test": "test_powerbi_zero_ambiguous_active_paths_and_clean_tmdl",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "RL-ERR-002",
+      "component": "Report/definition/report.json",
+      "error_message": "Required property 'layoutOptimization' was not included in the root property of report.json",
+      "root_cause": "report/1.2.0 schema requires string enum layoutOptimization ('None'|'PhonePortrait'), not omitted or legacy int 0.",
+      "failed_strategies": ["Legacy PBIR integer layoutOptimization: 0 (search_web confusion)"],
+      "successful_strategy": "Added string 'layoutOptimization': 'None' validated against official report/1.2.0 schema; Desktop later auto-upgraded to report/3.3.0.",
+      "regression_test": "test_powerbi_pbir_required_properties_and_visual_roles",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "RL-ERR-003",
+      "component": "Report/p01_executive/visuals/c_trend",
+      "error_message": "Blank Monthly Originated Volume vs ECL combo chart",
+      "root_cause": "Invalid queryState roles ColumnY/LineY instead of official lineClusteredColumnComboChart roles Y/Y2.",
+      "failed_strategies": ["Using ColumnY and LineY"],
+      "successful_strategy": "Rebound Category=dim_date.year_month, Y=Total Portfolio Value, Y2=Expected Credit Loss (ECL).",
+      "regression_test": "test_powerbi_v2_repairs_and_zero_circular_m_sorts",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "RL-ERR-004",
+      "component": "Report/p07_ml_predictive/visuals/c_shap & c_fc",
+      "error_message": "Blank SHAP bar chart & blank/clipped ECL forecast line chart",
+      "root_cause": "Raw un-aggregated numeric columns bound to chart Y roles; discrete text axis truncated 2026 forecast months.",
+      "failed_strategies": ["Binding raw Column mean_abs_shap and expected_loss_usd directly", "Text year_month axis"],
+      "successful_strategy": "Added 6 explicit DAX measures, readable Power Query M feature_display_name, and continuous Scalar month_date axis (2023-2026).",
+      "regression_test": "test_powerbi_v3_enterprise_upgrade_and_stress_defaults",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "RL-ERR-005",
+      "component": "SemanticModel/tables/*.tmdl (sortByColumn)",
+      "error_message": "Circular dependency risk on DAX calculated sort columns",
+      "root_cause": "Calculated column referencing column that sets sortByColumn to it causes VertiPaq circular dependency.",
+      "failed_strategies": ["DAX SWITCH() calculated sort columns referencing target text column"],
+      "successful_strategy": "Moved all 9 sort columns (+ feature_display_name) into Power Query M Table.AddColumn steps.",
+      "regression_test": "test_powerbi_v2_repairs_and_zero_circular_m_sorts",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "RL-ERR-006",
+      "component": "Report/cards (49+ visuals)",
+      "error_message": "Duplicate KPI category labels in Power BI Desktop",
+      "root_cause": "Classic card hides category label via objects.categoryLabels.show=false; objects.labels controls callout value and was stripped by Desktop.",
+      "failed_strategies": ["Setting objects.labels.show = false"],
+      "successful_strategy": "Set objects.categoryLabels.show = false on all classic cards and in Theme v3 visualStyles.card.",
+      "regression_test": "test_powerbi_v2_repairs_and_zero_circular_m_sorts",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "RL-ERR-007",
+      "component": "Report/p08_stress_test/visuals/sl_*",
+      "error_message": "What-If sliders parked at min values (0.50x/-15%) while DAX evaluated neutral defaults",
+      "root_cause": "Unselected Single numeric slicer defaults visually to min value with no active filter, so SELECTEDVALUE returned fallback default.",
+      "failed_strategies": ["objects.data.mode='Single' without explicit filter selection"],
+      "successful_strategy": "Switched to Dropdown + strictSingleSelect=true + official PascalCase QueryFilter In defaults (1D, 0D, 1D, 0L) matching SELECTEDVALUE fallbacks.",
+      "regression_test": "test_powerbi_v3_enterprise_upgrade_and_stress_defaults",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "RL-ERR-008",
+      "component": "SemanticModel/tables/_Measures.tmdl (Stressed ECL Delta)",
+      "error_message": "Baseline displayed -$0 and -0.00% due to -$0.43 rounding drift",
+      "root_cause": "CSV expected_credit_loss rounded to 2 decimals vs unrounded PD*LGD*EAD sum in DAX.",
+      "failed_strategies": ["Direct subtraction without tolerance guard"],
+      "successful_strategy": "Added [Baseline Active ECL] + zero-drift guard ABS(_d) < 1 -> 0 and ABS(_p) < 0.00005 -> 0.",
+      "regression_test": "test_powerbi_v2_repairs_and_zero_circular_m_sorts",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "RL-ERR-009",
+      "component": "Report/p04_delinquency Collection Efficiency",
+      "error_message": "Collection Efficiency = 105.62% questioned by reviewer",
+      "root_cause": "Not a formula bug: 3,238 post-default lump-sum recovery events paid $23.76M vs $3.23M scheduled on final installment (+$20.53M excess). Regular installments = 96.97%.",
+      "failed_strategies": ["Artificially capping at 100% (rejected: hides cash recoveries)"],
+      "successful_strategy": "Preserved honest 105.62% (labeled Incl. Recoveries) and added visible KPI cards for Regular Collection Efficiency % (96.97%) & Recovery Cash Collected ($23.76M).",
+      "regression_test": "test_powerbi_v3_enterprise_upgrade_and_stress_defaults",
+      "status": "RESOLVED"
+    }
+  ]
+}

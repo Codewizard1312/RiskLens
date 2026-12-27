@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p01_executive",
+    "p02_portfolio",
+    "p03_credit_risk",
+    "p04_delinquency",
+    "p05_fraud",
+    "p06_customer_branch",
+    "p07_ml_predictive",
+    "p08_stress_test",
+    "p09_drillthrough_borrower",
+    "p10_tooltip_risk"
+  ],
+  "activePageName": "p01_executive"
+}

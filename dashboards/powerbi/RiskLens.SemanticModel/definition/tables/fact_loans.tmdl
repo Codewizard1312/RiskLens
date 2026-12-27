@@ -1,0 +1,318 @@
+table fact_loans
+	lineageTag: 11224bf3-6c87-4341-8c58-c205fed9b57b
+
+	column loan_id
+		dataType: string
+		lineageTag: dd72e3c0-b7f4-421d-87ee-2bdf4092d473
+		summarizeBy: none
+		sourceColumn: loan_id
+
+	column application_id
+		dataType: string
+		lineageTag: d0fc0d0b-ac7a-4f64-9a4a-5742ea462a8e
+		summarizeBy: none
+		sourceColumn: application_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 41bf7688-5d69-4a1d-b1cc-e661b1d4ffcf
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column branch_id
+		dataType: string
+		lineageTag: 7d88cee5-c973-4bea-959d-3fe12dd4e7a3
+		summarizeBy: none
+		sourceColumn: branch_id
+
+	column geo_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: ec1b4b7d-42e5-4ae3-b681-f948522e5b6b
+		summarizeBy: sum
+		sourceColumn: geo_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 27eb5877-55ee-46ea-9a71-3b27e8f39bac
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column origination_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d4e1a8e-8ddf-4f5e-aad7-d9c9ee078c0d
+		summarizeBy: none
+		sourceColumn: origination_date_key
+
+	column origination_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3d5717cb-bd0c-45c3-a66f-06e3c732a8e2
+		summarizeBy: none
+		sourceColumn: origination_date
+
+		variation Variation
+			isDefault
+			relationship: d6b1a211-9ea2-432a-a083-f67b0b550daa
+			defaultHierarchy: LocalDateTable_db0805cb-b4b3-405f-82d5-ed32be967d79.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column maturity_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c8d30eeb-db18-4e50-8615-f1799f5f140c
+		summarizeBy: none
+		sourceColumn: maturity_date
+
+		variation Variation
+			isDefault
+			relationship: 0b15250b-ebd9-4b31-9472-d45d63416be3
+			defaultHierarchy: LocalDateTable_fd4b585e-741c-4698-b928-1072a377b274.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column vintage_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d9bc4b2-98c2-46c3-8bee-6c040a731cf0
+		summarizeBy: sum
+		sourceColumn: vintage_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column vintage_quarter
+		dataType: string
+		lineageTag: b1b58baa-e26d-4d2b-8ed5-dcd813529567
+		summarizeBy: none
+		sourceColumn: vintage_quarter
+		sortByColumn: vintage_quarter_sort
+
+	column months_on_book
+		dataType: int64
+		formatString: #,0
+		lineageTag: f433ec55-2673-42c2-a70a-f453e2cfd275
+		summarizeBy: sum
+		sourceColumn: months_on_book
+
+	column loan_amount
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: dd7994a1-27f7-4a0b-ab18-c4fd28214a64
+		summarizeBy: sum
+		sourceColumn: loan_amount
+
+	column collateral_value
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 908fbfe8-8125-4249-a14f-633119a8d9e7
+		summarizeBy: sum
+		sourceColumn: collateral_value
+
+	column interest_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 9ed68d01-85a6-432b-853c-a6b7ad796702
+		summarizeBy: sum
+		sourceColumn: interest_rate
+
+	column term_months
+		dataType: int64
+		formatString: #,0
+		lineageTag: 57971f99-4e69-4ac9-a784-b2a03bf82f22
+		summarizeBy: sum
+		sourceColumn: term_months
+
+	column credit_score_at_orig
+		dataType: int64
+		formatString: #,0
+		lineageTag: c1d09b4e-b98d-4efe-91f9-efc5758ea9ba
+		summarizeBy: sum
+		sourceColumn: credit_score_at_orig
+
+	column dti_ratio
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 3a6412bb-9eb9-4f49-9ed9-7a86dc716cb2
+		summarizeBy: sum
+		sourceColumn: dti_ratio
+
+	column ltv_ratio
+		dataType: double
+		formatString: 0.00%
+		lineageTag: e1eb4536-ca1b-4bd7-90a9-eab90ae59f51
+		summarizeBy: sum
+		sourceColumn: ltv_ratio
+
+	column principal_paid
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 7e4fea5c-4c49-4df5-8031-2c6fd643f08f
+		summarizeBy: sum
+		sourceColumn: principal_paid
+
+	column outstanding_balance
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 86c4b0f9-326b-4a92-9fbd-23e5c7b2168a
+		summarizeBy: sum
+		sourceColumn: outstanding_balance
+
+	column interest_paid
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 5a304133-e789-4aa3-8d15-fb1a109ac11e
+		summarizeBy: sum
+		sourceColumn: interest_paid
+
+	column servicing_cost
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: a359a993-6762-42d4-87bc-e38b7df49726
+		summarizeBy: sum
+		sourceColumn: servicing_cost
+
+	column days_past_due
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6f53d629-3aa2-4631-8c81-d84cbb83380c
+		summarizeBy: sum
+		sourceColumn: days_past_due
+
+	column delinquency_bucket
+		dataType: string
+		lineageTag: 17f308bb-141a-40d5-954c-a76357df2171
+		summarizeBy: none
+		sourceColumn: delinquency_bucket
+		sortByColumn: delinquency_bucket_sort
+
+	column loan_status
+		dataType: string
+		lineageTag: fae81f79-7f01-4176-bf20-266cf5101777
+		summarizeBy: none
+		sourceColumn: loan_status
+
+	column is_npl
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6881c831-dcc9-4b4d-96bd-752ff9645598
+		summarizeBy: sum
+		sourceColumn: is_npl
+
+	column is_default
+		dataType: int64
+		formatString: #,0
+		lineageTag: e3f65afc-ccd2-4378-bfbb-30362493d056
+		summarizeBy: sum
+		sourceColumn: is_default
+
+	column is_paid_off
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3203d7b2-f15f-4bae-8e03-32fa27d049f9
+		summarizeBy: sum
+		sourceColumn: is_paid_off
+
+	column pd_estimate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 26911555-3c93-48d1-9a7f-55c6d9c394dc
+		summarizeBy: sum
+		sourceColumn: pd_estimate
+
+	column lgd_estimate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: c3c0bc6b-8178-4330-b6e1-fe5da287622c
+		summarizeBy: sum
+		sourceColumn: lgd_estimate
+
+	column ead_amount
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: b43c6fd8-532f-4080-9faf-cf5239f274f8
+		summarizeBy: sum
+		sourceColumn: ead_amount
+
+	column expected_credit_loss
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: affda1f6-3f1c-4315-aa1c-9b64fd1879c1
+		summarizeBy: sum
+		sourceColumn: expected_credit_loss
+
+	column gross_charge_off
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: d8b78d2f-c3de-4283-be33-b0d449364cac
+		summarizeBy: sum
+		sourceColumn: gross_charge_off
+
+	column recovery_amount
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 013d029c-5c22-4167-b2d2-0556b2ac4af4
+		summarizeBy: sum
+		sourceColumn: recovery_amount
+
+	column net_loss
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: e6bcd2e9-1f47-4bd2-821c-76b58f3b91f2
+		summarizeBy: sum
+		sourceColumn: net_loss
+
+	column risk_adjusted_profit
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: c446d560-b2d6-4709-808d-f79d5985541b
+		summarizeBy: sum
+		sourceColumn: risk_adjusted_profit
+
+	column risk_tier
+		dataType: string
+		lineageTag: 5993d43d-2bbe-437d-83d0-c7093952896c
+		summarizeBy: none
+		sourceColumn: risk_tier
+		sortByColumn: risk_tier_sort
+
+	column risk_tier_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6b5136d1-95a5-46ec-aff9-9958eb1b9fc9
+		summarizeBy: none
+		sourceColumn: risk_tier_sort
+
+	column delinquency_bucket_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 08390c7d-6168-4b21-9829-afba03fcb842
+		summarizeBy: none
+		sourceColumn: delinquency_bucket_sort
+
+	column vintage_quarter_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1c75b352-6345-49e1-b824-4c888c2113c0
+		summarizeBy: none
+		sourceColumn: vintage_quarter_sort
+
+	partition fact_loans = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/fact_loans.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"loan_id", type text}, {"application_id", type text}, {"customer_id", type text}, {"branch_id", type text}, {"geo_key", Int64.Type}, {"product_id", type text}, {"origination_date_key", Int64.Type}, {"origination_date", type date}, {"maturity_date", type date}, {"vintage_year", Int64.Type}, {"vintage_quarter", type text}, {"months_on_book", Int64.Type}, {"loan_amount", type number}, {"collateral_value", type number}, {"interest_rate", type number}, {"term_months", Int64.Type}, {"credit_score_at_orig", Int64.Type}, {"dti_ratio", type number}, {"ltv_ratio", type number}, {"principal_paid", type number}, {"outstanding_balance", type number}, {"interest_paid", type number}, {"servicing_cost", type number}, {"days_past_due", Int64.Type}, {"delinquency_bucket", type text}, {"loan_status", type text}, {"is_npl", Int64.Type}, {"is_default", Int64.Type}, {"is_paid_off", Int64.Type}, {"pd_estimate", type number}, {"lgd_estimate", type number}, {"ead_amount", type number}, {"expected_credit_loss", type number}, {"gross_charge_off", type number}, {"recovery_amount", type number}, {"net_loss", type number}, {"risk_adjusted_profit", type number}, {"risk_tier", type text}}),
+				    Added_risk_tier_sort = Table.AddColumn(ChangedType, "risk_tier_sort", each if [risk_tier] = "Low Risk" then 1 else if [risk_tier] = "Moderate Risk" then 2 else if [risk_tier] = "Elevated Risk" then 3 else if [risk_tier] = "High Risk" then 4 else if [risk_tier] = "Critical Risk" then 5 else 9, Int64.Type),
+				    Added_delinquency_bucket_sort = Table.AddColumn(Added_risk_tier_sort, "delinquency_bucket_sort", each if [delinquency_bucket] = "Current (0 DPD)" then 1 else if [delinquency_bucket] = "1-29 DPD" then 2 else if [delinquency_bucket] = "30-59 DPD" then 3 else if [delinquency_bucket] = "60-89 DPD" then 4 else if [delinquency_bucket] = "90-119 DPD" then 5 else if [delinquency_bucket] = "120+ DPD" then 6 else 9, Int64.Type),
+				    Added_vintage_quarter_sort = Table.AddColumn(Added_delinquency_bucket_sort, "vintage_quarter_sort", each [vintage_year] * 10 + Number.FromText(Text.Middle([vintage_quarter], 1, 1)), Int64.Type)
+				in
+				    Added_vintage_quarter_sort
+

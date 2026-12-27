@@ -1,0 +1,7 @@
+product_id,product_name,product_category,min_apr,max_apr,min_amount,max_amount,max_term_months,is_collateralized,base_lgd,servicing_cost_bps,risk_weight_factor
+PRD-MTG,Mortgage,Secured,0.056,0.078,120000,750000,360,1,0.24,55,0.5
+PRD-AUT,Auto Loan,Secured,0.062,0.119,10000,75000,72,1,0.38,70,0.75
+PRD-PER,Personal Loan,Unsecured,0.089,0.225,3000,50000,60,0,0.68,115,1.0
+PRD-SMB,Small Business Loan,Hybrid,0.075,0.165,20000,350000,120,1,0.48,95,1.0
+PRD-EDU,Education Loan,Unsecured,0.058,0.112,5000,120000,120,0,0.52,65,0.75
+PRD-CRD,Credit Line,Revolving,0.135,0.269,2000,40000,36,0,0.74,140,1.0

@@ -1,0 +1,112 @@
+table fact_risk_predictions
+	lineageTag: aa0638ba-35ff-4f64-8bb1-5ab2b30e40d2
+
+	column loan_id
+		dataType: string
+		lineageTag: 6f54c2dc-05ca-43eb-a392-6658b2ba155b
+		summarizeBy: none
+		sourceColumn: loan_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 4a8a9192-6f8f-455f-9670-c840667557e8
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column product_id
+		dataType: string
+		lineageTag: 76a519cc-7c99-41fb-bae1-486e9da2d154
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column dataset_split
+		dataType: string
+		lineageTag: 4a13a767-17aa-4d62-a645-5263b26500bd
+		summarizeBy: none
+		sourceColumn: dataset_split
+
+	column actual_default
+		dataType: int64
+		formatString: #,0
+		lineageTag: 62921cd9-d04d-4bee-b4f3-f616077b2081
+		summarizeBy: sum
+		sourceColumn: actual_default
+
+	column pred_pd_raw
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 60a60ef1-6f74-4b7a-af9a-71d09df2a579
+		summarizeBy: sum
+		sourceColumn: pred_pd_raw
+
+	column pred_pd_calibrated
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 422fee99-6cfd-48bd-b6ab-4084d3d92f12
+		summarizeBy: sum
+		sourceColumn: pred_pd_calibrated
+
+	column predicted_risk_band
+		dataType: string
+		lineageTag: a2d28f3d-cc68-450f-8f53-debc275143ed
+		summarizeBy: none
+		sourceColumn: predicted_risk_band
+		sortByColumn: predicted_risk_band_sort
+
+	column predicted_default_flag
+		dataType: int64
+		formatString: #,0
+		lineageTag: ad72182b-3941-4bed-891e-9f41a492f97f
+		summarizeBy: sum
+		sourceColumn: predicted_default_flag
+
+	column top_shap_driver_1
+		dataType: string
+		lineageTag: b501bcdd-27cb-479a-889b-3533e7c817bb
+		summarizeBy: none
+		sourceColumn: top_shap_driver_1
+
+	column top_shap_driver_2
+		dataType: string
+		lineageTag: 436a2fd9-4830-429a-9f6b-9d3d851b3d6d
+		summarizeBy: none
+		sourceColumn: top_shap_driver_2
+
+	column top_shap_value_1
+		dataType: double
+		lineageTag: 294ad0d9-0773-4faf-bc7e-94718282ee0d
+		summarizeBy: sum
+		sourceColumn: top_shap_value_1
+
+	column expected_loss_ml
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 698de324-5b01-416f-9a4d-6b21bc2e9a05
+		summarizeBy: sum
+		sourceColumn: expected_loss_ml
+
+	column model_name
+		dataType: string
+		lineageTag: b8293adf-48aa-4f47-b563-61d833b1a7ee
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column predicted_risk_band_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0f2eef07-29d0-4965-b0e3-6cb3c3ba1eea
+		summarizeBy: none
+		sourceColumn: predicted_risk_band_sort
+
+	partition fact_risk_predictions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/fact_risk_predictions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"loan_id", type text}, {"customer_id", type text}, {"product_id", type text}, {"dataset_split", type text}, {"actual_default", Int64.Type}, {"pred_pd_raw", type number}, {"pred_pd_calibrated", type number}, {"predicted_risk_band", type text}, {"predicted_default_flag", Int64.Type}, {"top_shap_driver_1", type text}, {"top_shap_driver_2", type text}, {"top_shap_value_1", type number}, {"expected_loss_ml", type number}, {"model_name", type text}}),
+				    Added_predicted_risk_band_sort = Table.AddColumn(ChangedType, "predicted_risk_band_sort", each if [predicted_risk_band] = "Low Risk" then 1 else if [predicted_risk_band] = "Moderate Risk" then 2 else if [predicted_risk_band] = "Elevated Risk" then 3 else if [predicted_risk_band] = "High Risk" then 4 else if [predicted_risk_band] = "Critical Risk" then 5 else 9, Int64.Type)
+				in
+				    Added_predicted_risk_band_sort
+

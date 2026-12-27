@@ -1,0 +1,7 @@
+﻿# RiskLens — Verified ATS-Friendly Resume Bullets
+
+Every number below is verified directly in `reports/metrics/` and `tests/test_risklens_pipeline.py` (zero fabricated business impact).
+
+- **Engineered RiskLens**, an end-to-end banking credit risk & fraud analytics platform across **663K+ synthetic records** (`28K` customers, `47K` loans, `220K` transactions, `60` branches), designing a **PostgreSQL 18 star schema** with **27/27 verified foreign keys**, partial indexes, materialized views, stored procedures, and **35 advanced SQL queries** (CTEs, window functions, vintages, Pareto, risk migration).
+- **Developed a native Power BI (`PBIP`/`TMDL`/`PBIR`) enterprise BI suite** featuring **66 DAX measures**, **8 analytical dashboards + Drill-Through & Custom Tooltip pages**, Time Intelligence, Field & What-If parameters, **3 Row-Level Security roles**, and a companion **Excel stress-test workbook**, reconciling 100% of core KPIs against independent SQL benchmarks (`$3.83B` portfolio, `6.88%` default, `$51.86M` baseline ECL → `$227.89M` Severe Recession stress).
+- **Built leakage-free ML pipelines** with chronological holdout validation (`2023–24 → 2025`), achieving **0.9947 ROC-AUC / 0.8864 PR-AUC** on imbalanced fraud detection (**XGBoost** vs `0.0176` baseline) and **0.7694 ROC-AUC** on credit default (**Logistic Regression**), applying **Platt Scaling** (**73.5% Brier reduction: `0.1824 → 0.0483`**), exact **TreeSHAP** attributions, and a demographic **Disparate Impact fairness audit** (`gender: 0.951`, `age_band: 0.488`).

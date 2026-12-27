@@ -1,0 +1,18 @@
+table Param_LGD_Delta
+	lineageTag: 40ee99eb-da7b-48cb-8d5c-aa053eeb9b7b
+
+	measure 'LGD Delta Value' = SELECTEDVALUE('Param_LGD_Delta'[LGD Delta], 0.0)
+		formatString: +0%;-0%;0%
+		lineageTag: 40cf938e-d605-4cb4-8564-2dc799a5dd67
+
+	column 'LGD Delta'
+		dataType: double
+		formatString: +0%;-0%;0%
+		lineageTag: dd7c04c0-be2d-48d3-89f8-24655838aa00
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition Param_LGD_Delta = calculated
+		mode: import
+		source = GENERATESERIES(-0.15, 0.25, 0.01)
+

@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-12-27T07:25:35.674382+00:00",
+  "datasets": {
+    "dim_branch.csv": {
+      "bytes": 6679,
+      "sha256": "c99d87cb458746440b481c6791b1fac690af96e23992b7167bc2abf05566b5ac"
+    },
+    "dim_customer.csv": {
+      "bytes": 6082538,
+      "sha256": "35fb5b8122a5a9ae9872bc4b13c3b54bb9847e9d2f453ddb337270d253b84671"
+    },
+    "dim_date.csv": {
+      "bytes": 127483,
+      "sha256": "cd6fd816f5e120eab3e576502b5352fef7a36f53d10cf7310be4250949678b62"
+    },
+    "dim_geography.csv": {
+      "bytes": 5228,
+      "sha256": "dd3c2545d1540311f168678a2bef6cac65aba2044159f6ed70087b1dd45821b7"
+    },
+    "dim_loan_product.csv": {
+      "bytes": 602,
+      "sha256": "65b035c4994c73c261540d24b4b059ce2aee7a3ebd550b03a92c863d3a1e1938"
+    },
+    "dim_macro_scenario.csv": {
+      "bytes": 629,
+      "sha256": "abc39e02bf2c6d29585d7a4b2b78b71c01e0848bb135e1f3135bf04b6ddbdc47"
+    },
+    "fact_credit_score_history.csv": {
+      "bytes": 8853153,
+      "sha256": "37d51ada7416b8bd7e675fe0b6de29ef84018d7cf781f04f616c799318f9fd75"
+    },
+    "fact_fraud_alerts.csv": {
+      "bytes": 1125136,
+      "sha256": "497fc151315fc41dabce3885642c4de9476129e76d09b1e5c1ff7e0a48d8cb6d"
+    },
+    "fact_loan_applications.csv": {
+      "bytes": 8893597,
+      "sha256": "5ae3ff463cfa82a295fbf56667e3d09a773a9ca9a3956f0b97882a259a1f1d9c"
+    },
+    "fact_loans.csv": {
+      "bytes": 12462013,
+      "sha256": "738a2a0b97002238ba64a49c474962a97414ba6c5c6f377eb4305ebf581ad76f"
+    },
+    "fact_loss_forecast.csv": {
+      "bytes": 2940,
+      "sha256": "c9b47deb986f5bbd4a7e9c89407da72ffa8dac3cf9f1c07e7db6ba0c6ef531e8"
+    },
+    "fact_model_metrics.csv": {
+      "bytes": 1196,
+      "sha256": "454f4214f612e387a23d92aa86421c07b92c5053671d55287677442b09986b9f"
+    },
+    "fact_repayments.csv": {
+      "bytes": 30539993,
+      "sha256": "c0a4a5db34c93d236fe5798b22d3e9fa12530c3f0f35bc07f742d6a09523fec7"
+    },
+    "fact_risk_predictions.csv": {
+      "bytes": 6823382,
+      "sha256": "0aaff1e583d63783cc61aa443ddc2cfde9034760de8ad22694860a58cc879cf5"
+    },
+    "fact_shap_summary.csv": {
+      "bytes": 875,
+      "sha256": "7ef6ff8634fe9e3e911f451cb1ce37da2494b9311db7a43341d61c2c7ccd4c13"
+    },
+    "fact_transactions.csv": {
+      "bytes": 35124189,
+      "sha256": "c8eba86665167bba51926e406dd93b32e2b5f46c3c564eceebc4b3f6f353ebe6"
+    }
+  },
+  "model_artifacts": {
+    "dashboards/powerbi/RiskLens.pbip": {
+      "bytes": 287,
+      "sha256": "94f5816749999986f2840f6892fe044e2e34a14315185896e7c42ba75fc4743e"
+    },
+    "dashboards/powerbi/RiskLens.Report/definition.pbir": {
+      "bytes": 242,
+      "sha256": "266bdcb06a2c7f68e015f450c1d379bed5e4c87d5e0d8445a326f9c049f511b1"
+    },
+    "dashboards/powerbi/RiskLens.Report/definition/report.json": {
+      "bytes": 1605,
+      "sha256": "d16dfd5ba964008e602c17fd4437c796410bc8e138253cbf9df5296fa315d6e6"
+    },
+    "dashboards/powerbi/RiskLens.SemanticModel/definition/model.tmdl": {
+      "bytes": 2023,
+      "sha256": "b7e45a3a03d2dc079e13f8a95666d0a643b47baa2031d80ee60b55b0e6e92a39"
+    },
+    "dashboards/powerbi/RiskLens.SemanticModel/definition/relationships.tmdl": {
+      "bytes": 4715,
+      "sha256": "d7ef3b846c5640bdf5b31599e375d422ed24da36fb599f03fafc0f5947e8e00e"
+    },
+    "dashboards/powerbi/RiskLens.SemanticModel/definition/tables/_Measures.tmdl": {
+      "bytes": 24549,
+      "sha256": "ffbadccaa9e5de7f786bf42b074b275456a61f15243e0748b6a5588a7e93c04c"
+    },
+    "dashboards/excel/RiskLens_Executive_Workbook.xlsx": {
+      "bytes": 18762,
+      "sha256": "fcf7bf5411fd9ad7c49f6fa50c1fa87315dfde4617cd683f94ec1567cfddca79"
+    },
+    "dashboards/tableau/RiskLens_Overview.twb": {
+      "bytes": 3357,
+      "sha256": "c0149ad3e20981485fec4b40b2fa4712e4a8f1e8d000bb5a48a65e4d9e8857da"
+    }
+  }
+}

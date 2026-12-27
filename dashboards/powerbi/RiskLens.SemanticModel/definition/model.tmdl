@@ -1,0 +1,52 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dim_date","dim_repayment_date","dim_geography","dim_branch","dim_loan_product","dim_macro_scenario","dim_customer","fact_credit_score_history","fact_loan_applications","fact_loans","fact_repayments","fact_transactions","fact_fraud_alerts","fact_risk_predictions","fact_model_metrics","fact_shap_summary","fact_loss_forecast","DataFolderPath"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_date
+ref table dim_repayment_date
+ref table dim_geography
+ref table dim_branch
+ref table dim_loan_product
+ref table dim_macro_scenario
+ref table dim_customer
+ref table fact_credit_score_history
+ref table fact_loan_applications
+ref table fact_loans
+ref table fact_repayments
+ref table fact_transactions
+ref table fact_fraud_alerts
+ref table fact_risk_predictions
+ref table fact_model_metrics
+ref table fact_shap_summary
+ref table fact_loss_forecast
+ref table _Measures
+ref table Metric_Selector
+ref table Param_PD_Multiplier
+ref table Param_LGD_Delta
+ref table Param_Rate_Shock_bps
+ref table Param_Recovery_Multiplier
+ref table DateTableTemplate_18dcf82b-ae15-41d5-b4f5-f468b936f226
+ref table LocalDateTable_a6c51755-ade3-41e2-951d-b831599ff4be
+ref table LocalDateTable_275b465b-a0fe-4495-b39c-44c6fd7c773e
+ref table LocalDateTable_db0805cb-b4b3-405f-82d5-ed32be967d79
+ref table LocalDateTable_fd4b585e-741c-4698-b928-1072a377b274
+ref table LocalDateTable_1d34a499-f14a-4aec-9d5b-c75a050b61bf
+ref table LocalDateTable_66caffa3-c06d-49e4-adf8-11ad1becfd16
+ref table LocalDateTable_d116d4a6-1c59-4188-9e57-1d7e5f902e9b
+ref table LocalDateTable_eb83b198-b631-4024-97e2-6951343d9baf
+ref table LocalDateTable_09fa74eb-a217-44c4-b5cc-fe636859e09a
+
+ref role Risk_Executive
+ref role Regional_Manager_Southeast
+ref role Branch_Manager_BR001
+

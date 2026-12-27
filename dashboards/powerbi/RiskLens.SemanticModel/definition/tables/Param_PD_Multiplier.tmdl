@@ -1,0 +1,18 @@
+table Param_PD_Multiplier
+	lineageTag: a8ff8417-088b-4454-a2d1-df1a088b07db
+
+	measure 'PD Multiplier Value' = SELECTEDVALUE('Param_PD_Multiplier'[PD Multiplier], 1.0)
+		formatString: 0.00"x"
+		lineageTag: 493f3c74-60e8-49eb-8ede-c20cfda481ba
+
+	column 'PD Multiplier'
+		dataType: double
+		formatString: 0.00"x"
+		lineageTag: a2f4f6b8-a19a-41c2-8eda-d636a2abda2b
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition Param_PD_Multiplier = calculated
+		mode: import
+		source = GENERATESERIES(0.5, 2.5, 0.05)
+

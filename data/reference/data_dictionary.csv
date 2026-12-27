@@ -1,0 +1,214 @@
+table_name,table_description,row_count,column_name,data_type,column_role,null_count,distinct_count,sample_value
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,full_date,str,Attribute/Metric,0,1096,2023-01-01
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,date_key,int64,FK,0,1096,20230101
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,year,int32,Attribute/Metric,0,3,2023
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,quarter,int32,Attribute/Metric,0,4,1
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,quarter_label,str,Attribute/Metric,0,12,Q1 2023
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,year_quarter_sort,int32,Attribute/Metric,0,12,20231
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,month_num,int32,Attribute/Metric,0,12,1
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,month_name,str,Attribute/Metric,0,12,January
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,month_short,str,Attribute/Metric,0,12,Jan
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,year_month,str,Attribute/Metric,0,36,2023-01
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,month_year_label,str,Attribute/Metric,0,36,Jan 2023
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,year_month_sort,int32,Attribute/Metric,0,36,202301
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,week_of_year,int64,Attribute/Metric,0,52,52
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,day_of_month,int32,Attribute/Metric,0,31,1
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,day_of_week_num,int32,Attribute/Metric,0,7,7
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,day_of_week_name,str,Attribute/Metric,0,7,Sunday
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,is_weekend,int64,Attribute/Metric,0,2,1
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,is_month_end,int64,Attribute/Metric,0,2,0
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,is_quarter_end,int64,Attribute/Metric,0,2,0
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,fiscal_year,int32,Attribute/Metric,0,3,2023
+dim_date,Calendar date dimension (2023-2025) for Time Intelligence.,1096,fiscal_quarter,str,Attribute/Metric,0,12,FY2023-Q1
+dim_geography,60 US metro markets across 6 regions with lat/lon & macro risk index.,60,geo_key,int64,PK,0,60,1
+dim_geography,60 US metro markets across 6 regions with lat/lon & macro risk index.,60,city,str,Attribute/Metric,0,59,New York
+dim_geography,60 US metro markets across 6 regions with lat/lon & macro risk index.,60,state,str,Attribute/Metric,0,36,NY
+dim_geography,60 US metro markets across 6 regions with lat/lon & macro risk index.,60,country,str,Attribute/Metric,0,1,United States
+dim_geography,60 US metro markets across 6 regions with lat/lon & macro risk index.,60,region,str,Attribute/Metric,0,6,Northeast
+dim_geography,60 US metro markets across 6 regions with lat/lon & macro risk index.,60,latitude,float64,Attribute/Metric,0,60,40.7128
+dim_geography,60 US metro markets across 6 regions with lat/lon & macro risk index.,60,longitude,float64,Attribute/Metric,0,60,-74.006
+dim_geography,60 US metro markets across 6 regions with lat/lon & macro risk index.,60,population_tier,str,Attribute/Metric,0,3,Metro-Tier 1
+dim_geography,60 US metro markets across 6 regions with lat/lon & macro risk index.,60,median_household_income,int64,Attribute/Metric,0,36,92000
+dim_geography,60 US metro markets across 6 regions with lat/lon & macro risk index.,60,unemployment_rate_pct,float64,Attribute/Metric,0,26,4.1
+dim_geography,60 US metro markets across 6 regions with lat/lon & macro risk index.,60,region_risk_index,float64,Attribute/Metric,0,32,0.96
+dim_branch,"60 bank branches with tier, staff, digital adoption & operating cost.",60,branch_id,str,PK,0,60,BR-001
+dim_branch,"60 bank branches with tier, staff, digital adoption & operating cost.",60,branch_name,str,Attribute/Metric,0,60,New York Regional Hub Branch
+dim_branch,"60 bank branches with tier, staff, digital adoption & operating cost.",60,geo_key,int64,FK,0,60,1
+dim_branch,"60 bank branches with tier, staff, digital adoption & operating cost.",60,region,str,Attribute/Metric,0,6,Northeast
+dim_branch,"60 bank branches with tier, staff, digital adoption & operating cost.",60,state,str,Attribute/Metric,0,36,NY
+dim_branch,"60 bank branches with tier, staff, digital adoption & operating cost.",60,city,str,Attribute/Metric,0,59,New York
+dim_branch,"60 bank branches with tier, staff, digital adoption & operating cost.",60,branch_tier,str,Attribute/Metric,0,5,Regional Hub
+dim_branch,"60 bank branches with tier, staff, digital adoption & operating cost.",60,opening_year,int64,Attribute/Metric,0,21,2000
+dim_branch,"60 bank branches with tier, staff, digital adoption & operating cost.",60,staff_count,int64,Attribute/Metric,0,33,51
+dim_branch,"60 bank branches with tier, staff, digital adoption & operating cost.",60,digital_adoption_pct,float64,Attribute/Metric,0,57,88.3
+dim_branch,"60 bank branches with tier, staff, digital adoption & operating cost.",60,annual_operating_cost,int64,Attribute/Metric,0,60,2589981
+dim_branch,"60 bank branches with tier, staff, digital adoption & operating cost.",60,branch_manager,str,Attribute/Metric,0,20,Elena Vance
+dim_branch,"60 bank branches with tier, staff, digital adoption & operating cost.",60,branch_status,str,Attribute/Metric,0,1,Active
+dim_loan_product,"6 banking loan products with APR bands, collateral flag & base LGD.",6,product_id,str,PK,0,6,PRD-MTG
+dim_loan_product,"6 banking loan products with APR bands, collateral flag & base LGD.",6,product_name,str,Attribute/Metric,0,6,Mortgage
+dim_loan_product,"6 banking loan products with APR bands, collateral flag & base LGD.",6,product_category,str,Attribute/Metric,0,4,Secured
+dim_loan_product,"6 banking loan products with APR bands, collateral flag & base LGD.",6,min_apr,float64,Attribute/Metric,0,6,0.056
+dim_loan_product,"6 banking loan products with APR bands, collateral flag & base LGD.",6,max_apr,float64,Attribute/Metric,0,6,0.078
+dim_loan_product,"6 banking loan products with APR bands, collateral flag & base LGD.",6,min_amount,int64,Attribute/Metric,0,6,120000
+dim_loan_product,"6 banking loan products with APR bands, collateral flag & base LGD.",6,max_amount,int64,Attribute/Metric,0,6,750000
+dim_loan_product,"6 banking loan products with APR bands, collateral flag & base LGD.",6,max_term_months,int64,Attribute/Metric,0,5,360
+dim_loan_product,"6 banking loan products with APR bands, collateral flag & base LGD.",6,is_collateralized,int64,Attribute/Metric,0,2,1
+dim_loan_product,"6 banking loan products with APR bands, collateral flag & base LGD.",6,base_lgd,float64,Attribute/Metric,0,6,0.24
+dim_loan_product,"6 banking loan products with APR bands, collateral flag & base LGD.",6,servicing_cost_bps,int64,Attribute/Metric,0,6,55
+dim_loan_product,"6 banking loan products with APR bands, collateral flag & base LGD.",6,risk_weight_factor,float64,Attribute/Metric,0,3,0.5
+dim_macro_scenario,5 macroeconomic stress-testing scenarios.,5,scenario_id,str,PK,0,5,SCN-BASE
+dim_macro_scenario,5 macroeconomic stress-testing scenarios.,5,scenario_name,str,Attribute/Metric,0,5,Base Case
+dim_macro_scenario,5 macroeconomic stress-testing scenarios.,5,pd_multiplier,float64,Attribute/Metric,0,5,1.0
+dim_macro_scenario,5 macroeconomic stress-testing scenarios.,5,lgd_delta,float64,Attribute/Metric,0,5,0.0
+dim_macro_scenario,5 macroeconomic stress-testing scenarios.,5,rate_shock_bps,int64,Attribute/Metric,0,5,0
+dim_macro_scenario,5 macroeconomic stress-testing scenarios.,5,unemployment_delta_pp,float64,Attribute/Metric,0,5,0.0
+dim_macro_scenario,5 macroeconomic stress-testing scenarios.,5,recovery_multiplier,float64,Attribute/Metric,0,5,1.0
+dim_macro_scenario,5 macroeconomic stress-testing scenarios.,5,fraud_multiplier,float64,Attribute/Metric,0,5,1.0
+dim_macro_scenario,5 macroeconomic stress-testing scenarios.,5,description,str,Attribute/Metric,0,5,Stable baseline macro trajectory.
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,customer_id,str,PK,0,28000,CUST-000001
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,home_branch_id,str,FK,0,60,BR-043
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,geo_key,int64,FK,0,60,43
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,age,int64,Attribute/Metric,0,56,49
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,age_band,str,Attribute/Metric,0,5,40-49
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,gender,str,Attribute/Metric,0,3,Male
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,education_level,str,Attribute/Metric,0,5,Associate
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,employment_status,str,Attribute/Metric,0,6,Salaried
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,employment_years,float64,Attribute/Metric,0,353,10.3
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,annual_income,float64,Attribute/Metric,0,2267,57300.0
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,income_tier,str,Attribute/Metric,0,4,Middle ($55k-$94k)
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,housing_status,str,Attribute/Metric,0,4,Own Free & Clear
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,marital_status,str,Attribute/Metric,0,4,Married
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,dependents,int64,Attribute/Metric,0,6,1
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,customer_segment,str,Attribute/Metric,0,5,Core Retail
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,acquisition_channel,str,Attribute/Metric,0,5,Web Portal
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,tenure_months,int64,Attribute/Metric,0,95,77
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,initial_credit_score,int64,Attribute/Metric,0,371,714
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,current_credit_score,int64,Attribute/Metric,0,386,727
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,credit_score_band,str,Attribute/Metric,0,5,Prime (700-759)
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,existing_monthly_debt,float64,Attribute/Metric,0,26551,1435.97
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,account_balance,float64,Attribute/Metric,0,27924,23660.72
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,is_digital_user,int64,Attribute/Metric,0,2,1
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,onboarding_date,str,Attribute/Metric,0,2835,2019-08-12
+dim_customer,"28,000 synthetic banking customers (SYNTHETIC_BENCHMARK_V1).",28000,data_origin,str,Attribute/Metric,0,1,SYNTHETIC_BENCHMARK_V1
+fact_credit_score_history,"84,000 annual credit score snapshots (2023-2025) for risk migration.",84000,snapshot_id,str,PK,0,84000,CS-2023-000001
+fact_credit_score_history,"84,000 annual credit score snapshots (2023-2025) for risk migration.",84000,customer_id,str,FK,0,28000,CUST-000001
+fact_credit_score_history,"84,000 annual credit score snapshots (2023-2025) for risk migration.",84000,date_key,int64,FK,0,3,20231231
+fact_credit_score_history,"84,000 annual credit score snapshots (2023-2025) for risk migration.",84000,snapshot_year,int64,Attribute/Metric,0,3,2023
+fact_credit_score_history,"84,000 annual credit score snapshots (2023-2025) for risk migration.",84000,credit_score,int64,Attribute/Metric,0,404,714
+fact_credit_score_history,"84,000 annual credit score snapshots (2023-2025) for risk migration.",84000,prior_credit_score,int64,Attribute/Metric,0,396,714
+fact_credit_score_history,"84,000 annual credit score snapshots (2023-2025) for risk migration.",84000,score_change,int64,Attribute/Metric,0,251,0
+fact_credit_score_history,"84,000 annual credit score snapshots (2023-2025) for risk migration.",84000,credit_score_band,str,Attribute/Metric,0,5,Prime (700-759)
+fact_credit_score_history,"84,000 annual credit score snapshots (2023-2025) for risk migration.",84000,prior_risk_tier,str,Attribute/Metric,0,4,Moderate Risk
+fact_credit_score_history,"84,000 annual credit score snapshots (2023-2025) for risk migration.",84000,current_risk_tier,str,Attribute/Metric,0,4,Moderate Risk
+fact_credit_score_history,"84,000 annual credit score snapshots (2023-2025) for risk migration.",84000,migration_direction,str,Attribute/Metric,0,3,Stable
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,application_id,str,PK,0,55000,APP-000001
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,customer_id,str,FK,0,24097,CUST-015986
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,branch_id,str,FK,0,60,BR-036
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,geo_key,int64,FK,0,60,36
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,product_id,str,FK,0,6,PRD-SMB
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,application_date_key,int64,FK,0,1096,20230216
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,application_date,str,Attribute/Metric,0,1096,2023-02-16
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,channel,str,Attribute/Metric,0,4,Online Web
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,requested_amount,float64,Attribute/Metric,0,5105,128000.0
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,approved_amount,float64,Attribute/Metric,0,4696,110600.0
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,credit_score_at_app,int64,Attribute/Metric,0,406,667
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,dti_ratio,float64,Attribute/Metric,0,7388,0.589
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,ltv_ratio,float64,Attribute/Metric,0,6718,0.5701
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,interest_rate_offered,float64,Attribute/Metric,0,1986,0.1256
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,term_months,int64,Attribute/Metric,0,11,60
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,underwriting_tier,str,Attribute/Metric,0,4,Tier 3 - Manual Review
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,decision,str,Attribute/Metric,0,2,Approved
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,is_approved,int64,Attribute/Metric,0,2,1
+fact_loan_applications,"55,000 loan applications (2023-2025) with underwriting outcomes.",55000,rejection_reason,str,Attribute/Metric,0,6,Not Applicable
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,loan_id,str,PK,0,47036,LN-000001
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,application_id,str,FK,0,47036,APP-000001
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,customer_id,str,FK,0,21947,CUST-015986
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,branch_id,str,FK,0,60,BR-036
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,geo_key,int64,FK,0,60,36
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,product_id,str,FK,0,6,PRD-SMB
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,origination_date_key,int64,FK,0,1094,20230226
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,origination_date,str,Attribute/Metric,0,1094,2023-02-26
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,maturity_date,str,Attribute/Metric,0,6862,2028-02-26
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,vintage_year,int32,Attribute/Metric,0,3,2023
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,vintage_quarter,str,Attribute/Metric,0,12,Q1 2023
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,months_on_book,int64,Attribute/Metric,0,36,34
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,loan_amount,float64,Attribute/Metric,0,4695,110600.0
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,collateral_value,float64,Attribute/Metric,0,23719,224522.01
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,interest_rate,float64,Attribute/Metric,0,1854,0.1256
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,term_months,int64,Attribute/Metric,0,11,60
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,credit_score_at_orig,int64,Attribute/Metric,0,324,667
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,dti_ratio,float64,Attribute/Metric,0,5931,0.589
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,ltv_ratio,float64,Attribute/Metric,0,6326,0.5701
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,principal_paid,float64,Attribute/Metric,0,40041,53712.52
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,outstanding_balance,float64,Attribute/Metric,0,39206,56887.48
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,interest_paid,float64,Attribute/Metric,0,45867,28609.54
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,servicing_cost,float64,Attribute/Metric,0,35532,2254.1
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,days_past_due,int64,Attribute/Metric,0,270,0
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,delinquency_bucket,str,Attribute/Metric,0,6,Current (0 DPD)
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,loan_status,str,Attribute/Metric,0,6,Current
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,is_npl,int64,Attribute/Metric,0,2,0
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,is_default,int64,Attribute/Metric,0,2,0
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,is_paid_off,int64,Attribute/Metric,0,2,0
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,pd_estimate,float64,Attribute/Metric,0,16766,0.22477
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,lgd_estimate,float64,Attribute/Metric,0,7130,0.4185
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,ead_amount,float64,Attribute/Metric,0,39201,56887.48
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,expected_credit_loss,float64,Attribute/Metric,0,35561,5351.19
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,gross_charge_off,float64,Attribute/Metric,0,3239,0.0
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,recovery_amount,float64,Attribute/Metric,0,3237,0.0
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,net_loss,float64,Attribute/Metric,0,3233,0.0
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,risk_adjusted_profit,float64,Attribute/Metric,0,45891,23679.84
+fact_loans,"Approved loans with PD, LGD, EAD, ECL, DPD, recovery & risk-adjusted profit.",47036,risk_tier,str,Attribute/Metric,0,5,High Risk
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,repayment_id,str,PK,0,220052,REP-0000001
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,loan_id,str,FK,0,47036,LN-000001
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,customer_id,str,FK,0,21947,CUST-015986
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,branch_id,str,FK,0,60,BR-036
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,installment_number,int64,Attribute/Metric,0,5,1
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,due_date_key,int64,FK,0,884,20230924
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,due_date,str,Attribute/Metric,0,884,2023-09-24
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,payment_date,str,Attribute/Metric,0,1034,2023-09-24
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,scheduled_amount,float64,Attribute/Metric,0,41566,2491.65
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,principal_component,float64,Attribute/Metric,0,108654,1245.83
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,interest_component,float64,Attribute/Metric,0,86934,1245.82
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,amount_paid,float64,Attribute/Metric,0,55576,2491.65
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,late_fee,float64,Attribute/Metric,0,5752,0.0
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,days_past_due,int64,Attribute/Metric,0,270,0
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,payment_status,str,Attribute/Metric,0,5,On-Time
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,payment_method,str,Attribute/Metric,0,5,Auto-Debit ACH
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,is_late,int64,Attribute/Metric,0,2,0
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,is_missed,int64,Attribute/Metric,0,2,0
+fact_repayments,Scheduled/actual loan repayments linked to loans & customers.,220052,is_recovery_event,int64,Attribute/Metric,0,2,0
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,transaction_id,str,PK,0,220000,TX-0000001
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,customer_id,str,FK,0,27990,CUST-009622
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,branch_id,str,FK,0,60,BR-014
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,date_key,int64,FK,0,1096,20240905
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,transaction_date,str,Attribute/Metric,0,1096,2024-09-05
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,transaction_timestamp,str,Attribute/Metric,0,219636,2024-09-05 13:53:39
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,transaction_hour,int64,Attribute/Metric,0,24,13
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,transaction_type,str,Attribute/Metric,0,7,Transfer
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,channel,str,Attribute/Metric,0,6,Branch
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,merchant_category,str,Attribute/Metric,0,9,Banking/Internal
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,amount,float64,Attribute/Metric,0,91407,146.25
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,balance_before,float64,Attribute/Metric,0,214401,32080.46
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,balance_after,float64,Attribute/Metric,0,213854,31934.21
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,is_international,int64,Attribute/Metric,0,2,0
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,is_new_device,int64,Attribute/Metric,0,2,0
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,geo_distance_km,float64,Attribute/Metric,0,19224,1050.1
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,velocity_24h,int64,Attribute/Metric,0,17,1
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,amount_vs_avg_ratio,float64,Attribute/Metric,0,3109,0.9
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,is_fraud,int64,Attribute/Metric,0,2,0
+fact_transactions,"220,000 banking transactions with PaySim-inspired fraud anomalies.",220000,fraud_typology,str,Attribute/Metric,0,6,Legitimate
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,alert_id,str,PK,0,8038,ALT-000001
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,transaction_id,str,FK,0,8038,TX-0000050
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,customer_id,str,FK,0,7005,CUST-021443
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,branch_id,str,FK,0,60,BR-011
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,date_key,int64,FK,0,1095,20230225
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,alert_date,str,Attribute/Metric,0,1095,2023-02-25
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,rule_risk_score,float64,Attribute/Metric,0,835,69.0
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,severity,str,Attribute/Metric,0,3,High
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,alert_reason,str,Attribute/Metric,0,4,Cross-Border / Geo Jump
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,alert_status,str,Attribute/Metric,0,3,Confirmed Fraud
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,is_confirmed_fraud,int64,Attribute/Metric,0,2,1
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,confirmed_fraud_loss,float64,Attribute/Metric,0,2837,6064.12
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,recovered_fraud_amount,float64,Attribute/Metric,0,2813,1232.37
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,net_fraud_loss,float64,Attribute/Metric,0,2835,4831.75
+fact_fraud_alerts,"Rule-engine fraud alerts with TP/FP outcomes, losses & recoveries.",8038,resolution_hours,float64,Attribute/Metric,0,476,24.6

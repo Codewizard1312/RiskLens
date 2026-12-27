@@ -1,0 +1,3389 @@
+{
+  "Q01": {
+    "title": "Title\" ... \";\"",
+    "row_count": 1,
+    "columns": [
+      "total_loans",
+      "total_portfolio_value",
+      "total_outstanding_balance",
+      "total_interest_income",
+      "total_ecl",
+      "total_net_credit_loss",
+      "total_risk_adjusted_profit",
+      "default_rate_pct",
+      "npl_ratio_balance_pct",
+      "par_30_plus_pct",
+      "recovery_rate_pct",
+      "avg_credit_score",
+      "avg_dti_pct",
+      "avg_ltv_collateralized_pct",
+      "avg_pd_pct",
+      "avg_lgd_pct",
+      "total_ead"
+    ],
+    "rows": [
+      {
+        "total_loans": 47036,
+        "total_portfolio_value": 3826188500.0,
+        "total_outstanding_balance": 3182822511.96,
+        "total_interest_income": 344503979.2,
+        "total_ecl": 51862848.94,
+        "total_net_credit_loss": 59348355.99,
+        "total_risk_adjusted_profit": 233466889.23,
+        "default_rate_pct": 6.88,
+        "npl_ratio_balance_pct": 7.11,
+        "par_30_plus_pct": 11.23,
+        "recovery_rate_pct": 61.56,
+        "avg_credit_score": 697.7,
+        "avg_dti_pct": 37.25,
+        "avg_ltv_collateralized_pct": 77.87,
+        "avg_pd_pct": 6.85,
+        "avg_lgd_pct": 49.84,
+        "total_ead": 3188480157.04
+      }
+    ]
+  },
+  "Q02": {
+    "title": "Application Approval & Rejection Funnel by Year",
+    "row_count": 3,
+    "columns": [
+      "year",
+      "total_applications",
+      "approved_count",
+      "rejected_count",
+      "approval_rate_pct",
+      "rejection_rate_pct",
+      "requested_volume",
+      "approved_volume"
+    ],
+    "rows": [
+      {
+        "year": 2023,
+        "total_applications": 15736,
+        "approved_count": 13492,
+        "rejected_count": 2244,
+        "approval_rate_pct": 85.74,
+        "rejection_rate_pct": 14.26,
+        "requested_volume": 1412282300.0,
+        "approved_volume": 1077122200.0
+      },
+      {
+        "year": 2024,
+        "total_applications": 18257,
+        "approved_count": 15569,
+        "rejected_count": 2688,
+        "approval_rate_pct": 85.28,
+        "rejection_rate_pct": 14.72,
+        "requested_volume": 1666532000.0,
+        "approved_volume": 1264841200.0
+      },
+      {
+        "year": 2025,
+        "total_applications": 21007,
+        "approved_count": 17975,
+        "rejected_count": 3032,
+        "approval_rate_pct": 85.57,
+        "rejection_rate_pct": 14.43,
+        "requested_volume": 1929504200.0,
+        "approved_volume": 1484225100.0
+      }
+    ]
+  },
+  "Q03": {
+    "title": "Top Rejection Reasons & Average Borrower Profile",
+    "row_count": 5,
+    "columns": [
+      "rejection_reason",
+      "rejected_apps",
+      "share_of_rejections_pct",
+      "avg_credit_score",
+      "avg_dti_pct",
+      "avg_requested_amount"
+    ],
+    "rows": [
+      {
+        "rejection_reason": "High DTI Ratio",
+        "rejected_apps": 4225,
+        "share_of_rejections_pct": 53.05,
+        "avg_credit_score": 638.5,
+        "avg_dti_pct": 68.09,
+        "avg_requested_amount": 153133.25
+      },
+      {
+        "rejection_reason": "Low Credit Score",
+        "rejected_apps": 2623,
+        "share_of_rejections_pct": 32.94,
+        "avg_credit_score": 548.3,
+        "avg_dti_pct": 51.26,
+        "avg_requested_amount": 73867.9
+      },
+      {
+        "rejection_reason": "Policy / Thin Credit File",
+        "rejected_apps": 796,
+        "share_of_rejections_pct": 9.99,
+        "avg_credit_score": 607.4,
+        "avg_dti_pct": 41.19,
+        "avg_requested_amount": 59585.18
+      },
+      {
+        "rejection_reason": "Excessive LTV",
+        "rejected_apps": 196,
+        "share_of_rejections_pct": 2.46,
+        "avg_credit_score": 611.9,
+        "avg_dti_pct": 39.74,
+        "avg_requested_amount": 62249.49
+      },
+      {
+        "rejection_reason": "Insufficient Income",
+        "rejected_apps": 124,
+        "share_of_rejections_pct": 1.56,
+        "avg_credit_score": 600.7,
+        "avg_dti_pct": 40.5,
+        "avg_requested_amount": 13704.03
+      }
+    ]
+  },
+  "Q04": {
+    "title": "Monthly Origination Volume, Running Total & 3-Month Moving Average",
+    "row_count": 36,
+    "columns": [
+      "year_month",
+      "loan_count",
+      "monthly_originated",
+      "cumulative_originated",
+      "ma3_originated",
+      "mom_growth_pct",
+      "monthly_ecl"
+    ],
+    "rows": [
+      {
+        "year_month": "2023-01",
+        "loan_count": 715,
+        "monthly_originated": 61150400.0,
+        "cumulative_originated": 61150400.0,
+        "ma3_originated": 61150400.0,
+        "mom_growth_pct": NaN,
+        "monthly_ecl": 630131.94
+      },
+      {
+        "year_month": "2023-02",
+        "loan_count": 929,
+        "monthly_originated": 71326900.0,
+        "cumulative_originated": 132477300.0,
+        "ma3_originated": 66238650.0,
+        "mom_growth_pct": 16.64,
+        "monthly_ecl": 743776.32
+      },
+      {
+        "year_month": "2023-03",
+        "loan_count": 1104,
+        "monthly_originated": 94979900.0,
+        "cumulative_originated": 227457200.0,
+        "ma3_originated": 75819066.67,
+        "mom_growth_pct": 33.16,
+        "monthly_ecl": 1103058.04
+      },
+      {
+        "year_month": "2023-04",
+        "loan_count": 1172,
+        "monthly_originated": 89405800.0,
+        "cumulative_originated": 316863000.0,
+        "ma3_originated": 85237533.33,
+        "mom_growth_pct": -5.87,
+        "monthly_ecl": 986516.33
+      },
+      {
+        "year_month": "2023-05",
+        "loan_count": 1253,
+        "monthly_originated": 99879700.0,
+        "cumulative_originated": 416742700.0,
+        "ma3_originated": 94755133.33,
+        "mom_growth_pct": 11.72,
+        "monthly_ecl": 1156635.22
+      },
+      {
+        "year_month": "2023-06",
+        "loan_count": 1272,
+        "monthly_originated": 105090200.0,
+        "cumulative_originated": 521832900.0,
+        "ma3_originated": 98125233.33,
+        "mom_growth_pct": 5.22,
+        "monthly_ecl": 1132955.36
+      },
+      {
+        "year_month": "2023-07",
+        "loan_count": 1216,
+        "monthly_originated": 95662400.0,
+        "cumulative_originated": 617495300.0,
+        "ma3_originated": 100210766.67,
+        "mom_growth_pct": -8.97,
+        "monthly_ecl": 1081323.46
+      },
+      {
+        "year_month": "2023-08",
+        "loan_count": 1306,
+        "monthly_originated": 105271500.0,
+        "cumulative_originated": 722766800.0,
+        "ma3_originated": 102008033.33,
+        "mom_growth_pct": 10.04,
+        "monthly_ecl": 1174328.87
+      },
+      {
+        "year_month": "2023-09",
+        "loan_count": 1137,
+        "monthly_originated": 88264500.0,
+        "cumulative_originated": 811031300.0,
+        "ma3_originated": 96399466.67,
+        "mom_growth_pct": -16.16,
+        "monthly_ecl": 944384.88
+      },
+      {
+        "year_month": "2023-10",
+        "loan_count": 1094,
+        "monthly_originated": 82334900.0,
+        "cumulative_originated": 893366200.0,
+        "ma3_originated": 91956966.67,
+        "mom_growth_pct": -6.72,
+        "monthly_ecl": 1019306.7
+      },
+      {
+        "year_month": "2023-11",
+        "loan_count": 1026,
+        "monthly_originated": 82493700.0,
+        "cumulative_originated": 975859900.0,
+        "ma3_originated": 84364366.67,
+        "mom_growth_pct": 0.19,
+        "monthly_ecl": 1027413.4
+      },
+      {
+        "year_month": "2023-12",
+        "loan_count": 980,
+        "monthly_originated": 76240600.0,
+        "cumulative_originated": 1052100500.0,
+        "ma3_originated": 80356400.0,
+        "mom_growth_pct": -7.58,
+        "monthly_ecl": 902444.06
+      },
+      {
+        "year_month": "2024-01",
+        "loan_count": 1084,
+        "monthly_originated": 91576100.0,
+        "cumulative_originated": 1143676600.0,
+        "ma3_originated": 83436800.0,
+        "mom_growth_pct": 20.11,
+        "monthly_ecl": 1316085.52
+      },
+      {
+        "year_month": "2024-02",
+        "loan_count": 1105,
+        "monthly_originated": 91827100.0,
+        "cumulative_originated": 1235503700.0,
+        "ma3_originated": 86547933.33,
+        "mom_growth_pct": 0.27,
+        "monthly_ecl": 1548557.55
+      },
+      {
+        "year_month": "2024-03",
+        "loan_count": 1289,
+        "monthly_originated": 103994100.0,
+        "cumulative_originated": 1339497800.0,
+        "ma3_originated": 95799100.0,
+        "mom_growth_pct": 13.25,
+        "monthly_ecl": 1660692.21
+      },
+      {
+        "year_month": "2024-04",
+        "loan_count": 1350,
+        "monthly_originated": 104007100.0,
+        "cumulative_originated": 1443504900.0,
+        "ma3_originated": 99942766.67,
+        "mom_growth_pct": 0.01,
+        "monthly_ecl": 1727922.14
+      },
+      {
+        "year_month": "2024-05",
+        "loan_count": 1404,
+        "monthly_originated": 116166600.0,
+        "cumulative_originated": 1559671500.0,
+        "ma3_originated": 108055933.33,
+        "mom_growth_pct": 11.69,
+        "monthly_ecl": 2005410.52
+      },
+      {
+        "year_month": "2024-06",
+        "loan_count": 1506,
+        "monthly_originated": 118932300.0,
+        "cumulative_originated": 1678603800.0,
+        "ma3_originated": 113035333.33,
+        "mom_growth_pct": 2.38,
+        "monthly_ecl": 2179592.03
+      },
+      {
+        "year_month": "2024-07",
+        "loan_count": 1500,
+        "monthly_originated": 126362900.0,
+        "cumulative_originated": 1804966700.0,
+        "ma3_originated": 120487266.67,
+        "mom_growth_pct": 6.25,
+        "monthly_ecl": 2125457.51
+      },
+      {
+        "year_month": "2024-08",
+        "loan_count": 1428,
+        "monthly_originated": 118498300.0,
+        "cumulative_originated": 1923465000.0,
+        "ma3_originated": 121264500.0,
+        "mom_growth_pct": -6.22,
+        "monthly_ecl": 2166826.91
+      },
+      {
+        "year_month": "2024-09",
+        "loan_count": 1333,
+        "monthly_originated": 105322100.0,
+        "cumulative_originated": 2028787100.0,
+        "ma3_originated": 116727766.67,
+        "mom_growth_pct": -11.12,
+        "monthly_ecl": 1991744.49
+      },
+      {
+        "year_month": "2024-10",
+        "loan_count": 1314,
+        "monthly_originated": 101845500.0,
+        "cumulative_originated": 2130632600.0,
+        "ma3_originated": 108555300.0,
+        "mom_growth_pct": -3.3,
+        "monthly_ecl": 1927246.3
+      },
+      {
+        "year_month": "2024-11",
+        "loan_count": 1091,
+        "monthly_originated": 88569300.0,
+        "cumulative_originated": 2219201900.0,
+        "ma3_originated": 98578966.67,
+        "mom_growth_pct": -13.04,
+        "monthly_ecl": 1794994.23
+      },
+      {
+        "year_month": "2024-12",
+        "loan_count": 1147,
+        "monthly_originated": 96900400.0,
+        "cumulative_originated": 2316102300.0,
+        "ma3_originated": 95771733.33,
+        "mom_growth_pct": 9.41,
+        "monthly_ecl": 1896102.94
+      },
+      {
+        "year_month": "2025-01",
+        "loan_count": 1263,
+        "monthly_originated": 106296200.0,
+        "cumulative_originated": 2422398500.0,
+        "ma3_originated": 97255300.0,
+        "mom_growth_pct": 9.7,
+        "monthly_ecl": 1615464.62
+      },
+      {
+        "year_month": "2025-02",
+        "loan_count": 1298,
+        "monthly_originated": 111314700.0,
+        "cumulative_originated": 2533713200.0,
+        "ma3_originated": 104837100.0,
+        "mom_growth_pct": 4.72,
+        "monthly_ecl": 1643029.92
+      },
+      {
+        "year_month": "2025-03",
+        "loan_count": 1500,
+        "monthly_originated": 119840600.0,
+        "cumulative_originated": 2653553800.0,
+        "ma3_originated": 112483833.33,
+        "mom_growth_pct": 7.66,
+        "monthly_ecl": 1830959.72
+      },
+      {
+        "year_month": "2025-04",
+        "loan_count": 1621,
+        "monthly_originated": 137528400.0,
+        "cumulative_originated": 2791082200.0,
+        "ma3_originated": 122894566.67,
+        "mom_growth_pct": 14.76,
+        "monthly_ecl": 1643502.05
+      },
+      {
+        "year_month": "2025-05",
+        "loan_count": 1679,
+        "monthly_originated": 133365700.0,
+        "cumulative_originated": 2924447900.0,
+        "ma3_originated": 130244900.0,
+        "mom_growth_pct": -3.03,
+        "monthly_ecl": 1577023.17
+      },
+      {
+        "year_month": "2025-06",
+        "loan_count": 1627,
+        "monthly_originated": 138164000.0,
+        "cumulative_originated": 3062611900.0,
+        "ma3_originated": 136352700.0,
+        "mom_growth_pct": 3.6,
+        "monthly_ecl": 1572936.82
+      },
+      {
+        "year_month": "2025-07",
+        "loan_count": 1664,
+        "monthly_originated": 138232300.0,
+        "cumulative_originated": 3200844200.0,
+        "ma3_originated": 136587333.33,
+        "mom_growth_pct": 0.05,
+        "monthly_ecl": 1609315.3
+      },
+      {
+        "year_month": "2025-08",
+        "loan_count": 1662,
+        "monthly_originated": 137953900.0,
+        "cumulative_originated": 3338798100.0,
+        "ma3_originated": 138116733.33,
+        "mom_growth_pct": -0.2,
+        "monthly_ecl": 1714359.22
+      },
+      {
+        "year_month": "2025-09",
+        "loan_count": 1524,
+        "monthly_originated": 127448200.0,
+        "cumulative_originated": 3466246300.0,
+        "ma3_originated": 134544800.0,
+        "mom_growth_pct": -7.62,
+        "monthly_ecl": 1555166.49
+      },
+      {
+        "year_month": "2025-10",
+        "loan_count": 1421,
+        "monthly_originated": 112754700.0,
+        "cumulative_originated": 3579001000.0,
+        "ma3_originated": 126052266.67,
+        "mom_growth_pct": -11.53,
+        "monthly_ecl": 874140.11
+      },
+      {
+        "year_month": "2025-11",
+        "loan_count": 1326,
+        "monthly_originated": 108316000.0,
+        "cumulative_originated": 3687317000.0,
+        "ma3_originated": 116172966.67,
+        "mom_growth_pct": -3.94,
+        "monthly_ecl": 892345.66
+      },
+      {
+        "year_month": "2025-12",
+        "loan_count": 1696,
+        "monthly_originated": 138871500.0,
+        "cumulative_originated": 3826188500.0,
+        "ma3_originated": 119980733.33,
+        "mom_growth_pct": 28.21,
+        "monthly_ecl": 1091698.93
+      }
+    ]
+  },
+  "Q05": {
+    "title": "Year-over-Year Portfolio Growth Comparison (YoY)",
+    "row_count": 3,
+    "columns": [
+      "year",
+      "loans_originated",
+      "portfolio_originated",
+      "yoy_portfolio_growth_pct",
+      "interest_income",
+      "ecl_amount",
+      "default_rate_pct"
+    ],
+    "rows": [
+      {
+        "year": 2023,
+        "loans_originated": 13204,
+        "portfolio_originated": 1052100500.0,
+        "yoy_portfolio_growth_pct": NaN,
+        "interest_income": 165455651.41,
+        "ecl_amount": 11902274.58,
+        "default_rate_pct": 7.28
+      },
+      {
+        "year": 2024,
+        "loans_originated": 15551,
+        "portfolio_originated": 1264001800.0,
+        "yoy_portfolio_growth_pct": 20.14,
+        "interest_income": 129508893.3,
+        "ecl_amount": 22340632.35,
+        "default_rate_pct": 8.78
+      },
+      {
+        "year": 2025,
+        "loans_originated": 18281,
+        "portfolio_originated": 1510086200.0,
+        "yoy_portfolio_growth_pct": 19.47,
+        "interest_income": 49539434.49,
+        "ecl_amount": 17619942.01,
+        "default_rate_pct": 4.99
+      }
+    ]
+  },
+  "Q06": {
+    "title": "Loan Product Profitability & Risk-Adjusted Return Ranking",
+    "row_count": 6,
+    "columns": [
+      "product_name",
+      "product_category",
+      "loan_count",
+      "total_originated",
+      "outstanding_balance",
+      "avg_apr_pct",
+      "default_rate_pct",
+      "total_ecl",
+      "interest_income",
+      "risk_adjusted_profit",
+      "raroc_proxy_pct",
+      "profit_rank"
+    ],
+    "rows": [
+      {
+        "product_name": "Mortgage",
+        "product_category": "Secured",
+        "loan_count": 9559,
+        "total_originated": 2489009200.0,
+        "outstanding_balance": 2302140170.24,
+        "avg_apr_pct": 6.81,
+        "default_rate_pct": 4.36,
+        "total_ecl": 21719609.76,
+        "interest_income": 203268112.8,
+        "risk_adjusted_profit": 154904812.61,
+        "raroc_proxy_pct": 6.22,
+        "profit_rank": 1
+      },
+      {
+        "product_name": "Auto Loan",
+        "product_category": "Secured",
+        "loan_count": 10465,
+        "total_originated": 347255100.0,
+        "outstanding_balance": 225255164.66,
+        "avg_apr_pct": 8.9,
+        "default_rate_pct": 5.35,
+        "total_ecl": 4005586.76,
+        "interest_income": 29581171.22,
+        "risk_adjusted_profit": 20492816.2,
+        "raroc_proxy_pct": 5.9,
+        "profit_rank": 2
+      },
+      {
+        "product_name": "Small Business Loan",
+        "product_category": "Hybrid",
+        "loan_count": 3909,
+        "total_originated": 400128200.0,
+        "outstanding_balance": 298263446.89,
+        "avg_apr_pct": 11.15,
+        "default_rate_pct": 9.75,
+        "total_ecl": 12168684.01,
+        "interest_income": 43665168.61,
+        "risk_adjusted_profit": 20165496.96,
+        "raroc_proxy_pct": 5.04,
+        "profit_rank": 3
+      },
+      {
+        "product_name": "Personal Loan",
+        "product_category": "Unsecured",
+        "loan_count": 13625,
+        "total_originated": 277333700.0,
+        "outstanding_balance": 153777198.05,
+        "avg_apr_pct": 14.86,
+        "default_rate_pct": 8.56,
+        "total_ecl": 7582259.35,
+        "interest_income": 35268420.82,
+        "risk_adjusted_profit": 18583842.86,
+        "raroc_proxy_pct": 6.7,
+        "profit_rank": 4
+      },
+      {
+        "product_name": "Education Loan",
+        "product_category": "Unsecured",
+        "loan_count": 4714,
+        "total_originated": 220616200.0,
+        "outstanding_balance": 165668894.0,
+        "avg_apr_pct": 8.39,
+        "default_rate_pct": 4.9,
+        "total_ecl": 3529005.69,
+        "interest_income": 19242486.14,
+        "risk_adjusted_profit": 12319210.55,
+        "raroc_proxy_pct": 5.58,
+        "profit_rank": 5
+      },
+      {
+        "product_name": "Credit Line",
+        "product_category": "Revolving",
+        "loan_count": 4764,
+        "total_originated": 91846100.0,
+        "outstanding_balance": 37717638.12,
+        "avg_apr_pct": 19.25,
+        "default_rate_pct": 10.14,
+        "total_ecl": 2857703.37,
+        "interest_income": 13478619.61,
+        "risk_adjusted_profit": 7000710.05,
+        "raroc_proxy_pct": 7.62,
+        "profit_rank": 6
+      }
+    ]
+  },
+  "Q07": {
+    "title": "Delinquency Ageing Buckets (Current, 1-29, 30-59, 60-89, 90-119, 120+)",
+    "row_count": 6,
+    "columns": [
+      "delinquency_bucket",
+      "loan_count",
+      "pct_of_loans",
+      "exposure_usd",
+      "pct_of_balance",
+      "ecl_usd",
+      "avg_pd_pct"
+    ],
+    "rows": [
+      {
+        "delinquency_bucket": "Current (0 DPD)",
+        "loan_count": 31649,
+        "pct_of_loans": 80.54,
+        "exposure_usd": 2737842644.69,
+        "pct_of_balance": 86.02,
+        "ecl_usd": 34554287.75,
+        "avg_pd_pct": 4.98
+      },
+      {
+        "delinquency_bucket": "1-29 DPD",
+        "loan_count": 1328,
+        "pct_of_loans": 3.38,
+        "exposure_usd": 87590238.4,
+        "pct_of_balance": 2.75,
+        "ecl_usd": 2844943.1,
+        "avg_pd_pct": 12.39
+      },
+      {
+        "delinquency_bucket": "30-59 DPD",
+        "loan_count": 1248,
+        "pct_of_loans": 3.18,
+        "exposure_usd": 72677402.02,
+        "pct_of_balance": 2.28,
+        "ecl_usd": 2678493.61,
+        "avg_pd_pct": 12.6
+      },
+      {
+        "delinquency_bucket": "60-89 DPD",
+        "loan_count": 942,
+        "pct_of_loans": 2.4,
+        "exposure_usd": 58498241.24,
+        "pct_of_balance": 1.84,
+        "ecl_usd": 1966652.41,
+        "avg_pd_pct": 12.31
+      },
+      {
+        "delinquency_bucket": "90-119 DPD",
+        "loan_count": 889,
+        "pct_of_loans": 2.26,
+        "exposure_usd": 50957546.85,
+        "pct_of_balance": 1.6,
+        "ecl_usd": 1919666.35,
+        "avg_pd_pct": 12.99
+      },
+      {
+        "delinquency_bucket": "120+ DPD",
+        "loan_count": 3238,
+        "pct_of_loans": 8.24,
+        "exposure_usd": 175256438.76,
+        "pct_of_balance": 5.51,
+        "ecl_usd": 7898805.72,
+        "avg_pd_pct": 14.29
+      }
+    ]
+  },
+  "Q08": {
+    "title": "Loan Vintage & Cohort Performance Matrix",
+    "row_count": 12,
+    "columns": [
+      "vintage_year",
+      "vintage_quarter",
+      "originated_loans",
+      "originated_volume",
+      "avg_mob",
+      "cumulative_default_rate_pct",
+      "ever_30_plus_pct",
+      "net_credit_loss",
+      "net_loss_rate_pct"
+    ],
+    "rows": [
+      {
+        "vintage_year": 2023,
+        "vintage_quarter": "Q1 2023",
+        "originated_loans": 2748,
+        "originated_volume": 227457200.0,
+        "avg_mob": 33.9,
+        "cumulative_default_rate_pct": 7.79,
+        "ever_30_plus_pct": 13.43,
+        "net_credit_loss": 4036733.56,
+        "net_loss_rate_pct": 1.77
+      },
+      {
+        "vintage_year": 2023,
+        "vintage_quarter": "Q2 2023",
+        "originated_loans": 3697,
+        "originated_volume": 294375700.0,
+        "avg_mob": 31.0,
+        "cumulative_default_rate_pct": 7.63,
+        "ever_30_plus_pct": 12.2,
+        "net_credit_loss": 4543098.21,
+        "net_loss_rate_pct": 1.54
+      },
+      {
+        "vintage_year": 2023,
+        "vintage_quarter": "Q3 2023",
+        "originated_loans": 3659,
+        "originated_volume": 289198400.0,
+        "avg_mob": 28.0,
+        "cumulative_default_rate_pct": 6.94,
+        "ever_30_plus_pct": 13.2,
+        "net_credit_loss": 3923646.83,
+        "net_loss_rate_pct": 1.36
+      },
+      {
+        "vintage_year": 2023,
+        "vintage_quarter": "Q4 2023",
+        "originated_loans": 3100,
+        "originated_volume": 241069200.0,
+        "avg_mob": 25.1,
+        "cumulative_default_rate_pct": 6.81,
+        "ever_30_plus_pct": 12.94,
+        "net_credit_loss": 3784410.14,
+        "net_loss_rate_pct": 1.57
+      },
+      {
+        "vintage_year": 2024,
+        "vintage_quarter": "Q1 2024",
+        "originated_loans": 3478,
+        "originated_volume": 287397300.0,
+        "avg_mob": 21.9,
+        "cumulative_default_rate_pct": 8.68,
+        "ever_30_plus_pct": 15.64,
+        "net_credit_loss": 5457435.93,
+        "net_loss_rate_pct": 1.9
+      },
+      {
+        "vintage_year": 2024,
+        "vintage_quarter": "Q2 2024",
+        "originated_loans": 4260,
+        "originated_volume": 339106000.0,
+        "avg_mob": 19.0,
+        "cumulative_default_rate_pct": 9.08,
+        "ever_30_plus_pct": 17.42,
+        "net_credit_loss": 7291960.19,
+        "net_loss_rate_pct": 2.15
+      },
+      {
+        "vintage_year": 2024,
+        "vintage_quarter": "Q3 2024",
+        "originated_loans": 4261,
+        "originated_volume": 350183300.0,
+        "avg_mob": 16.0,
+        "cumulative_default_rate_pct": 8.59,
+        "ever_30_plus_pct": 17.32,
+        "net_credit_loss": 6751802.15,
+        "net_loss_rate_pct": 1.93
+      },
+      {
+        "vintage_year": 2024,
+        "vintage_quarter": "Q4 2024",
+        "originated_loans": 3552,
+        "originated_volume": 287315200.0,
+        "avg_mob": 13.0,
+        "cumulative_default_rate_pct": 8.73,
+        "ever_30_plus_pct": 17.68,
+        "net_credit_loss": 5689932.46,
+        "net_loss_rate_pct": 1.98
+      },
+      {
+        "vintage_year": 2025,
+        "vintage_quarter": "Q1 2025",
+        "originated_loans": 4061,
+        "originated_volume": 337451500.0,
+        "avg_mob": 9.9,
+        "cumulative_default_rate_pct": 7.78,
+        "ever_30_plus_pct": 15.27,
+        "net_credit_loss": 5941202.55,
+        "net_loss_rate_pct": 1.76
+      },
+      {
+        "vintage_year": 2025,
+        "vintage_quarter": "Q2 2025",
+        "originated_loans": 4927,
+        "originated_volume": 409058100.0,
+        "avg_mob": 7.0,
+        "cumulative_default_rate_pct": 4.57,
+        "ever_30_plus_pct": 10.51,
+        "net_credit_loss": 4555687.53,
+        "net_loss_rate_pct": 1.11
+      },
+      {
+        "vintage_year": 2025,
+        "vintage_quarter": "Q3 2025",
+        "originated_loans": 4850,
+        "originated_volume": 403634400.0,
+        "avg_mob": 4.0,
+        "cumulative_default_rate_pct": 5.01,
+        "ever_30_plus_pct": 10.82,
+        "net_credit_loss": 4763967.26,
+        "net_loss_rate_pct": 1.18
+      },
+      {
+        "vintage_year": 2025,
+        "vintage_quarter": "Q4 2025",
+        "originated_loans": 4443,
+        "originated_volume": 359942200.0,
+        "avg_mob": 0.9,
+        "cumulative_default_rate_pct": 2.88,
+        "ever_30_plus_pct": 6.71,
+        "net_credit_loss": 2608479.18,
+        "net_loss_rate_pct": 0.72
+      }
+    ]
+  },
+  "Q09": {
+    "title": "Credit Risk Tier Exposure & ECL Concentration",
+    "row_count": 5,
+    "columns": [
+      "risk_tier",
+      "loan_count",
+      "loan_share_pct",
+      "total_ead",
+      "ead_share_pct",
+      "total_ecl",
+      "ecl_share_pct",
+      "actual_default_rate_pct"
+    ],
+    "rows": [
+      {
+        "risk_tier": "Low Risk",
+        "loan_count": 17736,
+        "loan_share_pct": 37.71,
+        "total_ead": 1618351562.78,
+        "ead_share_pct": 50.76,
+        "total_ecl": 6868736.45,
+        "ecl_share_pct": 13.24,
+        "actual_default_rate_pct": 1.5
+      },
+      {
+        "risk_tier": "Moderate Risk",
+        "loan_count": 13348,
+        "loan_share_pct": 28.38,
+        "total_ead": 900424666.43,
+        "ead_share_pct": 28.24,
+        "total_ecl": 13215635.32,
+        "ecl_share_pct": 25.48,
+        "actual_default_rate_pct": 4.76
+      },
+      {
+        "risk_tier": "Elevated Risk",
+        "loan_count": 9654,
+        "loan_share_pct": 20.52,
+        "total_ead": 492041168.42,
+        "ead_share_pct": 15.43,
+        "total_ecl": 16266451.07,
+        "ecl_share_pct": 31.36,
+        "actual_default_rate_pct": 9.98
+      },
+      {
+        "risk_tier": "High Risk",
+        "loan_count": 4735,
+        "loan_share_pct": 10.07,
+        "total_ead": 149161478.72,
+        "ead_share_pct": 4.68,
+        "total_ecl": 10913897.02,
+        "ecl_share_pct": 21.04,
+        "actual_default_rate_pct": 18.54
+      },
+      {
+        "risk_tier": "Critical Risk",
+        "loan_count": 1563,
+        "loan_share_pct": 3.32,
+        "total_ead": 28501280.69,
+        "ead_share_pct": 0.89,
+        "total_ecl": 4598129.08,
+        "ecl_share_pct": 8.87,
+        "actual_default_rate_pct": 31.67
+      }
+    ]
+  },
+  "Q10": {
+    "title": "Regional Risk, Approval Rate & Profitability Assessment",
+    "row_count": 6,
+    "columns": [
+      "region",
+      "branch_count",
+      "loan_count",
+      "outstanding_balance",
+      "default_rate_pct",
+      "npl_ratio_pct",
+      "total_ecl",
+      "risk_adjusted_profit",
+      "avg_regional_unemployment_pct"
+    ],
+    "rows": [
+      {
+        "region": "Southwest",
+        "branch_count": 10,
+        "loan_count": 7610,
+        "outstanding_balance": 469544114.49,
+        "default_rate_pct": 7.35,
+        "npl_ratio_pct": 7.68,
+        "total_ecl": 8406107.89,
+        "risk_adjusted_profit": 34706341.99,
+        "avg_regional_unemployment_pct": 4.13
+      },
+      {
+        "region": "Midwest",
+        "branch_count": 10,
+        "loan_count": 7488,
+        "outstanding_balance": 459461028.21,
+        "default_rate_pct": 7.21,
+        "npl_ratio_pct": 7.97,
+        "total_ecl": 8149672.88,
+        "risk_adjusted_profit": 33488790.7,
+        "avg_regional_unemployment_pct": 4.16
+      },
+      {
+        "region": "Southeast",
+        "branch_count": 10,
+        "loan_count": 8266,
+        "outstanding_balance": 521409816.34,
+        "default_rate_pct": 7.2,
+        "npl_ratio_pct": 7.88,
+        "total_ecl": 8987435.88,
+        "risk_adjusted_profit": 36823411.69,
+        "avg_regional_unemployment_pct": 3.96
+      },
+      {
+        "region": "West",
+        "branch_count": 10,
+        "loan_count": 9108,
+        "outstanding_balance": 725485887.05,
+        "default_rate_pct": 6.81,
+        "npl_ratio_pct": 6.88,
+        "total_ecl": 10630796.04,
+        "risk_adjusted_profit": 52936996.46,
+        "avg_regional_unemployment_pct": 3.97
+      },
+      {
+        "region": "Mid-Atlantic",
+        "branch_count": 10,
+        "loan_count": 7478,
+        "outstanding_balance": 534601477.24,
+        "default_rate_pct": 6.57,
+        "npl_ratio_pct": 6.2,
+        "total_ecl": 8485251.12,
+        "risk_adjusted_profit": 39717468.7,
+        "avg_regional_unemployment_pct": 4.05
+      },
+      {
+        "region": "Northeast",
+        "branch_count": 10,
+        "loan_count": 7086,
+        "outstanding_balance": 472320188.63,
+        "default_rate_pct": 6.11,
+        "npl_ratio_pct": 6.23,
+        "total_ecl": 7203585.13,
+        "risk_adjusted_profit": 35793879.69,
+        "avg_regional_unemployment_pct": 4.03
+      }
+    ]
+  },
+  "Q11": {
+    "title": "Top 10 Riskiest Branches (Minimum 400 Loans)",
+    "row_count": 10,
+    "columns": [
+      "branch_id",
+      "branch_name",
+      "region",
+      "branch_tier",
+      "loan_count",
+      "outstanding_balance",
+      "default_rate_pct",
+      "total_ecl",
+      "total_net_loss",
+      "risk_rank"
+    ],
+    "rows": [
+      {
+        "branch_id": "BR-057",
+        "branch_name": "Las Vegas Urban Branch",
+        "region": "West",
+        "branch_tier": "Urban",
+        "loan_count": 665,
+        "outstanding_balance": 39668507.19,
+        "default_rate_pct": 11.73,
+        "total_ecl": 806611.8,
+        "total_net_loss": 1095147.38,
+        "risk_rank": 1
+      },
+      {
+        "branch_id": "BR-036",
+        "branch_name": "Cleveland Urban Branch",
+        "region": "Midwest",
+        "branch_tier": "Urban",
+        "loan_count": 583,
+        "outstanding_balance": 29848544.58,
+        "default_rate_pct": 10.63,
+        "total_ecl": 704707.35,
+        "total_net_loss": 851606.54,
+        "risk_rank": 2
+      },
+      {
+        "branch_id": "BR-020",
+        "branch_name": "Allentown Suburban Branch",
+        "region": "Mid-Atlantic",
+        "branch_tier": "Suburban",
+        "loan_count": 531,
+        "outstanding_balance": 36304621.5,
+        "default_rate_pct": 9.6,
+        "total_ecl": 617316.82,
+        "total_net_loss": 804023.43,
+        "risk_rank": 3
+      },
+      {
+        "branch_id": "BR-049",
+        "branch_name": "El Paso Suburban Branch",
+        "region": "Southwest",
+        "branch_tier": "Suburban",
+        "loan_count": 530,
+        "outstanding_balance": 24848379.08,
+        "default_rate_pct": 9.06,
+        "total_ecl": 568468.58,
+        "total_net_loss": 572043.33,
+        "risk_rank": 4
+      },
+      {
+        "branch_id": "BR-007",
+        "branch_name": "Albany Suburban Branch",
+        "region": "Northeast",
+        "branch_tier": "Suburban",
+        "loan_count": 579,
+        "outstanding_balance": 35308467.65,
+        "default_rate_pct": 8.98,
+        "total_ecl": 592589.67,
+        "total_net_loss": 962968.86,
+        "risk_rank": 5
+      },
+      {
+        "branch_id": "BR-024",
+        "branch_name": "Tampa Urban Branch",
+        "region": "Southeast",
+        "branch_tier": "Urban",
+        "loan_count": 610,
+        "outstanding_balance": 36693324.4,
+        "default_rate_pct": 8.85,
+        "total_ecl": 697523.89,
+        "total_net_loss": 1234323.2,
+        "risk_rank": 6
+      },
+      {
+        "branch_id": "BR-058",
+        "branch_name": "Salt Lake City Urban Branch",
+        "region": "West",
+        "branch_tier": "Urban",
+        "loan_count": 703,
+        "outstanding_balance": 56495130.48,
+        "default_rate_pct": 8.82,
+        "total_ecl": 753303.8,
+        "total_net_loss": 1373757.99,
+        "risk_rank": 7
+      },
+      {
+        "branch_id": "BR-014",
+        "branch_name": "Pittsburgh Urban Branch",
+        "region": "Mid-Atlantic",
+        "branch_tier": "Urban",
+        "loan_count": 688,
+        "outstanding_balance": 40221876.39,
+        "default_rate_pct": 8.72,
+        "total_ecl": 736649.49,
+        "total_net_loss": 989587.66,
+        "risk_rank": 8
+      },
+      {
+        "branch_id": "BR-030",
+        "branch_name": "Birmingham Suburban Branch",
+        "region": "Southeast",
+        "branch_tier": "Suburban",
+        "loan_count": 494,
+        "outstanding_balance": 27734391.72,
+        "default_rate_pct": 8.7,
+        "total_ecl": 576619.09,
+        "total_net_loss": 671005.97,
+        "risk_rank": 9
+      },
+      {
+        "branch_id": "BR-037",
+        "branch_name": "Kansas City Urban Branch",
+        "region": "Midwest",
+        "branch_tier": "Urban",
+        "loan_count": 608,
+        "outstanding_balance": 37537556.69,
+        "default_rate_pct": 8.55,
+        "total_ecl": 641980.27,
+        "total_net_loss": 991198.48,
+        "risk_rank": 10
+      }
+    ]
+  },
+  "Q12": {
+    "title": "Top 10 Most Profitable Branches per Staff Member",
+    "row_count": 10,
+    "columns": [
+      "branch_id",
+      "branch_name",
+      "region",
+      "staff_count",
+      "total_rap",
+      "rap_per_staff",
+      "digital_adoption_pct",
+      "default_rate_pct"
+    ],
+    "rows": [
+      {
+        "branch_id": "BR-051",
+        "branch_name": "San Francisco Flagship Branch",
+        "region": "West",
+        "staff_count": 40,
+        "total_rap": 11071769.5,
+        "rap_per_staff": 276794.24,
+        "digital_adoption_pct": 90.9,
+        "default_rate_pct": 5.1
+      },
+      {
+        "branch_id": "BR-007",
+        "branch_name": "Albany Suburban Branch",
+        "region": "Northeast",
+        "staff_count": 9,
+        "total_rap": 2382812.29,
+        "rap_per_staff": 264756.92,
+        "digital_adoption_pct": 71.4,
+        "default_rate_pct": 8.98
+      },
+      {
+        "branch_id": "BR-055",
+        "branch_name": "San Diego Flagship Branch",
+        "region": "West",
+        "staff_count": 32,
+        "total_rap": 7032642.27,
+        "rap_per_staff": 219770.07,
+        "digital_adoption_pct": 76.6,
+        "default_rate_pct": 5.48
+      },
+      {
+        "branch_id": "BR-019",
+        "branch_name": "Arlington Urban Branch",
+        "region": "Mid-Atlantic",
+        "staff_count": 28,
+        "total_rap": 5738182.59,
+        "rap_per_staff": 204935.09,
+        "digital_adoption_pct": 74.2,
+        "default_rate_pct": 3.67
+      },
+      {
+        "branch_id": "BR-012",
+        "branch_name": "Washington Regional Hub Branch",
+        "region": "Mid-Atlantic",
+        "staff_count": 38,
+        "total_rap": 7349464.77,
+        "rap_per_staff": 193406.97,
+        "digital_adoption_pct": 87.8,
+        "default_rate_pct": 5.59
+      },
+      {
+        "branch_id": "BR-017",
+        "branch_name": "Wilmington Suburban Branch",
+        "region": "Mid-Atlantic",
+        "staff_count": 14,
+        "total_rap": 2697826.15,
+        "rap_per_staff": 192701.87,
+        "digital_adoption_pct": 53.4,
+        "default_rate_pct": 6.08
+      },
+      {
+        "branch_id": "BR-060",
+        "branch_name": "Boise Rural Branch",
+        "region": "West",
+        "staff_count": 10,
+        "total_rap": 1918204.14,
+        "rap_per_staff": 191820.41,
+        "digital_adoption_pct": 62.2,
+        "default_rate_pct": 4.86
+      },
+      {
+        "branch_id": "BR-050",
+        "branch_name": "Fort Worth Regional Hub Branch",
+        "region": "Southwest",
+        "staff_count": 27,
+        "total_rap": 5150624.36,
+        "rap_per_staff": 190763.87,
+        "digital_adoption_pct": 65.6,
+        "default_rate_pct": 6.76
+      },
+      {
+        "branch_id": "BR-025",
+        "branch_name": "Orlando Regional Hub Branch",
+        "region": "Southeast",
+        "staff_count": 19,
+        "total_rap": 3587894.95,
+        "rap_per_staff": 188836.58,
+        "digital_adoption_pct": 77.9,
+        "default_rate_pct": 7.27
+      },
+      {
+        "branch_id": "BR-029",
+        "branch_name": "Charleston Suburban Branch",
+        "region": "Southeast",
+        "staff_count": 12,
+        "total_rap": 2234539.3,
+        "rap_per_staff": 186211.61,
+        "digital_adoption_pct": 71.8,
+        "default_rate_pct": 5.52
+      }
+    ]
+  },
+  "Q13": {
+    "title": "Borrower Credit Score Band Default & Recovery Profile",
+    "row_count": 5,
+    "columns": [
+      "credit_score_band",
+      "loan_count",
+      "avg_apr_pct",
+      "avg_dti_pct",
+      "default_rate_pct",
+      "recovery_rate_pct",
+      "total_ecl"
+    ],
+    "rows": [
+      {
+        "credit_score_band": "Super Prime (760+)",
+        "loan_count": 6770,
+        "avg_apr_pct": 9.31,
+        "avg_dti_pct": 33.11,
+        "default_rate_pct": 1.17,
+        "recovery_rate_pct": 62.99,
+        "total_ecl": 1932536.77
+      },
+      {
+        "credit_score_band": "Prime (700-759)",
+        "loan_count": 15349,
+        "avg_apr_pct": 10.58,
+        "avg_dti_pct": 36.99,
+        "default_rate_pct": 3.36,
+        "recovery_rate_pct": 63.14,
+        "total_ecl": 11143289.03
+      },
+      {
+        "credit_score_band": "Near-Prime (640-699)",
+        "loan_count": 17632,
+        "avg_apr_pct": 11.89,
+        "avg_dti_pct": 38.89,
+        "default_rate_pct": 8.15,
+        "recovery_rate_pct": 61.99,
+        "total_ecl": 24403025.63
+      },
+      {
+        "credit_score_band": "Subprime (580-639)",
+        "loan_count": 6746,
+        "avg_apr_pct": 13.65,
+        "avg_dti_pct": 37.94,
+        "default_rate_pct": 15.56,
+        "recovery_rate_pct": 59.67,
+        "total_ecl": 13087727.02
+      },
+      {
+        "credit_score_band": "Deep Subprime (<580)",
+        "loan_count": 539,
+        "avg_apr_pct": 15.85,
+        "avg_dti_pct": 34.46,
+        "default_rate_pct": 28.94,
+        "recovery_rate_pct": 47.04,
+        "total_ecl": 1296270.49
+      }
+    ]
+  },
+  "Q14": {
+    "title": "Customer Segment Risk & Revenue Contribution",
+    "row_count": 5,
+    "columns": [
+      "customer_segment",
+      "customers",
+      "loan_count",
+      "outstanding_balance",
+      "avg_annual_income",
+      "avg_credit_score",
+      "default_rate_pct",
+      "total_rap"
+    ],
+    "rows": [
+      {
+        "customer_segment": "Core Retail",
+        "customers": 11417,
+        "loan_count": 24979,
+        "outstanding_balance": 1315193459.0,
+        "avg_annual_income": 69224.28,
+        "avg_credit_score": 692.8,
+        "default_rate_pct": 6.77,
+        "total_rap": 92463139.76
+      },
+      {
+        "customer_segment": "Mass Affluent",
+        "customers": 4666,
+        "loan_count": 10506,
+        "outstanding_balance": 987690971.04,
+        "avg_annual_income": 116302.22,
+        "avg_credit_score": 731.7,
+        "default_rate_pct": 3.35,
+        "total_rap": 79065011.32
+      },
+      {
+        "customer_segment": "Small Business",
+        "customers": 2061,
+        "loan_count": 4477,
+        "outstanding_balance": 381635513.8,
+        "avg_annual_income": 117358.39,
+        "avg_credit_score": 705.1,
+        "default_rate_pct": 5.85,
+        "total_rap": 29695871.88
+      },
+      {
+        "customer_segment": "Prime Wealth",
+        "customers": 964,
+        "loan_count": 2199,
+        "outstanding_balance": 314149940.62,
+        "avg_annual_income": 181367.76,
+        "avg_credit_score": 772.0,
+        "default_rate_pct": 1.55,
+        "total_rap": 25506778.57
+      },
+      {
+        "customer_segment": "Emerging",
+        "customers": 2839,
+        "loan_count": 4875,
+        "outstanding_balance": 184152627.5,
+        "avg_annual_income": 67757.81,
+        "avg_credit_score": 606.4,
+        "default_rate_pct": 18.44,
+        "total_rap": 6736087.7
+      }
+    ]
+  },
+  "Q15": {
+    "title": "Risk Migration Matrix (2023 -> 2025 Credit Score Tier Transitions)",
+    "row_count": 14,
+    "columns": [
+      "tier_2023",
+      "tier_2025",
+      "customer_count",
+      "transition_pct",
+      "avg_score_delta"
+    ],
+    "rows": [
+      {
+        "tier_2023": "Elevated Risk",
+        "tier_2025": "Elevated Risk",
+        "customer_count": 6948,
+        "transition_pct": 74.3,
+        "avg_score_delta": 0.1
+      },
+      {
+        "tier_2023": "Elevated Risk",
+        "tier_2025": "High Risk",
+        "customer_count": 671,
+        "transition_pct": 7.18,
+        "avg_score_delta": -28.7
+      },
+      {
+        "tier_2023": "Elevated Risk",
+        "tier_2025": "Low Risk",
+        "customer_count": 2,
+        "transition_pct": 0.02,
+        "avg_score_delta": 87.5
+      },
+      {
+        "tier_2023": "Elevated Risk",
+        "tier_2025": "Moderate Risk",
+        "customer_count": 1730,
+        "transition_pct": 18.5,
+        "avg_score_delta": 28.0
+      },
+      {
+        "tier_2023": "High Risk",
+        "tier_2025": "Elevated Risk",
+        "customer_count": 587,
+        "transition_pct": 22.49,
+        "avg_score_delta": 25.9
+      },
+      {
+        "tier_2023": "High Risk",
+        "tier_2025": "High Risk",
+        "customer_count": 2021,
+        "transition_pct": 77.43,
+        "avg_score_delta": -4.2
+      },
+      {
+        "tier_2023": "High Risk",
+        "tier_2025": "Moderate Risk",
+        "customer_count": 2,
+        "transition_pct": 0.08,
+        "avg_score_delta": 84.5
+      },
+      {
+        "tier_2023": "Low Risk",
+        "tier_2025": "Elevated Risk",
+        "customer_count": 1,
+        "transition_pct": 0.02,
+        "avg_score_delta": -76.0
+      },
+      {
+        "tier_2023": "Low Risk",
+        "tier_2025": "Low Risk",
+        "customer_count": 4064,
+        "transition_pct": 86.63,
+        "avg_score_delta": 7.5
+      },
+      {
+        "tier_2023": "Low Risk",
+        "tier_2025": "Moderate Risk",
+        "customer_count": 626,
+        "transition_pct": 13.34,
+        "avg_score_delta": -23.6
+      },
+      {
+        "tier_2023": "Moderate Risk",
+        "tier_2025": "Elevated Risk",
+        "customer_count": 1296,
+        "transition_pct": 11.42,
+        "avg_score_delta": -26.2
+      },
+      {
+        "tier_2023": "Moderate Risk",
+        "tier_2025": "High Risk",
+        "customer_count": 2,
+        "transition_pct": 0.02,
+        "avg_score_delta": -77.5
+      },
+      {
+        "tier_2023": "Moderate Risk",
+        "tier_2025": "Low Risk",
+        "customer_count": 1509,
+        "transition_pct": 13.3,
+        "avg_score_delta": 31.3
+      },
+      {
+        "tier_2023": "Moderate Risk",
+        "tier_2025": "Moderate Risk",
+        "customer_count": 8541,
+        "transition_pct": 75.26,
+        "avg_score_delta": 3.2
+      }
+    ]
+  },
+  "Q16": {
+    "title": "High-Risk Borrower Identification (Top 25 by Expected Credit Loss)",
+    "row_count": 25,
+    "columns": [
+      "customer_id",
+      "customer_segment",
+      "region",
+      "current_credit_score",
+      "active_loans",
+      "total_exposure",
+      "max_pd_pct",
+      "total_ecl",
+      "max_dpd"
+    ],
+    "rows": [
+      {
+        "customer_id": "CUST-020933",
+        "customer_segment": "Core Retail",
+        "region": "West",
+        "current_credit_score": 651,
+        "active_loans": 3,
+        "total_exposure": 361593.08,
+        "max_pd_pct": 29.97,
+        "total_ecl": 55950.67,
+        "max_dpd": 220
+      },
+      {
+        "customer_id": "CUST-004275",
+        "customer_segment": "Core Retail",
+        "region": "West",
+        "current_credit_score": 630,
+        "active_loans": 4,
+        "total_exposure": 883938.23,
+        "max_pd_pct": 25.78,
+        "total_ecl": 51503.1,
+        "max_dpd": 94
+      },
+      {
+        "customer_id": "CUST-005566",
+        "customer_segment": "Small Business",
+        "region": "Northeast",
+        "current_credit_score": 632,
+        "active_loans": 5,
+        "total_exposure": 1948577.44,
+        "max_pd_pct": 18.53,
+        "total_ecl": 48163.14,
+        "max_dpd": 186
+      },
+      {
+        "customer_id": "CUST-000989",
+        "customer_segment": "Emerging",
+        "region": "Mid-Atlantic",
+        "current_credit_score": 624,
+        "active_loans": 2,
+        "total_exposure": 621699.77,
+        "max_pd_pct": 21.87,
+        "total_ecl": 46383.88,
+        "max_dpd": 238
+      },
+      {
+        "customer_id": "CUST-008201",
+        "customer_segment": "Core Retail",
+        "region": "Southwest",
+        "current_credit_score": 666,
+        "active_loans": 1,
+        "total_exposure": 237724.01,
+        "max_pd_pct": 35.63,
+        "total_ecl": 45982.92,
+        "max_dpd": 104
+      },
+      {
+        "customer_id": "CUST-000766",
+        "customer_segment": "Emerging",
+        "region": "Midwest",
+        "current_credit_score": 614,
+        "active_loans": 2,
+        "total_exposure": 510964.3,
+        "max_pd_pct": 25.33,
+        "total_ecl": 44162.09,
+        "max_dpd": 17
+      },
+      {
+        "customer_id": "CUST-006348",
+        "customer_segment": "Emerging",
+        "region": "Northeast",
+        "current_credit_score": 621,
+        "active_loans": 4,
+        "total_exposure": 648829.42,
+        "max_pd_pct": 27.43,
+        "total_ecl": 42002.92,
+        "max_dpd": 241
+      },
+      {
+        "customer_id": "CUST-023154",
+        "customer_segment": "Core Retail",
+        "region": "West",
+        "current_credit_score": 643,
+        "active_loans": 7,
+        "total_exposure": 805888.68,
+        "max_pd_pct": 17.84,
+        "total_ecl": 41709.59,
+        "max_dpd": 266
+      },
+      {
+        "customer_id": "CUST-027926",
+        "customer_segment": "Core Retail",
+        "region": "West",
+        "current_credit_score": 656,
+        "active_loans": 5,
+        "total_exposure": 2286761.52,
+        "max_pd_pct": 12.79,
+        "total_ecl": 41366.32,
+        "max_dpd": 228
+      },
+      {
+        "customer_id": "CUST-025602",
+        "customer_segment": "Core Retail",
+        "region": "Northeast",
+        "current_credit_score": 645,
+        "active_loans": 4,
+        "total_exposure": 610032.51,
+        "max_pd_pct": 26.47,
+        "total_ecl": 40513.15,
+        "max_dpd": 0
+      },
+      {
+        "customer_id": "CUST-016661",
+        "customer_segment": "Core Retail",
+        "region": "West",
+        "current_credit_score": 654,
+        "active_loans": 7,
+        "total_exposure": 350915.1,
+        "max_pd_pct": 42.12,
+        "total_ecl": 40097.1,
+        "max_dpd": 179
+      },
+      {
+        "customer_id": "CUST-011781",
+        "customer_segment": "Core Retail",
+        "region": "West",
+        "current_credit_score": 649,
+        "active_loans": 4,
+        "total_exposure": 559563.64,
+        "max_pd_pct": 38.8,
+        "total_ecl": 40038.86,
+        "max_dpd": 125
+      },
+      {
+        "customer_id": "CUST-016679",
+        "customer_segment": "Core Retail",
+        "region": "Northeast",
+        "current_credit_score": 664,
+        "active_loans": 6,
+        "total_exposure": 1112217.04,
+        "max_pd_pct": 20.24,
+        "total_ecl": 38957.81,
+        "max_dpd": 0
+      },
+      {
+        "customer_id": "CUST-026234",
+        "customer_segment": "Core Retail",
+        "region": "Northeast",
+        "current_credit_score": 641,
+        "active_loans": 6,
+        "total_exposure": 639624.52,
+        "max_pd_pct": 29.72,
+        "total_ecl": 38212.13,
+        "max_dpd": 78
+      },
+      {
+        "customer_id": "CUST-004258",
+        "customer_segment": "Core Retail",
+        "region": "Southwest",
+        "current_credit_score": 663,
+        "active_loans": 1,
+        "total_exposure": 203644.19,
+        "max_pd_pct": 32.27,
+        "total_ecl": 36947.52,
+        "max_dpd": 189
+      },
+      {
+        "customer_id": "CUST-027022",
+        "customer_segment": "Core Retail",
+        "region": "Mid-Atlantic",
+        "current_credit_score": 649,
+        "active_loans": 5,
+        "total_exposure": 579627.39,
+        "max_pd_pct": 29.63,
+        "total_ecl": 35135.31,
+        "max_dpd": 260
+      },
+      {
+        "customer_id": "CUST-012399",
+        "customer_segment": "Core Retail",
+        "region": "Southeast",
+        "current_credit_score": 665,
+        "active_loans": 1,
+        "total_exposure": 169305.44,
+        "max_pd_pct": 35.14,
+        "total_ecl": 34025.55,
+        "max_dpd": 9
+      },
+      {
+        "customer_id": "CUST-014967",
+        "customer_segment": "Core Retail",
+        "region": "Mid-Atlantic",
+        "current_credit_score": 679,
+        "active_loans": 3,
+        "total_exposure": 1170856.14,
+        "max_pd_pct": 12.22,
+        "total_ecl": 33780.26,
+        "max_dpd": 45
+      },
+      {
+        "customer_id": "CUST-006655",
+        "customer_segment": "Core Retail",
+        "region": "Midwest",
+        "current_credit_score": 630,
+        "active_loans": 3,
+        "total_exposure": 223777.02,
+        "max_pd_pct": 44.7,
+        "total_ecl": 33261.78,
+        "max_dpd": 207
+      },
+      {
+        "customer_id": "CUST-027906",
+        "customer_segment": "Emerging",
+        "region": "Northeast",
+        "current_credit_score": 599,
+        "active_loans": 1,
+        "total_exposure": 372001.98,
+        "max_pd_pct": 28.86,
+        "total_ecl": 31565.96,
+        "max_dpd": 0
+      },
+      {
+        "customer_id": "CUST-000959",
+        "customer_segment": "Core Retail",
+        "region": "West",
+        "current_credit_score": 668,
+        "active_loans": 2,
+        "total_exposure": 282174.02,
+        "max_pd_pct": 22.31,
+        "total_ecl": 31104.49,
+        "max_dpd": 0
+      },
+      {
+        "customer_id": "CUST-013431",
+        "customer_segment": "Emerging",
+        "region": "Northeast",
+        "current_credit_score": 616,
+        "active_loans": 3,
+        "total_exposure": 924662.53,
+        "max_pd_pct": 17.01,
+        "total_ecl": 31025.35,
+        "max_dpd": 55
+      },
+      {
+        "customer_id": "CUST-021450",
+        "customer_segment": "Core Retail",
+        "region": "West",
+        "current_credit_score": 634,
+        "active_loans": 2,
+        "total_exposure": 800781.44,
+        "max_pd_pct": 23.22,
+        "total_ecl": 31008.11,
+        "max_dpd": 118
+      },
+      {
+        "customer_id": "CUST-005034",
+        "customer_segment": "Emerging",
+        "region": "Mid-Atlantic",
+        "current_credit_score": 625,
+        "active_loans": 3,
+        "total_exposure": 599242.35,
+        "max_pd_pct": 23.59,
+        "total_ecl": 30978.28,
+        "max_dpd": 0
+      },
+      {
+        "customer_id": "CUST-015165",
+        "customer_segment": "Small Business",
+        "region": "Southwest",
+        "current_credit_score": 613,
+        "active_loans": 2,
+        "total_exposure": 548664.92,
+        "max_pd_pct": 21.74,
+        "total_ecl": 30866.14,
+        "max_dpd": 111
+      }
+    ]
+  },
+  "Q17": {
+    "title": "Portfolio Exposure Concentration (Top 5% vs Rest \u2014 Pareto Analysis)",
+    "row_count": 3,
+    "columns": [
+      "concentration_tier",
+      "borrower_count",
+      "total_exposure",
+      "exposure_share_pct",
+      "total_ecl",
+      "ecl_share_pct"
+    ],
+    "rows": [
+      {
+        "concentration_tier": "Remaining 80%",
+        "borrower_count": 16365,
+        "total_exposure": 1248143530.78,
+        "exposure_share_pct": 39.21,
+        "total_ecl": 31129381.15,
+        "ecl_share_pct": 60.02
+      },
+      {
+        "concentration_tier": "Next 15% (Top 20%)",
+        "borrower_count": 3069,
+        "total_exposure": 1151521251.76,
+        "exposure_share_pct": 36.18,
+        "total_ecl": 13533790.59,
+        "ecl_share_pct": 26.1
+      },
+      {
+        "concentration_tier": "Top 5% Borrowers",
+        "borrower_count": 1023,
+        "total_exposure": 783157729.42,
+        "exposure_share_pct": 24.61,
+        "total_ecl": 7199677.2,
+        "ecl_share_pct": 13.88
+      }
+    ]
+  },
+  "Q18": {
+    "title": "DTI Band vs Default Rate & Loss Severity",
+    "row_count": 5,
+    "columns": [
+      "dti_band",
+      "loan_count",
+      "default_rate_pct",
+      "avg_pd_pct",
+      "avg_lgd_pct",
+      "total_ecl"
+    ],
+    "rows": [
+      {
+        "dti_band": "1. Low (<25%)",
+        "loan_count": 7755,
+        "default_rate_pct": 3.71,
+        "avg_pd_pct": 3.35,
+        "avg_lgd_pct": 56.61,
+        "total_ecl": 1937703.54
+      },
+      {
+        "dti_band": "2. Healthy (25-34%)",
+        "loan_count": 13666,
+        "default_rate_pct": 5.52,
+        "avg_pd_pct": 5.7,
+        "avg_lgd_pct": 54.33,
+        "total_ecl": 7038236.59
+      },
+      {
+        "dti_band": "3. Elevated (35-44%)",
+        "loan_count": 13405,
+        "default_rate_pct": 7.86,
+        "avg_pd_pct": 7.88,
+        "avg_lgd_pct": 49.79,
+        "total_ecl": 13964937.87
+      },
+      {
+        "dti_band": "4. Stretched (45-54%)",
+        "loan_count": 7950,
+        "default_rate_pct": 8.99,
+        "avg_pd_pct": 8.8,
+        "avg_lgd_pct": 42.39,
+        "total_ecl": 14632234.41
+      },
+      {
+        "dti_band": "5. Critical (55%+)",
+        "loan_count": 4260,
+        "default_rate_pct": 10.02,
+        "avg_pd_pct": 9.99,
+        "avg_lgd_pct": 37.19,
+        "total_ecl": 14289736.53
+      }
+    ]
+  },
+  "Q19": {
+    "title": "Collateralized Loans LTV Band Analysis",
+    "row_count": 5,
+    "columns": [
+      "ltv_band",
+      "loan_count",
+      "originated_volume",
+      "default_rate_pct",
+      "avg_lgd_pct",
+      "total_net_loss"
+    ],
+    "rows": [
+      {
+        "ltv_band": "1. Conservative (<60%)",
+        "loan_count": 2975,
+        "originated_volume": 478531600.0,
+        "default_rate_pct": 6.69,
+        "avg_lgd_pct": 36.53,
+        "total_net_loss": 7125445.91
+      },
+      {
+        "ltv_band": "2. Moderate (60-74%)",
+        "loan_count": 6934,
+        "originated_volume": 1078052900.0,
+        "default_rate_pct": 5.16,
+        "avg_lgd_pct": 33.08,
+        "total_net_loss": 12706173.34
+      },
+      {
+        "ltv_band": "3. Standard (75-84%)",
+        "loan_count": 6086,
+        "originated_volume": 824263300.0,
+        "default_rate_pct": 5.47,
+        "avg_lgd_pct": 33.23,
+        "total_net_loss": 9893512.8
+      },
+      {
+        "ltv_band": "4. High (85-94%)",
+        "loan_count": 4751,
+        "originated_volume": 551126000.0,
+        "default_rate_pct": 5.58,
+        "avg_lgd_pct": 34.33,
+        "total_net_loss": 6651292.73
+      },
+      {
+        "ltv_band": "5. Very High (95%+)",
+        "loan_count": 3187,
+        "originated_volume": 304418700.0,
+        "default_rate_pct": 6.37,
+        "avg_lgd_pct": 36.45,
+        "total_net_loss": 4000609.54
+      }
+    ]
+  },
+  "Q20": {
+    "title": "Repayment Behavior & Collection Effectiveness by Method",
+    "row_count": 5,
+    "columns": [
+      "payment_method",
+      "repayment_records",
+      "on_time_pct",
+      "late_pct",
+      "missed_pct",
+      "scheduled_usd",
+      "collected_usd",
+      "collection_rate_pct"
+    ],
+    "rows": [
+      {
+        "payment_method": "Wire",
+        "repayment_records": 6613,
+        "on_time_pct": 86.69,
+        "late_pct": 13.31,
+        "missed_pct": 0.03,
+        "scheduled_usd": 7199304.79,
+        "collected_usd": 7752731.69,
+        "collection_rate_pct": 107.69
+      },
+      {
+        "payment_method": "Auto-Debit ACH",
+        "repayment_records": 101173,
+        "on_time_pct": 86.14,
+        "late_pct": 13.86,
+        "missed_pct": 0.05,
+        "scheduled_usd": 109786401.4,
+        "collected_usd": 115641987.72,
+        "collection_rate_pct": 105.33
+      },
+      {
+        "payment_method": "Branch Cash/Check",
+        "repayment_records": 17595,
+        "on_time_pct": 86.09,
+        "late_pct": 13.91,
+        "missed_pct": 0.05,
+        "scheduled_usd": 19029256.53,
+        "collected_usd": 20181978.72,
+        "collection_rate_pct": 106.06
+      },
+      {
+        "payment_method": "Mobile App",
+        "repayment_records": 41905,
+        "on_time_pct": 86.05,
+        "late_pct": 13.95,
+        "missed_pct": 0.06,
+        "scheduled_usd": 45363817.22,
+        "collected_usd": 47951054.81,
+        "collection_rate_pct": 105.7
+      },
+      {
+        "payment_method": "Online Portal",
+        "repayment_records": 52766,
+        "on_time_pct": 85.92,
+        "late_pct": 14.08,
+        "missed_pct": 0.06,
+        "scheduled_usd": 57268126.32,
+        "collected_usd": 60525462.14,
+        "collection_rate_pct": 105.69
+      }
+    ]
+  },
+  "Q21": {
+    "title": "Loan Recovery Performance by Product Type",
+    "row_count": 6,
+    "columns": [
+      "product_name",
+      "is_collateralized",
+      "defaulted_loans",
+      "gross_charge_offs",
+      "total_recoveries",
+      "net_credit_losses",
+      "recovery_rate_pct"
+    ],
+    "rows": [
+      {
+        "product_name": "Mortgage",
+        "is_collateralized": 1,
+        "defaulted_loans": 417,
+        "gross_charge_offs": 82908881.22,
+        "total_recoveries": 61885770.45,
+        "net_credit_losses": 21023110.77,
+        "recovery_rate_pct": 74.64
+      },
+      {
+        "product_name": "Auto Loan",
+        "is_collateralized": 1,
+        "defaulted_loans": 560,
+        "gross_charge_offs": 12730068.8,
+        "total_recoveries": 7867987.17,
+        "net_credit_losses": 4862081.63,
+        "recovery_rate_pct": 61.81
+      },
+      {
+        "product_name": "Small Business Loan",
+        "is_collateralized": 1,
+        "defaulted_loans": 381,
+        "gross_charge_offs": 29583433.78,
+        "total_recoveries": 15091591.86,
+        "net_credit_losses": 14491841.92,
+        "recovery_rate_pct": 51.01
+      },
+      {
+        "product_name": "Education Loan",
+        "is_collateralized": 0,
+        "defaulted_loans": 231,
+        "gross_charge_offs": 7454135.55,
+        "total_recoveries": 3689870.53,
+        "net_credit_losses": 3764265.02,
+        "recovery_rate_pct": 49.5
+      },
+      {
+        "product_name": "Personal Loan",
+        "is_collateralized": 0,
+        "defaulted_loans": 1166,
+        "gross_charge_offs": 15811698.32,
+        "total_recoveries": 5033298.77,
+        "net_credit_losses": 10778399.55,
+        "recovery_rate_pct": 31.83
+      },
+      {
+        "product_name": "Credit Line",
+        "is_collateralized": 0,
+        "defaulted_loans": 483,
+        "gross_charge_offs": 5915713.48,
+        "total_recoveries": 1487056.38,
+        "net_credit_losses": 4428657.1,
+        "recovery_rate_pct": 25.14
+      }
+    ]
+  },
+  "Q22": {
+    "title": "Application Channel Conversion & Default Quality",
+    "row_count": 4,
+    "columns": [
+      "channel",
+      "total_apps",
+      "approval_rate_pct",
+      "booked_loans",
+      "avg_orig_score",
+      "booked_default_rate_pct",
+      "total_rap"
+    ],
+    "rows": [
+      {
+        "channel": "Online Web",
+        "total_apps": 18239,
+        "approval_rate_pct": 85.62,
+        "booked_loans": 15616,
+        "avg_orig_score": 698.1,
+        "booked_default_rate_pct": 7.3,
+        "total_rap": 77916255.84
+      },
+      {
+        "channel": "Mobile App",
+        "total_apps": 15933,
+        "approval_rate_pct": 85.61,
+        "booked_loans": 13640,
+        "avg_orig_score": 697.7,
+        "booked_default_rate_pct": 6.57,
+        "total_rap": 66801094.5
+      },
+      {
+        "channel": "Branch",
+        "total_apps": 14826,
+        "approval_rate_pct": 85.24,
+        "booked_loans": 12638,
+        "avg_orig_score": 697.5,
+        "booked_default_rate_pct": 6.77,
+        "total_rap": 62638582.53
+      },
+      {
+        "channel": "Broker/Partner",
+        "total_apps": 6002,
+        "approval_rate_pct": 85.67,
+        "booked_loans": 5142,
+        "avg_orig_score": 696.8,
+        "booked_default_rate_pct": 6.75,
+        "total_rap": 26110956.36
+      }
+    ]
+  },
+  "Q23": {
+    "title": "Fraud Transaction Rate & Loss Exposure by Transaction Type",
+    "row_count": 7,
+    "columns": [
+      "transaction_type",
+      "total_tx",
+      "fraud_tx",
+      "fraud_rate_pct",
+      "total_volume_usd",
+      "fraud_volume_usd",
+      "avg_fraud_ticket_usd"
+    ],
+    "rows": [
+      {
+        "transaction_type": "Wire Transfer",
+        "total_tx": 10995,
+        "fraud_tx": 1385,
+        "fraud_rate_pct": 12.597,
+        "total_volume_usd": 35603381.78,
+        "fraud_volume_usd": 13811789.39,
+        "avg_fraud_ticket_usd": 9972.41
+      },
+      {
+        "transaction_type": "Deposit",
+        "total_tx": 24471,
+        "fraud_tx": 377,
+        "fraud_rate_pct": 1.541,
+        "total_volume_usd": 37681166.3,
+        "fraud_volume_usd": 2670183.32,
+        "avg_fraud_ticket_usd": 7082.71
+      },
+      {
+        "transaction_type": "Transfer",
+        "total_tx": 39603,
+        "fraud_tx": 961,
+        "fraud_rate_pct": 2.427,
+        "total_volume_usd": 24942892.35,
+        "fraud_volume_usd": 2402858.31,
+        "avg_fraud_ticket_usd": 2500.37
+      },
+      {
+        "transaction_type": "Cash-Out",
+        "total_tx": 17848,
+        "fraud_tx": 408,
+        "fraud_rate_pct": 2.286,
+        "total_volume_usd": 8833525.49,
+        "fraud_volume_usd": 756934.9,
+        "avg_fraud_ticket_usd": 1855.23
+      },
+      {
+        "transaction_type": "Purchase",
+        "total_tx": 74442,
+        "fraud_tx": 431,
+        "fraud_rate_pct": 0.579,
+        "total_volume_usd": 12402452.88,
+        "fraud_volume_usd": 227606.44,
+        "avg_fraud_ticket_usd": 528.09
+      },
+      {
+        "transaction_type": "Payment",
+        "total_tx": 35182,
+        "fraud_tx": 169,
+        "fraud_rate_pct": 0.48,
+        "total_volume_usd": 5867198.84,
+        "fraud_volume_usd": 91589.39,
+        "avg_fraud_ticket_usd": 541.95
+      },
+      {
+        "transaction_type": "ATM Withdrawal",
+        "total_tx": 17459,
+        "fraud_tx": 78,
+        "fraud_rate_pct": 0.447,
+        "total_volume_usd": 2911453.44,
+        "fraud_volume_usd": 42379.15,
+        "avg_fraud_ticket_usd": 543.32
+      }
+    ]
+  },
+  "Q24": {
+    "title": "Fraud Patterns by Channel & Device Risk Flag",
+    "row_count": 12,
+    "columns": [
+      "channel",
+      "is_new_device",
+      "total_tx",
+      "fraud_tx",
+      "fraud_rate_pct",
+      "fraud_volume_usd"
+    ],
+    "rows": [
+      {
+        "channel": "API/ACH",
+        "is_new_device": 1,
+        "total_tx": 1123,
+        "fraud_tx": 107,
+        "fraud_rate_pct": 9.528,
+        "fraud_volume_usd": 564725.63
+      },
+      {
+        "channel": "Branch",
+        "is_new_device": 1,
+        "total_tx": 1627,
+        "fraud_tx": 129,
+        "fraud_rate_pct": 7.929,
+        "fraud_volume_usd": 628238.96
+      },
+      {
+        "channel": "Online Web",
+        "is_new_device": 1,
+        "total_tx": 3772,
+        "fraud_tx": 192,
+        "fraud_rate_pct": 5.09,
+        "fraud_volume_usd": 843916.18
+      },
+      {
+        "channel": "Mobile App",
+        "is_new_device": 1,
+        "total_tx": 4131,
+        "fraud_tx": 192,
+        "fraud_rate_pct": 4.648,
+        "fraud_volume_usd": 559415.27
+      },
+      {
+        "channel": "Branch",
+        "is_new_device": 0,
+        "total_tx": 23026,
+        "fraud_tx": 695,
+        "fraud_rate_pct": 3.018,
+        "fraud_volume_usd": 5055282.15
+      },
+      {
+        "channel": "API/ACH",
+        "is_new_device": 0,
+        "total_tx": 15626,
+        "fraud_tx": 452,
+        "fraud_rate_pct": 2.893,
+        "fraud_volume_usd": 3171536.39
+      },
+      {
+        "channel": "Online Web",
+        "is_new_device": 0,
+        "total_tx": 52395,
+        "fraud_tx": 1033,
+        "fraud_rate_pct": 1.972,
+        "fraud_volume_usd": 7142358.52
+      },
+      {
+        "channel": "POS Card",
+        "is_new_device": 1,
+        "total_tx": 2640,
+        "fraud_tx": 42,
+        "fraud_rate_pct": 1.591,
+        "fraud_volume_usd": 22923.26
+      },
+      {
+        "channel": "ATM",
+        "is_new_device": 1,
+        "total_tx": 1194,
+        "fraud_tx": 18,
+        "fraud_rate_pct": 1.508,
+        "fraud_volume_usd": 10070.24
+      },
+      {
+        "channel": "Mobile App",
+        "is_new_device": 0,
+        "total_tx": 59224,
+        "fraud_tx": 683,
+        "fraud_rate_pct": 1.153,
+        "fraud_volume_usd": 1861182.64
+      },
+      {
+        "channel": "POS Card",
+        "is_new_device": 0,
+        "total_tx": 38977,
+        "fraud_tx": 206,
+        "fraud_rate_pct": 0.529,
+        "fraud_volume_usd": 111382.75
+      },
+      {
+        "channel": "ATM",
+        "is_new_device": 0,
+        "total_tx": 16265,
+        "fraud_tx": 60,
+        "fraud_rate_pct": 0.369,
+        "fraud_volume_usd": 32308.91
+      }
+    ]
+  },
+  "Q25": {
+    "title": "Fraud Typology Breakdown & Average Velocity",
+    "row_count": 5,
+    "columns": [
+      "fraud_typology",
+      "tx_count",
+      "share_of_fraud_pct",
+      "total_fraud_amount",
+      "avg_amount",
+      "avg_velocity_24h",
+      "avg_geo_distance_km"
+    ],
+    "rows": [
+      {
+        "fraud_typology": "BEC / Wire Fraud",
+        "tx_count": 1385,
+        "share_of_fraud_pct": 36.36,
+        "total_fraud_amount": 13811789.39,
+        "avg_amount": 9972.41,
+        "avg_velocity_24h": 7.6,
+        "avg_geo_distance_km": 3274.7
+      },
+      {
+        "fraud_typology": "Card-Not-Present / Velocity",
+        "tx_count": 1436,
+        "share_of_fraud_pct": 37.7,
+        "total_fraud_amount": 4128334.67,
+        "avg_amount": 2874.88,
+        "avg_velocity_24h": 7.62,
+        "avg_geo_distance_km": 73.1
+      },
+      {
+        "fraud_typology": "Cross-Border Anomaly",
+        "tx_count": 379,
+        "share_of_fraud_pct": 9.95,
+        "total_fraud_amount": 823155.79,
+        "avg_amount": 2171.92,
+        "avg_velocity_24h": 7.55,
+        "avg_geo_distance_km": 5656.0
+      },
+      {
+        "fraud_typology": "Rapid Cash-Out",
+        "tx_count": 408,
+        "share_of_fraud_pct": 10.71,
+        "total_fraud_amount": 756934.9,
+        "avg_amount": 1855.23,
+        "avg_velocity_24h": 7.52,
+        "avg_geo_distance_km": 1048.7
+      },
+      {
+        "fraud_typology": "Account Takeover",
+        "tx_count": 201,
+        "share_of_fraud_pct": 5.28,
+        "total_fraud_amount": 483126.15,
+        "avg_amount": 2403.61,
+        "avg_velocity_24h": 7.4,
+        "avg_geo_distance_km": 849.0
+      }
+    ]
+  },
+  "Q26": {
+    "title": "Off-Hours vs Business-Hours Fraud Rate Analysis",
+    "row_count": 4,
+    "columns": [
+      "time_window",
+      "total_tx",
+      "fraud_tx",
+      "fraud_rate_pct",
+      "fraud_volume_usd"
+    ],
+    "rows": [
+      {
+        "time_window": "Off-Hours (00-04)",
+        "total_tx": 8301,
+        "fraud_tx": 312,
+        "fraud_rate_pct": 3.759,
+        "fraud_volume_usd": 1632504.56
+      },
+      {
+        "time_window": "Business Hours (09-17)",
+        "total_tx": 137635,
+        "fraud_tx": 2290,
+        "fraud_rate_pct": 1.664,
+        "fraud_volume_usd": 11847686.42
+      },
+      {
+        "time_window": "Evening (18-23)",
+        "total_tx": 42713,
+        "fraud_tx": 701,
+        "fraud_rate_pct": 1.641,
+        "fraud_volume_usd": 3911887.0
+      },
+      {
+        "time_window": "Early Morning (05-08)",
+        "total_tx": 31351,
+        "fraud_tx": 506,
+        "fraud_rate_pct": 1.614,
+        "fraud_volume_usd": 2611262.92
+      }
+    ]
+  },
+  "Q27": {
+    "title": "Rule-Engine Fraud Alert Precision & Workload by Severity",
+    "row_count": 3,
+    "columns": [
+      "severity",
+      "total_alerts",
+      "confirmed_fraud_alerts",
+      "false_positives",
+      "alert_precision_pct",
+      "confirmed_fraud_loss",
+      "recovered_fraud_amt",
+      "net_fraud_loss",
+      "avg_resolution_hrs"
+    ],
+    "rows": [
+      {
+        "severity": "Critical",
+        "total_alerts": 1149,
+        "confirmed_fraud_alerts": 848,
+        "false_positives": 209,
+        "alert_precision_pct": 73.8,
+        "confirmed_fraud_loss": 5430205.3,
+        "recovered_fraud_amt": 1457837.79,
+        "net_fraud_loss": 3972367.51,
+        "avg_resolution_hrs": 4.3
+      },
+      {
+        "severity": "High",
+        "total_alerts": 2679,
+        "confirmed_fraud_alerts": 830,
+        "false_positives": 1631,
+        "alert_precision_pct": 30.98,
+        "confirmed_fraud_loss": 4330554.07,
+        "recovered_fraud_amt": 1137699.71,
+        "net_fraud_loss": 3192854.36,
+        "avg_resolution_hrs": 25.3
+      },
+      {
+        "severity": "Medium",
+        "total_alerts": 4210,
+        "confirmed_fraud_alerts": 1164,
+        "false_positives": 2675,
+        "alert_precision_pct": 27.65,
+        "confirmed_fraud_loss": 3553517.77,
+        "recovered_fraud_amt": 917778.43,
+        "net_fraud_loss": 2635739.34,
+        "avg_resolution_hrs": 25.1
+      }
+    ]
+  },
+  "Q28": {
+    "title": "Monthly Fraud Loss Trend & 3-Month Moving Average",
+    "row_count": 36,
+    "columns": [
+      "year_month",
+      "alerts",
+      "confirmed_fraud",
+      "gross_fraud_loss",
+      "net_fraud_loss",
+      "ma3_net_fraud_loss"
+    ],
+    "rows": [
+      {
+        "year_month": "2023-01",
+        "alerts": 197,
+        "confirmed_fraud": 72,
+        "gross_fraud_loss": 326606.66,
+        "net_fraud_loss": 233671.18,
+        "ma3_net_fraud_loss": 233671.18
+      },
+      {
+        "year_month": "2023-02",
+        "alerts": 193,
+        "confirmed_fraud": 74,
+        "gross_fraud_loss": 383552.92,
+        "net_fraud_loss": 276368.17,
+        "ma3_net_fraud_loss": 255019.67
+      },
+      {
+        "year_month": "2023-03",
+        "alerts": 219,
+        "confirmed_fraud": 75,
+        "gross_fraud_loss": 339498.1,
+        "net_fraud_loss": 259070.98,
+        "ma3_net_fraud_loss": 256370.11
+      },
+      {
+        "year_month": "2023-04",
+        "alerts": 177,
+        "confirmed_fraud": 51,
+        "gross_fraud_loss": 237772.98,
+        "net_fraud_loss": 175293.39,
+        "ma3_net_fraud_loss": 236910.85
+      },
+      {
+        "year_month": "2023-05",
+        "alerts": 190,
+        "confirmed_fraud": 72,
+        "gross_fraud_loss": 351582.46,
+        "net_fraud_loss": 255697.71,
+        "ma3_net_fraud_loss": 230020.69
+      },
+      {
+        "year_month": "2023-06",
+        "alerts": 195,
+        "confirmed_fraud": 64,
+        "gross_fraud_loss": 319801.37,
+        "net_fraud_loss": 234277.1,
+        "ma3_net_fraud_loss": 221756.07
+      },
+      {
+        "year_month": "2023-07",
+        "alerts": 197,
+        "confirmed_fraud": 61,
+        "gross_fraud_loss": 269989.64,
+        "net_fraud_loss": 191171.98,
+        "ma3_net_fraud_loss": 227048.93
+      },
+      {
+        "year_month": "2023-08",
+        "alerts": 202,
+        "confirmed_fraud": 69,
+        "gross_fraud_loss": 306277.67,
+        "net_fraud_loss": 222170.94,
+        "ma3_net_fraud_loss": 215873.34
+      },
+      {
+        "year_month": "2023-09",
+        "alerts": 181,
+        "confirmed_fraud": 62,
+        "gross_fraud_loss": 357356.1,
+        "net_fraud_loss": 272285.98,
+        "ma3_net_fraud_loss": 228542.97
+      },
+      {
+        "year_month": "2023-10",
+        "alerts": 199,
+        "confirmed_fraud": 85,
+        "gross_fraud_loss": 359001.2,
+        "net_fraud_loss": 270548.25,
+        "ma3_net_fraud_loss": 255001.72
+      },
+      {
+        "year_month": "2023-11",
+        "alerts": 202,
+        "confirmed_fraud": 66,
+        "gross_fraud_loss": 298674.59,
+        "net_fraud_loss": 222813.95,
+        "ma3_net_fraud_loss": 255216.06
+      },
+      {
+        "year_month": "2023-12",
+        "alerts": 192,
+        "confirmed_fraud": 69,
+        "gross_fraud_loss": 335943.87,
+        "net_fraud_loss": 239534.3,
+        "ma3_net_fraud_loss": 244298.83
+      },
+      {
+        "year_month": "2024-01",
+        "alerts": 215,
+        "confirmed_fraud": 78,
+        "gross_fraud_loss": 395847.41,
+        "net_fraud_loss": 284854.02,
+        "ma3_net_fraud_loss": 249067.42
+      },
+      {
+        "year_month": "2024-02",
+        "alerts": 202,
+        "confirmed_fraud": 82,
+        "gross_fraud_loss": 379009.46,
+        "net_fraud_loss": 276590.46,
+        "ma3_net_fraud_loss": 266992.93
+      },
+      {
+        "year_month": "2024-03",
+        "alerts": 203,
+        "confirmed_fraud": 73,
+        "gross_fraud_loss": 380170.06,
+        "net_fraud_loss": 274418.96,
+        "ma3_net_fraud_loss": 278621.15
+      },
+      {
+        "year_month": "2024-04",
+        "alerts": 229,
+        "confirmed_fraud": 79,
+        "gross_fraud_loss": 402238.91,
+        "net_fraud_loss": 287484.23,
+        "ma3_net_fraud_loss": 279497.88
+      },
+      {
+        "year_month": "2024-05",
+        "alerts": 219,
+        "confirmed_fraud": 82,
+        "gross_fraud_loss": 472276.85,
+        "net_fraud_loss": 363502.31,
+        "ma3_net_fraud_loss": 308468.5
+      },
+      {
+        "year_month": "2024-06",
+        "alerts": 199,
+        "confirmed_fraud": 73,
+        "gross_fraud_loss": 388416.87,
+        "net_fraud_loss": 278767.3,
+        "ma3_net_fraud_loss": 309917.95
+      },
+      {
+        "year_month": "2024-07",
+        "alerts": 218,
+        "confirmed_fraud": 75,
+        "gross_fraud_loss": 322727.28,
+        "net_fraud_loss": 240043.59,
+        "ma3_net_fraud_loss": 294104.4
+      },
+      {
+        "year_month": "2024-08",
+        "alerts": 220,
+        "confirmed_fraud": 82,
+        "gross_fraud_loss": 380749.53,
+        "net_fraud_loss": 278508.93,
+        "ma3_net_fraud_loss": 265773.27
+      },
+      {
+        "year_month": "2024-09",
+        "alerts": 202,
+        "confirmed_fraud": 79,
+        "gross_fraud_loss": 404138.81,
+        "net_fraud_loss": 288734.32,
+        "ma3_net_fraud_loss": 269095.61
+      },
+      {
+        "year_month": "2024-10",
+        "alerts": 208,
+        "confirmed_fraud": 69,
+        "gross_fraud_loss": 217814.29,
+        "net_fraud_loss": 149586.9,
+        "ma3_net_fraud_loss": 238943.38
+      },
+      {
+        "year_month": "2024-11",
+        "alerts": 256,
+        "confirmed_fraud": 94,
+        "gross_fraud_loss": 529171.98,
+        "net_fraud_loss": 365626.73,
+        "ma3_net_fraud_loss": 267982.65
+      },
+      {
+        "year_month": "2024-12",
+        "alerts": 263,
+        "confirmed_fraud": 88,
+        "gross_fraud_loss": 420260.33,
+        "net_fraud_loss": 307560.31,
+        "ma3_net_fraud_loss": 274257.98
+      },
+      {
+        "year_month": "2025-01",
+        "alerts": 262,
+        "confirmed_fraud": 98,
+        "gross_fraud_loss": 435603.23,
+        "net_fraud_loss": 343703.98,
+        "ma3_net_fraud_loss": 338963.67
+      },
+      {
+        "year_month": "2025-02",
+        "alerts": 210,
+        "confirmed_fraud": 57,
+        "gross_fraud_loss": 275727.92,
+        "net_fraud_loss": 215405.13,
+        "ma3_net_fraud_loss": 288889.81
+      },
+      {
+        "year_month": "2025-03",
+        "alerts": 246,
+        "confirmed_fraud": 105,
+        "gross_fraud_loss": 410826.26,
+        "net_fraud_loss": 314921.97,
+        "ma3_net_fraud_loss": 291343.69
+      },
+      {
+        "year_month": "2025-04",
+        "alerts": 243,
+        "confirmed_fraud": 101,
+        "gross_fraud_loss": 497393.46,
+        "net_fraud_loss": 369285.46,
+        "ma3_net_fraud_loss": 299870.85
+      },
+      {
+        "year_month": "2025-05",
+        "alerts": 268,
+        "confirmed_fraud": 100,
+        "gross_fraud_loss": 367594.24,
+        "net_fraud_loss": 264772.03,
+        "ma3_net_fraud_loss": 316326.49
+      },
+      {
+        "year_month": "2025-06",
+        "alerts": 257,
+        "confirmed_fraud": 86,
+        "gross_fraud_loss": 432020.71,
+        "net_fraud_loss": 318536.69,
+        "ma3_net_fraud_loss": 317531.39
+      },
+      {
+        "year_month": "2025-07",
+        "alerts": 250,
+        "confirmed_fraud": 86,
+        "gross_fraud_loss": 490660.61,
+        "net_fraud_loss": 377807.69,
+        "ma3_net_fraud_loss": 320372.14
+      },
+      {
+        "year_month": "2025-08",
+        "alerts": 277,
+        "confirmed_fraud": 93,
+        "gross_fraud_loss": 339952.77,
+        "net_fraud_loss": 268989.69,
+        "ma3_net_fraud_loss": 321778.02
+      },
+      {
+        "year_month": "2025-09",
+        "alerts": 213,
+        "confirmed_fraud": 80,
+        "gross_fraud_loss": 408338.45,
+        "net_fraud_loss": 298386.96,
+        "ma3_net_fraud_loss": 315061.45
+      },
+      {
+        "year_month": "2025-10",
+        "alerts": 264,
+        "confirmed_fraud": 86,
+        "gross_fraud_loss": 388349.27,
+        "net_fraud_loss": 279219.24,
+        "ma3_net_fraud_loss": 282198.63
+      },
+      {
+        "year_month": "2025-11",
+        "alerts": 285,
+        "confirmed_fraud": 88,
+        "gross_fraud_loss": 342323.18,
+        "net_fraud_loss": 243861.54,
+        "ma3_net_fraud_loss": 273822.58
+      },
+      {
+        "year_month": "2025-12",
+        "alerts": 285,
+        "confirmed_fraud": 88,
+        "gross_fraud_loss": 346607.7,
+        "net_fraud_loss": 257488.84,
+        "ma3_net_fraud_loss": 260189.87
+      }
+    ]
+  },
+  "Q29": {
+    "title": "Branches with Combined Credit + Fraud Loss Exposure (Top 10)",
+    "row_count": 10,
+    "columns": [
+      "branch_id",
+      "branch_name",
+      "region",
+      "credit_net_loss",
+      "fraud_net_loss",
+      "combined_realized_loss",
+      "forward_ecl"
+    ],
+    "rows": [
+      {
+        "branch_id": "BR-051",
+        "branch_name": "San Francisco Flagship Branch",
+        "region": "West",
+        "credit_net_loss": 1915822.65,
+        "fraud_net_loss": 312544.3,
+        "combined_realized_loss": 2228366.95,
+        "forward_ecl": 1628310.8
+      },
+      {
+        "branch_id": "BR-055",
+        "branch_name": "San Diego Flagship Branch",
+        "region": "West",
+        "credit_net_loss": 1889857.79,
+        "fraud_net_loss": 247322.84,
+        "combined_realized_loss": 2137180.63,
+        "forward_ecl": 1490933.09
+      },
+      {
+        "branch_id": "BR-021",
+        "branch_name": "Atlanta Flagship Branch",
+        "region": "Southeast",
+        "credit_net_loss": 1876422.23,
+        "fraud_net_loss": 203943.86,
+        "combined_realized_loss": 2080366.09,
+        "forward_ecl": 1524415.76
+      },
+      {
+        "branch_id": "BR-002",
+        "branch_name": "Boston Flagship Branch",
+        "region": "Northeast",
+        "credit_net_loss": 1666080.29,
+        "fraud_net_loss": 349910.3,
+        "combined_realized_loss": 2015990.59,
+        "forward_ecl": 1376215.53
+      },
+      {
+        "branch_id": "BR-054",
+        "branch_name": "Denver Flagship Branch",
+        "region": "West",
+        "credit_net_loss": 1596094.26,
+        "fraud_net_loss": 297521.24,
+        "combined_realized_loss": 1893615.5,
+        "forward_ecl": 1353599.84
+      },
+      {
+        "branch_id": "BR-052",
+        "branch_name": "Los Angeles Regional Hub Branch",
+        "region": "West",
+        "credit_net_loss": 1597681.79,
+        "fraud_net_loss": 219532.11,
+        "combined_realized_loss": 1817213.9,
+        "forward_ecl": 1300278.42
+      },
+      {
+        "branch_id": "BR-044",
+        "branch_name": "Phoenix Regional Hub Branch",
+        "region": "Southwest",
+        "credit_net_loss": 1605155.75,
+        "fraud_net_loss": 197719.77,
+        "combined_realized_loss": 1802875.52,
+        "forward_ecl": 1061819.77
+      },
+      {
+        "branch_id": "BR-043",
+        "branch_name": "Austin Regional Hub Branch",
+        "region": "Southwest",
+        "credit_net_loss": 1602429.27,
+        "fraud_net_loss": 174561.5,
+        "combined_realized_loss": 1776990.77,
+        "forward_ecl": 1084422.37
+      },
+      {
+        "branch_id": "BR-059",
+        "branch_name": "Sacramento Regional Hub Branch",
+        "region": "West",
+        "credit_net_loss": 1466515.34,
+        "fraud_net_loss": 277672.29,
+        "combined_realized_loss": 1744187.63,
+        "forward_ecl": 1043472.86
+      },
+      {
+        "branch_id": "BR-031",
+        "branch_name": "Chicago Regional Hub Branch",
+        "region": "Midwest",
+        "credit_net_loss": 1563714.14,
+        "fraud_net_loss": 163579.06,
+        "combined_realized_loss": 1727293.2,
+        "forward_ecl": 1387056.75
+      }
+    ]
+  },
+  "Q30": {
+    "title": "Cross-Border & Velocity Multi-Risk Fraud Matrix",
+    "row_count": 4,
+    "columns": [
+      "is_international",
+      "velocity_bucket",
+      "total_tx",
+      "fraud_tx",
+      "fraud_rate_pct"
+    ],
+    "rows": [
+      {
+        "is_international": 1,
+        "velocity_bucket": "High Velocity (6+)",
+        "total_tx": 1333,
+        "fraud_tx": 1018,
+        "fraud_rate_pct": 76.369
+      },
+      {
+        "is_international": 0,
+        "velocity_bucket": "High Velocity (6+)",
+        "total_tx": 9492,
+        "fraud_tx": 2033,
+        "fraud_rate_pct": 21.418
+      },
+      {
+        "is_international": 1,
+        "velocity_bucket": "Normal Velocity (1-5)",
+        "total_tx": 9044,
+        "fraud_tx": 258,
+        "fraud_rate_pct": 2.853
+      },
+      {
+        "is_international": 0,
+        "velocity_bucket": "Normal Velocity (1-5)",
+        "total_tx": 200131,
+        "fraud_tx": 500,
+        "fraud_rate_pct": 0.25
+      }
+    ]
+  },
+  "Q31": {
+    "title": "Macroeconomic Scenario Stress-Test ECL Impact",
+    "row_count": 5,
+    "columns": [
+      "scenario_name",
+      "pd_multiplier",
+      "lgd_delta",
+      "rate_shock_bps",
+      "baseline_ecl",
+      "stressed_ecl",
+      "ecl_incremental_usd"
+    ],
+    "rows": [
+      {
+        "scenario_name": "Benign Expansion",
+        "pd_multiplier": 0.8,
+        "lgd_delta": -0.04,
+        "rate_shock_bps": -75,
+        "baseline_ecl": 51862848.94,
+        "stressed_ecl": 27943754.04,
+        "ecl_incremental_usd": -23919094.9
+      },
+      {
+        "scenario_name": "Base Case",
+        "pd_multiplier": 1.0,
+        "lgd_delta": 0.0,
+        "rate_shock_bps": 0,
+        "baseline_ecl": 51862848.94,
+        "stressed_ecl": 51862848.51,
+        "ecl_incremental_usd": -0.43
+      },
+      {
+        "scenario_name": "Mild Recession",
+        "pd_multiplier": 1.35,
+        "lgd_delta": 0.06,
+        "rate_shock_bps": 50,
+        "baseline_ecl": 51862848.94,
+        "stressed_ecl": 101382695.84,
+        "ecl_incremental_usd": 49519846.9
+      },
+      {
+        "scenario_name": "Interest Rate Shock",
+        "pd_multiplier": 1.55,
+        "lgd_delta": 0.05,
+        "rate_shock_bps": 250,
+        "baseline_ecl": 51862848.94,
+        "stressed_ecl": 106686555.55,
+        "ecl_incremental_usd": 54823706.61
+      },
+      {
+        "scenario_name": "Severe Recession",
+        "pd_multiplier": 2.15,
+        "lgd_delta": 0.14,
+        "rate_shock_bps": 125,
+        "baseline_ecl": 51862848.94,
+        "stressed_ecl": 227889739.37,
+        "ecl_incremental_usd": 176026890.43
+      }
+    ]
+  },
+  "Q32": {
+    "title": "Customers Exhibiting Both Credit Delinquency AND Confirmed Fraud",
+    "row_count": 20,
+    "columns": [
+      "customer_id",
+      "customer_segment",
+      "current_credit_score",
+      "max_dpd",
+      "delinquent_exposure",
+      "fraud_events",
+      "confirmed_fraud_loss"
+    ],
+    "rows": [
+      {
+        "customer_id": "CUST-018715",
+        "customer_segment": "Core Retail",
+        "current_credit_score": 644,
+        "max_dpd": 252,
+        "delinquent_exposure": 997879.69,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 5336.94
+      },
+      {
+        "customer_id": "CUST-002386",
+        "customer_segment": "Core Retail",
+        "current_credit_score": 656,
+        "max_dpd": 208,
+        "delinquent_exposure": 584675.23,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 168.25
+      },
+      {
+        "customer_id": "CUST-021799",
+        "customer_segment": "Core Retail",
+        "current_credit_score": 663,
+        "max_dpd": 132,
+        "delinquent_exposure": 553938.21,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 504.85
+      },
+      {
+        "customer_id": "CUST-010741",
+        "customer_segment": "Prime Wealth",
+        "current_credit_score": 739,
+        "max_dpd": 174,
+        "delinquent_exposure": 516002.97,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 2486.86
+      },
+      {
+        "customer_id": "CUST-003064",
+        "customer_segment": "Prime Wealth",
+        "current_credit_score": 741,
+        "max_dpd": 100,
+        "delinquent_exposure": 509241.16,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 341.29
+      },
+      {
+        "customer_id": "CUST-026741",
+        "customer_segment": "Mass Affluent",
+        "current_credit_score": 714,
+        "max_dpd": 182,
+        "delinquent_exposure": 490198.09,
+        "fraud_events": 2,
+        "confirmed_fraud_loss": 8882.3
+      },
+      {
+        "customer_id": "CUST-009690",
+        "customer_segment": "Mass Affluent",
+        "current_credit_score": 724,
+        "max_dpd": 167,
+        "delinquent_exposure": 386666.44,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 30428.49
+      },
+      {
+        "customer_id": "CUST-003640",
+        "customer_segment": "Small Business",
+        "current_credit_score": 721,
+        "max_dpd": 138,
+        "delinquent_exposure": 385075.35,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 6061.86
+      },
+      {
+        "customer_id": "CUST-021774",
+        "customer_segment": "Core Retail",
+        "current_credit_score": 672,
+        "max_dpd": 168,
+        "delinquent_exposure": 367366.86,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 3431.56
+      },
+      {
+        "customer_id": "CUST-005566",
+        "customer_segment": "Small Business",
+        "current_credit_score": 632,
+        "max_dpd": 186,
+        "delinquent_exposure": 299897.07,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 18049.48
+      },
+      {
+        "customer_id": "CUST-012439",
+        "customer_segment": "Mass Affluent",
+        "current_credit_score": 721,
+        "max_dpd": 85,
+        "delinquent_exposure": 292774.99,
+        "fraud_events": 2,
+        "confirmed_fraud_loss": 7685.66
+      },
+      {
+        "customer_id": "CUST-024350",
+        "customer_segment": "Emerging",
+        "current_credit_score": 590,
+        "max_dpd": 83,
+        "delinquent_exposure": 286104.33,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 1347.4
+      },
+      {
+        "customer_id": "CUST-008593",
+        "customer_segment": "Core Retail",
+        "current_credit_score": 655,
+        "max_dpd": 239,
+        "delinquent_exposure": 285677.1,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 102.37
+      },
+      {
+        "customer_id": "CUST-018660",
+        "customer_segment": "Core Retail",
+        "current_credit_score": 671,
+        "max_dpd": 144,
+        "delinquent_exposure": 272514.65,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 4416.48
+      },
+      {
+        "customer_id": "CUST-000975",
+        "customer_segment": "Emerging",
+        "current_credit_score": 619,
+        "max_dpd": 254,
+        "delinquent_exposure": 270947.59,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 11544.78
+      },
+      {
+        "customer_id": "CUST-013933",
+        "customer_segment": "Core Retail",
+        "current_credit_score": 681,
+        "max_dpd": 212,
+        "delinquent_exposure": 270340.05,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 2823.14
+      },
+      {
+        "customer_id": "CUST-015672",
+        "customer_segment": "Core Retail",
+        "current_credit_score": 676,
+        "max_dpd": 171,
+        "delinquent_exposure": 262446.96,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 1020.78
+      },
+      {
+        "customer_id": "CUST-000731",
+        "customer_segment": "Core Retail",
+        "current_credit_score": 689,
+        "max_dpd": 185,
+        "delinquent_exposure": 256415.08,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 1729.04
+      },
+      {
+        "customer_id": "CUST-021562",
+        "customer_segment": "Core Retail",
+        "current_credit_score": 754,
+        "max_dpd": 113,
+        "delinquent_exposure": 236666.75,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 194.72
+      },
+      {
+        "customer_id": "CUST-015874",
+        "customer_segment": "Small Business",
+        "current_credit_score": 597,
+        "max_dpd": 64,
+        "delinquent_exposure": 233996.23,
+        "fraud_events": 1,
+        "confirmed_fraud_loss": 19460.24
+      }
+    ]
+  },
+  "Q33": {
+    "title": "Customer Age Band & Employment Credit Performance",
+    "row_count": 15,
+    "columns": [
+      "age_band",
+      "employment_status",
+      "loan_count",
+      "avg_income",
+      "avg_score",
+      "default_rate_pct"
+    ],
+    "rows": [
+      {
+        "age_band": "21-29",
+        "employment_status": "Retired",
+        "loan_count": 547,
+        "avg_income": 60642.96,
+        "avg_score": 674.0,
+        "default_rate_pct": 11.52
+      },
+      {
+        "age_band": "21-29",
+        "employment_status": "Student",
+        "loan_count": 268,
+        "avg_income": 40110.07,
+        "avg_score": 660.1,
+        "default_rate_pct": 11.19
+      },
+      {
+        "age_band": "21-29",
+        "employment_status": "Contract",
+        "loan_count": 584,
+        "avg_income": 80072.95,
+        "avg_score": 677.8,
+        "default_rate_pct": 10.96
+      },
+      {
+        "age_band": "40-49",
+        "employment_status": "Student",
+        "loan_count": 396,
+        "avg_income": 39787.63,
+        "avg_score": 668.2,
+        "default_rate_pct": 9.34
+      },
+      {
+        "age_band": "21-29",
+        "employment_status": "Self-Employed",
+        "loan_count": 1127,
+        "avg_income": 87636.47,
+        "avg_score": 682.2,
+        "default_rate_pct": 8.61
+      },
+      {
+        "age_band": "40-49",
+        "employment_status": "Contract",
+        "loan_count": 1018,
+        "avg_income": 79253.54,
+        "avg_score": 698.2,
+        "default_rate_pct": 8.55
+      },
+      {
+        "age_band": "30-39",
+        "employment_status": "Self-Employed",
+        "loan_count": 1825,
+        "avg_income": 87934.79,
+        "avg_score": 694.4,
+        "default_rate_pct": 8.44
+      },
+      {
+        "age_band": "30-39",
+        "employment_status": "Student",
+        "loan_count": 304,
+        "avg_income": 39234.87,
+        "avg_score": 666.6,
+        "default_rate_pct": 8.22
+      },
+      {
+        "age_band": "21-29",
+        "employment_status": "Business Owner",
+        "loan_count": 739,
+        "avg_income": 118202.3,
+        "avg_score": 690.0,
+        "default_rate_pct": 7.71
+      },
+      {
+        "age_band": "21-29",
+        "employment_status": "Salaried",
+        "loan_count": 4870,
+        "avg_income": 92860.7,
+        "avg_score": 687.2,
+        "default_rate_pct": 7.7
+      },
+      {
+        "age_band": "30-39",
+        "employment_status": "Retired",
+        "loan_count": 889,
+        "avg_income": 60708.1,
+        "avg_score": 688.1,
+        "default_rate_pct": 6.86
+      },
+      {
+        "age_band": "30-39",
+        "employment_status": "Salaried",
+        "loan_count": 7459,
+        "avg_income": 93073.35,
+        "avg_score": 696.6,
+        "default_rate_pct": 6.86
+      },
+      {
+        "age_band": "50-59",
+        "employment_status": "Self-Employed",
+        "loan_count": 1131,
+        "avg_income": 83824.31,
+        "avg_score": 702.7,
+        "default_rate_pct": 6.81
+      },
+      {
+        "age_band": "30-39",
+        "employment_status": "Contract",
+        "loan_count": 1031,
+        "avg_income": 79084.19,
+        "avg_score": 691.5,
+        "default_rate_pct": 6.69
+      },
+      {
+        "age_band": "40-49",
+        "employment_status": "Salaried",
+        "loan_count": 8231,
+        "avg_income": 92283.26,
+        "avg_score": 699.7,
+        "default_rate_pct": 6.65
+      }
+    ]
+  },
+  "Q34": {
+    "title": "Repeat Borrowers vs Single-Loan Borrowers Risk Comparison",
+    "row_count": 3,
+    "columns": [
+      "borrower_frequency",
+      "customers",
+      "total_loans",
+      "avg_outstanding_per_loan",
+      "default_rate_pct",
+      "avg_dti_pct"
+    ],
+    "rows": [
+      {
+        "borrower_frequency": "1 Loan (Single)",
+        "customers": 8058,
+        "total_loans": 8058,
+        "avg_outstanding_per_loan": 62171.18,
+        "default_rate_pct": 8.98,
+        "avg_dti_pct": 37.99
+      },
+      {
+        "borrower_frequency": "2 Loans (Repeat)",
+        "customers": 6964,
+        "total_loans": 13928,
+        "avg_outstanding_per_loan": 68204.01,
+        "default_rate_pct": 7.37,
+        "avg_dti_pct": 37.47
+      },
+      {
+        "borrower_frequency": "3+ Loans (Heavy Borrower)",
+        "customers": 6925,
+        "total_loans": 25050,
+        "avg_outstanding_per_loan": 69137.79,
+        "default_rate_pct": 5.94,
+        "avg_dti_pct": 36.89
+      }
+    ]
+  },
+  "Q35": {
+    "title": "Late Fee Revenue vs Delinquency Cost by Region",
+    "row_count": 6,
+    "columns": [
+      "region",
+      "late_fee_revenue",
+      "missed_installments",
+      "net_credit_losses",
+      "total_ecl",
+      "fee_to_loss_coverage_pct"
+    ],
+    "rows": [
+      {
+        "region": "West",
+        "late_fee_revenue": 234382.75,
+        "missed_installments": 29,
+        "net_credit_losses": 13468602.55,
+        "total_ecl": 10630796.04,
+        "fee_to_loss_coverage_pct": 1.74
+      },
+      {
+        "region": "Southeast",
+        "late_fee_revenue": 198081.03,
+        "missed_installments": 27,
+        "net_credit_losses": 10898208.92,
+        "total_ecl": 8987435.88,
+        "fee_to_loss_coverage_pct": 1.82
+      },
+      {
+        "region": "Southwest",
+        "late_fee_revenue": 175706.91,
+        "missed_installments": 15,
+        "net_credit_losses": 9180153.77,
+        "total_ecl": 8406107.89,
+        "fee_to_loss_coverage_pct": 1.91
+      },
+      {
+        "region": "Mid-Atlantic",
+        "late_fee_revenue": 180984.57,
+        "missed_installments": 18,
+        "net_credit_losses": 9158055.46,
+        "total_ecl": 8485251.12,
+        "fee_to_loss_coverage_pct": 1.98
+      },
+      {
+        "region": "Midwest",
+        "late_fee_revenue": 176585.37,
+        "missed_installments": 21,
+        "net_credit_losses": 8977281.11,
+        "total_ecl": 8149672.88,
+        "fee_to_loss_coverage_pct": 1.97
+      },
+      {
+        "region": "Northeast",
+        "late_fee_revenue": 161320.17,
+        "missed_installments": 13,
+        "net_credit_losses": 7666054.18,
+        "total_ecl": 7203585.13,
+        "fee_to_loss_coverage_pct": 2.1
+      }
+    ]
+  }
+}

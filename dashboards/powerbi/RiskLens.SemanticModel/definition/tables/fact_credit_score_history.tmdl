@@ -1,0 +1,105 @@
+table fact_credit_score_history
+	lineageTag: 1d4e9b63-f322-479a-a92d-5023cf7ed065
+
+	column snapshot_id
+		dataType: string
+		lineageTag: 1625243d-21dd-4025-801d-7b14257e7644
+		summarizeBy: none
+		sourceColumn: snapshot_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 48f4ea8e-2811-4012-bb6e-50bd56ed867e
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fb0299a5-79b4-4c85-bddb-2167c53451ce
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column snapshot_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8eccf982-3506-4c20-96d8-afd14eeec3dc
+		summarizeBy: none
+		sourceColumn: snapshot_year
+
+	column credit_score
+		dataType: int64
+		formatString: #,0
+		lineageTag: 371c43b5-1809-4598-aa9c-8a7d7d7b9130
+		summarizeBy: sum
+		sourceColumn: credit_score
+
+	column prior_credit_score
+		dataType: int64
+		formatString: #,0
+		lineageTag: 61295b7e-fcb2-48c9-b4e1-dc66d973578f
+		summarizeBy: sum
+		sourceColumn: prior_credit_score
+
+	column score_change
+		dataType: int64
+		formatString: #,0
+		lineageTag: 37343830-4c5e-4924-bc3c-0fc5d98575f7
+		summarizeBy: sum
+		sourceColumn: score_change
+
+	column credit_score_band
+		dataType: string
+		lineageTag: 6287d756-afc8-4bc9-b04f-06bc8c399678
+		summarizeBy: none
+		sourceColumn: credit_score_band
+
+	column prior_risk_tier
+		dataType: string
+		lineageTag: ee3660df-f62a-46d9-8a31-487fceef37d3
+		summarizeBy: none
+		sourceColumn: prior_risk_tier
+		sortByColumn: prior_risk_tier_sort
+
+	column current_risk_tier
+		dataType: string
+		lineageTag: 44730701-35bd-4276-a717-39c8a8e4ca17
+		summarizeBy: none
+		sourceColumn: current_risk_tier
+		sortByColumn: current_risk_tier_sort
+
+	column migration_direction
+		dataType: string
+		formatString: 0.00%
+		lineageTag: 9f3e4ada-6748-498e-967e-f3af1418e252
+		summarizeBy: none
+		sourceColumn: migration_direction
+
+	column prior_risk_tier_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40163257-8835-42c0-a4ca-7ffd8549a0d5
+		summarizeBy: none
+		sourceColumn: prior_risk_tier_sort
+
+	column current_risk_tier_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 07926d4b-5745-4372-a15f-e1b0e06e0428
+		summarizeBy: none
+		sourceColumn: current_risk_tier_sort
+
+	partition fact_credit_score_history = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/fact_credit_score_history.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"snapshot_id", type text}, {"customer_id", type text}, {"date_key", Int64.Type}, {"snapshot_year", Int64.Type}, {"credit_score", Int64.Type}, {"prior_credit_score", Int64.Type}, {"score_change", Int64.Type}, {"credit_score_band", type text}, {"prior_risk_tier", type text}, {"current_risk_tier", type text}, {"migration_direction", type text}}),
+				    Added_prior_risk_tier_sort = Table.AddColumn(ChangedType, "prior_risk_tier_sort", each if [prior_risk_tier] = "Low Risk" then 1 else if [prior_risk_tier] = "Moderate Risk" then 2 else if [prior_risk_tier] = "Elevated Risk" then 3 else if [prior_risk_tier] = "High Risk" then 4 else 9, Int64.Type),
+				    Added_current_risk_tier_sort = Table.AddColumn(Added_prior_risk_tier_sort, "current_risk_tier_sort", each if [current_risk_tier] = "Low Risk" then 1 else if [current_risk_tier] = "Moderate Risk" then 2 else if [current_risk_tier] = "Elevated Risk" then 3 else if [current_risk_tier] = "High Risk" then 4 else 9, Int64.Type)
+				in
+				    Added_current_risk_tier_sort
+

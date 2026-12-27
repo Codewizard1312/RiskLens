@@ -1,0 +1,61 @@
+branch_id,branch_name,geo_key,region,state,city,branch_tier,opening_year,staff_count,digital_adoption_pct,annual_operating_cost,branch_manager,branch_status
+BR-001,New York Regional Hub Branch,1,Northeast,NY,New York,Regional Hub,2000,51,88.3,2589981,Elena Vance,Active
+BR-002,Boston Flagship Branch,2,Northeast,MA,Boston,Flagship,2021,52,86.5,2747662,Marcus Sterling,Active
+BR-003,Newark Urban Branch,3,Northeast,NJ,Newark,Urban,2010,27,71.9,1071707,Priya Nair,Active
+BR-004,Buffalo Urban Branch,4,Northeast,NY,Buffalo,Urban,2013,24,80.1,1692489,David Chen,Active
+BR-005,Hartford Urban Branch,5,Northeast,CT,Hartford,Urban,2019,26,74.2,1165876,Sarah Jenkins,Active
+BR-006,Providence Urban Branch,6,Northeast,RI,Providence,Urban,2013,19,78.7,1212921,Robert Alvarez,Active
+BR-007,Albany Suburban Branch,7,Northeast,NY,Albany,Suburban,2014,9,71.4,1034469,Hannah Brooks,Active
+BR-008,Syracuse Suburban Branch,8,Northeast,NY,Syracuse,Suburban,2009,17,51.1,712870,Daniel Okafor,Active
+BR-009,Portland Suburban Branch,9,Northeast,ME,Portland,Suburban,2006,17,67.9,882015,Claire Bennett,Active
+BR-010,Worcester Suburban Branch,10,Northeast,MA,Worcester,Suburban,2006,19,61.3,999933,Michael Patel,Active
+BR-011,Philadelphia Flagship Branch,11,Mid-Atlantic,PA,Philadelphia,Flagship,2005,45,81.0,2033858,Olivia Foster,Active
+BR-012,Washington Regional Hub Branch,12,Mid-Atlantic,DC,Washington,Regional Hub,2008,38,87.8,3492550,James Kowalski,Active
+BR-013,Baltimore Urban Branch,13,Mid-Atlantic,MD,Baltimore,Urban,2008,19,80.3,1246748,Sophia Kim,Active
+BR-014,Pittsburgh Urban Branch,14,Mid-Atlantic,PA,Pittsburgh,Urban,2004,32,77.0,1803183,Ethan Morales,Active
+BR-015,Richmond Regional Hub Branch,15,Mid-Atlantic,VA,Richmond,Regional Hub,2017,32,62.2,1139912,Rachel Hughes,Active
+BR-016,Virginia Beach Urban Branch,16,Mid-Atlantic,VA,Virginia Beach,Urban,2014,32,79.2,1397988,Kevin Murphy,Active
+BR-017,Wilmington Suburban Branch,17,Mid-Atlantic,DE,Wilmington,Suburban,2003,14,53.4,821432,Maya Sharma,Active
+BR-018,Harrisburg Rural Branch,18,Mid-Atlantic,PA,Harrisburg,Rural,2009,10,63.6,866847,Thomas Reed,Active
+BR-019,Arlington Urban Branch,19,Mid-Atlantic,VA,Arlington,Urban,2000,28,74.2,1552982,Lauren Diaz,Active
+BR-020,Allentown Suburban Branch,20,Mid-Atlantic,PA,Allentown,Suburban,1998,15,60.5,839504,Benjamin Cole,Active
+BR-021,Atlanta Flagship Branch,21,Southeast,GA,Atlanta,Flagship,1998,40,88.2,2535351,Elena Vance,Active
+BR-022,Miami Flagship Branch,22,Southeast,FL,Miami,Flagship,2004,39,77.6,3340207,Marcus Sterling,Active
+BR-023,Charlotte Regional Hub Branch,23,Southeast,NC,Charlotte,Regional Hub,2021,35,86.9,2802657,Priya Nair,Active
+BR-024,Tampa Urban Branch,24,Southeast,FL,Tampa,Urban,2017,29,65.7,1347060,David Chen,Active
+BR-025,Orlando Regional Hub Branch,25,Southeast,FL,Orlando,Regional Hub,2014,19,77.9,1035545,Sarah Jenkins,Active
+BR-026,Nashville Regional Hub Branch,26,Southeast,TN,Nashville,Regional Hub,2010,26,65.4,1805590,Robert Alvarez,Active
+BR-027,Raleigh Urban Branch,27,Southeast,NC,Raleigh,Urban,2003,26,70.4,1373848,Hannah Brooks,Active
+BR-028,Jacksonville Urban Branch,28,Southeast,FL,Jacksonville,Urban,2006,23,63.9,1526836,Daniel Okafor,Active
+BR-029,Charleston Suburban Branch,29,Southeast,SC,Charleston,Suburban,2009,12,71.8,1029805,Claire Bennett,Active
+BR-030,Birmingham Suburban Branch,30,Southeast,AL,Birmingham,Suburban,2021,16,68.7,925041,Michael Patel,Active
+BR-031,Chicago Regional Hub Branch,31,Midwest,IL,Chicago,Regional Hub,1999,55,77.2,2608850,Olivia Foster,Active
+BR-032,Minneapolis Regional Hub Branch,32,Midwest,MN,Minneapolis,Regional Hub,2008,34,75.8,2029638,James Kowalski,Active
+BR-033,Detroit Urban Branch,33,Midwest,MI,Detroit,Urban,2009,32,65.9,1500258,Sophia Kim,Active
+BR-034,Columbus Urban Branch,34,Midwest,OH,Columbus,Urban,2015,33,71.5,1418124,Ethan Morales,Active
+BR-035,Indianapolis Urban Branch,35,Midwest,IN,Indianapolis,Urban,2013,20,76.3,1504893,Rachel Hughes,Active
+BR-036,Cleveland Urban Branch,36,Midwest,OH,Cleveland,Urban,1998,19,72.9,1697542,Kevin Murphy,Active
+BR-037,Kansas City Urban Branch,37,Midwest,MO,Kansas City,Urban,2002,29,64.3,1087297,Maya Sharma,Active
+BR-038,Milwaukee Regional Hub Branch,38,Midwest,WI,Milwaukee,Regional Hub,2020,28,74.8,1234993,Thomas Reed,Active
+BR-039,Cincinnati Urban Branch,39,Midwest,OH,Cincinnati,Urban,2001,29,62.5,1511369,Lauren Diaz,Active
+BR-040,Omaha Suburban Branch,40,Midwest,NE,Omaha,Suburban,2016,19,52.0,767567,Benjamin Cole,Active
+BR-041,Dallas Regional Hub Branch,41,Southwest,TX,Dallas,Regional Hub,2001,52,89.8,2683272,Elena Vance,Active
+BR-042,Houston Regional Hub Branch,42,Southwest,TX,Houston,Regional Hub,2004,49,78.3,3253675,Marcus Sterling,Active
+BR-043,Austin Regional Hub Branch,43,Southwest,TX,Austin,Regional Hub,2006,57,72.4,2590040,Priya Nair,Active
+BR-044,Phoenix Regional Hub Branch,44,Southwest,AZ,Phoenix,Regional Hub,2001,56,82.5,2777088,David Chen,Active
+BR-045,San Antonio Regional Hub Branch,45,Southwest,TX,San Antonio,Regional Hub,2003,29,68.2,1588628,Sarah Jenkins,Active
+BR-046,Tucson Rural Branch,46,Southwest,AZ,Tucson,Rural,2016,16,52.6,1017543,Robert Alvarez,Active
+BR-047,Albuquerque Rural Branch,47,Southwest,NM,Albuquerque,Rural,2001,19,50.9,642013,Hannah Brooks,Active
+BR-048,Oklahoma City Urban Branch,48,Southwest,OK,Oklahoma City,Urban,2017,27,79.8,1244457,Daniel Okafor,Active
+BR-049,El Paso Suburban Branch,49,Southwest,TX,El Paso,Suburban,2012,11,57.0,1025036,Claire Bennett,Active
+BR-050,Fort Worth Regional Hub Branch,50,Southwest,TX,Fort Worth,Regional Hub,2020,27,65.6,1891813,Michael Patel,Active
+BR-051,San Francisco Flagship Branch,51,West,CA,San Francisco,Flagship,2001,40,90.9,2583174,Olivia Foster,Active
+BR-052,Los Angeles Regional Hub Branch,52,West,CA,Los Angeles,Regional Hub,2019,58,89.0,3322156,James Kowalski,Active
+BR-053,Seattle Regional Hub Branch,53,West,WA,Seattle,Regional Hub,2006,46,86.7,2368672,Sophia Kim,Active
+BR-054,Denver Flagship Branch,54,West,CO,Denver,Flagship,2000,51,86.2,3395332,Ethan Morales,Active
+BR-055,San Diego Flagship Branch,55,West,CA,San Diego,Flagship,1998,32,76.6,3486263,Rachel Hughes,Active
+BR-056,Portland Urban Branch,56,West,OR,Portland,Urban,2001,20,65.9,1797315,Kevin Murphy,Active
+BR-057,Las Vegas Urban Branch,57,West,NV,Las Vegas,Urban,2004,30,66.3,1780833,Maya Sharma,Active
+BR-058,Salt Lake City Urban Branch,58,West,UT,Salt Lake City,Urban,2021,23,73.0,1254396,Thomas Reed,Active
+BR-059,Sacramento Regional Hub Branch,59,West,CA,Sacramento,Regional Hub,2004,34,67.1,963239,Lauren Diaz,Active
+BR-060,Boise Rural Branch,60,West,ID,Boise,Rural,2000,10,62.2,1033734,Benjamin Cole,Active

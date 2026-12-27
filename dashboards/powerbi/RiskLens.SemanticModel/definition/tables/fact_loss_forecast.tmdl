@@ -1,0 +1,70 @@
+table fact_loss_forecast
+	lineageTag: e5b5405b-4d95-4405-8b0f-809f4a8f6a53
+
+	column month_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0e1cc0ff-d9d8-4181-a8d4-e9b61469d1b3
+		summarizeBy: none
+		sourceColumn: month_date
+
+		variation Variation
+			isDefault
+			relationship: 6cc5b9d4-bd37-49dd-a421-3db38d2415f4
+			defaultHierarchy: LocalDateTable_09fa74eb-a217-44c4-b5cc-fe636859e09a.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_month
+		dataType: string
+		lineageTag: 020eb43d-3c36-47fa-917e-5f7009c6625d
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: month_sort
+
+	column series_type
+		dataType: string
+		lineageTag: eddf1a9b-159b-4379-851b-9bbe16aa0f93
+		summarizeBy: none
+		sourceColumn: series_type
+
+	column expected_loss_usd
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: b451f402-97a6-47d1-949f-521308c31496
+		summarizeBy: sum
+		sourceColumn: expected_loss_usd
+
+	column lower_ci_95
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 724baf71-b4e5-450d-b88a-a98540f2fa3a
+		summarizeBy: sum
+		sourceColumn: lower_ci_95
+
+	column upper_ci_95
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 7ce1d9e3-b2ae-4209-936a-303659a27441
+		summarizeBy: sum
+		sourceColumn: upper_ci_95
+
+	column month_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1a3d02f-208e-4fd7-8038-5babdad8221f
+		summarizeBy: none
+		sourceColumn: month_sort
+
+	partition fact_loss_forecast = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/fact_loss_forecast.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"month_date", type date}, {"year_month", type text}, {"series_type", type text}, {"expected_loss_usd", type number}, {"lower_ci_95", type number}, {"upper_ci_95", type number}}),
+				    Added_month_sort = Table.AddColumn(ChangedType, "month_sort", each Date.Year([month_date]) * 100 + Date.Month([month_date]), Int64.Type)
+				in
+				    Added_month_sort
+

@@ -1,0 +1,21 @@
+﻿# Core Analytics & ML (verified installed in Python 3.14)
+numpy>=2.0.0
+pandas>=2.2.0
+scipy>=1.14.0
+scikit-learn>=1.5.0
+xgboost>=2.1.0
+joblib>=1.4.0
+Pillow>=10.0.0
+SQLAlchemy>=2.0.0
+psycopg2-binary>=2.9.9
+pytest>=8.0.0
+
+# Optional enhancements (run outside sandbox if desired)
+# shap>=0.46.0          # Optional: scripts use native XGBoost exact TreeSHAP (pred_contribs=True)
+# matplotlib>=3.9.0     # Optional: scripts render crisp PNGs directly via Pillow
+# seaborn>=0.13.0
+# openpyxl>=3.1.5       # Optional: scripts emit native OOXML .xlsx via stdlib zipfile
+# duckdb>=1.1.0         # Optional: scripts verify SQL locally via stdlib sqlite3 & provide PG 18 scripts
+# statsmodels>=0.14.2
+# jupyter>=1.1.0
+# pyarrow>=17.0.0

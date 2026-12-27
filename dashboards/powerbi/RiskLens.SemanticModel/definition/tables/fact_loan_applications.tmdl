@@ -1,0 +1,147 @@
+table fact_loan_applications
+	lineageTag: 23008004-8d2d-4376-9f41-75377a673b5a
+
+	column application_id
+		dataType: string
+		lineageTag: f132e9e0-b281-471e-a044-6acdbb67b5ef
+		summarizeBy: none
+		sourceColumn: application_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 355cef22-ea48-4af1-8d21-e2a90a4c7059
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column branch_id
+		dataType: string
+		lineageTag: 7cb7934a-13dd-4525-80b2-c603c8819322
+		summarizeBy: none
+		sourceColumn: branch_id
+
+	column geo_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: bdcddc57-e8af-4789-a7fa-2dc71871f837
+		summarizeBy: sum
+		sourceColumn: geo_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 2978795d-a202-4976-9d49-8a9d1ec5f139
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column application_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c552d78d-7527-4b4d-bb0a-a58787bf2597
+		summarizeBy: none
+		sourceColumn: application_date_key
+
+	column application_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d3b9b8e5-67b6-48e2-89e9-1d7e2eed30cd
+		summarizeBy: none
+		sourceColumn: application_date
+
+		variation Variation
+			isDefault
+			relationship: 26cddb23-4624-453c-949a-1de4ba38d2b1
+			defaultHierarchy: LocalDateTable_275b465b-a0fe-4495-b39c-44c6fd7c773e.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column channel
+		dataType: string
+		lineageTag: 484a33c8-1943-4e23-9ed2-88bf8aba7def
+		summarizeBy: none
+		sourceColumn: channel
+
+	column requested_amount
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: d33424b5-6f88-4cb4-80a5-ab2fe21a48bd
+		summarizeBy: sum
+		sourceColumn: requested_amount
+
+	column approved_amount
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 81525bac-f958-465c-b22e-8777d6b6f957
+		summarizeBy: sum
+		sourceColumn: approved_amount
+
+	column credit_score_at_app
+		dataType: int64
+		formatString: #,0
+		lineageTag: 889d8bf5-6dd6-4832-9297-1c649a0e7137
+		summarizeBy: sum
+		sourceColumn: credit_score_at_app
+
+	column dti_ratio
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 100d61d9-b834-4cd2-80a7-633287b092af
+		summarizeBy: sum
+		sourceColumn: dti_ratio
+
+	column ltv_ratio
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 10e26f4f-13b4-44b5-828d-9e722d761e65
+		summarizeBy: sum
+		sourceColumn: ltv_ratio
+
+	column interest_rate_offered
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 8b92bfba-8fda-4b75-952b-a48d10ae2837
+		summarizeBy: sum
+		sourceColumn: interest_rate_offered
+
+	column term_months
+		dataType: int64
+		formatString: #,0
+		lineageTag: fcbd9513-b16c-4634-b74e-8e5b5eec1bc2
+		summarizeBy: sum
+		sourceColumn: term_months
+
+	column underwriting_tier
+		dataType: string
+		lineageTag: 9972b07e-bc79-4c2d-90fa-b25441d38153
+		summarizeBy: none
+		sourceColumn: underwriting_tier
+
+	column decision
+		dataType: string
+		lineageTag: a551d0f1-10b4-4250-8c8a-2e7933919282
+		summarizeBy: none
+		sourceColumn: decision
+
+	column is_approved
+		dataType: int64
+		formatString: #,0
+		lineageTag: d1d1d25f-4186-4dda-93bb-03d63ce2b0af
+		summarizeBy: sum
+		sourceColumn: is_approved
+
+	column rejection_reason
+		dataType: string
+		lineageTag: 58b9635b-3091-4587-bd55-96c933bba01a
+		summarizeBy: none
+		sourceColumn: rejection_reason
+
+	partition fact_loan_applications = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/fact_loan_applications.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"application_id", type text}, {"customer_id", type text}, {"branch_id", type text}, {"geo_key", Int64.Type}, {"product_id", type text}, {"application_date_key", Int64.Type}, {"application_date", type date}, {"channel", type text}, {"requested_amount", type number}, {"approved_amount", type number}, {"credit_score_at_app", Int64.Type}, {"dti_ratio", type number}, {"ltv_ratio", type number}, {"interest_rate_offered", type number}, {"term_months", Int64.Type}, {"underwriting_tier", type text}, {"decision", type text}, {"is_approved", Int64.Type}, {"rejection_reason", type text}})
+				in
+				    ChangedType
+

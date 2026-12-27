@@ -1,0 +1,73 @@
+table dim_macro_scenario
+	lineageTag: 620a988c-f2af-451a-831e-91c4ad06c506
+
+	column scenario_id
+		dataType: string
+		isKey
+		lineageTag: 104bfe5a-f394-414b-a96b-e062618775c4
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+	column scenario_name
+		dataType: string
+		lineageTag: 08165a5e-0ea3-400e-bb72-68dfdfdbd422
+		summarizeBy: none
+		sourceColumn: scenario_name
+
+	column pd_multiplier
+		dataType: double
+		formatString: 0.00"x"
+		lineageTag: c8dc676c-2f3b-4f59-81c3-2bb454d4cdeb
+		summarizeBy: sum
+		sourceColumn: pd_multiplier
+
+	column lgd_delta
+		dataType: double
+		formatString: +0%;-0%;0%
+		lineageTag: 6a6a07a1-423a-4be6-9474-eb9e3b52e610
+		summarizeBy: sum
+		sourceColumn: lgd_delta
+
+	column rate_shock_bps
+		dataType: int64
+		formatString: +0" bps";-0" bps";0" bps"
+		lineageTag: 4355c9d7-8ec0-4658-a4d9-bed1de9b77ec
+		summarizeBy: sum
+		sourceColumn: rate_shock_bps
+
+	column unemployment_delta_pp
+		dataType: double
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		lineageTag: 67f65e9a-7f67-48d3-aad2-d3a966803730
+		summarizeBy: sum
+		sourceColumn: unemployment_delta_pp
+
+	column recovery_multiplier
+		dataType: double
+		formatString: 0.00"x"
+		lineageTag: 2ebb8ad7-63c1-4a8a-9a0a-a8d8951aa114
+		summarizeBy: sum
+		sourceColumn: recovery_multiplier
+
+	column fraud_multiplier
+		dataType: double
+		lineageTag: 342d737a-070b-4e26-81f9-fc62cf12dba6
+		summarizeBy: sum
+		sourceColumn: fraud_multiplier
+
+	column description
+		dataType: string
+		lineageTag: 0111ac06-7791-4a7b-922f-96a9c3c72392
+		summarizeBy: none
+		sourceColumn: description
+
+	partition dim_macro_scenario = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/dim_macro_scenario.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"scenario_id", type text}, {"scenario_name", type text}, {"pd_multiplier", type number}, {"lgd_delta", type number}, {"rate_shock_bps", Int64.Type}, {"unemployment_delta_pp", type number}, {"recovery_multiplier", type number}, {"fraud_multiplier", type number}, {"description", type text}})
+				in
+				    ChangedType
+

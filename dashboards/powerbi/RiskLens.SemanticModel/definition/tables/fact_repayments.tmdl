@@ -1,0 +1,152 @@
+table fact_repayments
+	lineageTag: 1af53853-e0f5-4f1a-85d4-be9ed8e4132f
+
+	column repayment_id
+		dataType: string
+		lineageTag: aee93f36-c382-4983-9527-596c3394b2cd
+		summarizeBy: none
+		sourceColumn: repayment_id
+
+	column loan_id
+		dataType: string
+		lineageTag: 1426c457-e86a-4b49-ab86-c1c6279e773e
+		summarizeBy: none
+		sourceColumn: loan_id
+
+	column customer_id
+		dataType: string
+		lineageTag: ad70b498-9256-489f-9956-f945590fef3b
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column branch_id
+		dataType: string
+		lineageTag: 13c05147-d776-4799-aecb-a3d7b0b50735
+		summarizeBy: none
+		sourceColumn: branch_id
+
+	column installment_number
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5d88bce4-77f8-4e71-ba13-3d511a31e359
+		summarizeBy: sum
+		sourceColumn: installment_number
+
+	column due_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a1df0b15-5733-40a4-930b-7da49a5662c0
+		summarizeBy: none
+		sourceColumn: due_date_key
+
+	column due_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 411dcddf-db7a-4e5a-ae98-a9507c31801a
+		summarizeBy: none
+		sourceColumn: due_date
+
+		variation Variation
+			isDefault
+			relationship: 85436cdd-70ed-4181-bf03-50179ce3d38d
+			defaultHierarchy: LocalDateTable_1d34a499-f14a-4aec-9d5b-c75a050b61bf.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column payment_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: cf8bf083-502f-4f77-a91d-87d4552ec0d6
+		summarizeBy: none
+		sourceColumn: payment_date
+
+		variation Variation
+			isDefault
+			relationship: 74b8c304-66b0-4d2f-b055-73a3a12c98c7
+			defaultHierarchy: LocalDateTable_66caffa3-c06d-49e4-adf8-11ad1becfd16.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column scheduled_amount
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: e77bea60-72ec-4351-a685-330a73a01cd4
+		summarizeBy: sum
+		sourceColumn: scheduled_amount
+
+	column principal_component
+		dataType: double
+		lineageTag: c0e073c0-a1a5-4635-a1e5-caa1f77ef730
+		summarizeBy: sum
+		sourceColumn: principal_component
+
+	column interest_component
+		dataType: double
+		lineageTag: 990b5ab6-d32d-46b4-9b22-08680fcdee1c
+		summarizeBy: sum
+		sourceColumn: interest_component
+
+	column amount_paid
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 63dbffbf-8221-41a1-a080-2266520b4043
+		summarizeBy: sum
+		sourceColumn: amount_paid
+
+	column late_fee
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: afebfaf4-f829-4311-87ec-05a1595351c9
+		summarizeBy: sum
+		sourceColumn: late_fee
+
+	column days_past_due
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6fff94d7-4850-47c1-a376-bdd3399432f4
+		summarizeBy: sum
+		sourceColumn: days_past_due
+
+	column payment_status
+		dataType: string
+		lineageTag: 34002814-0671-49c5-8502-6cfca078ea4f
+		summarizeBy: none
+		sourceColumn: payment_status
+
+	column payment_method
+		dataType: string
+		lineageTag: 8228de55-1de5-4cf9-bb67-61c8ff4272ec
+		summarizeBy: none
+		sourceColumn: payment_method
+
+	column is_late
+		dataType: int64
+		formatString: #,0
+		lineageTag: fd7d4cd4-5e1d-4efb-a153-6092371a39b1
+		summarizeBy: sum
+		sourceColumn: is_late
+
+	column is_missed
+		dataType: int64
+		formatString: #,0
+		lineageTag: d3d1abb8-454f-47ef-8e16-01d0b0f516d7
+		summarizeBy: sum
+		sourceColumn: is_missed
+
+	column is_recovery_event
+		dataType: int64
+		formatString: 0
+		lineageTag: d9932f0c-0336-4c4c-a35e-1bd2be3dea78
+		summarizeBy: sum
+		sourceColumn: is_recovery_event
+
+	partition fact_repayments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/fact_repayments.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"repayment_id", type text}, {"loan_id", type text}, {"customer_id", type text}, {"branch_id", type text}, {"installment_number", Int64.Type}, {"due_date_key", Int64.Type}, {"due_date", type date}, {"payment_date", type date}, {"scheduled_amount", type number}, {"principal_component", type number}, {"interest_component", type number}, {"amount_paid", type number}, {"late_fee", type number}, {"days_past_due", Int64.Type}, {"payment_status", type text}, {"payment_method", type text}, {"is_late", Int64.Type}, {"is_missed", Int64.Type}, {"is_recovery_event", Int64.Type}})
+				in
+				    ChangedType
+

@@ -1,0 +1,41 @@
+{
+  "passed": 7,
+  "total": 7,
+  "checks": [
+    {
+      "check": "github_file_size_under_50MB",
+      "status": "PASS",
+      "detail": "files>50MB: []"
+    },
+    {
+      "check": "secret_scan_clean",
+      "status": "PASS",
+      "detail": "potential secrets: []"
+    },
+    {
+      "check": "tmdl_tables_and_measures",
+      "status": "PASS",
+      "detail": "tables=33, measures=85, dup_lineageTags=0"
+    },
+    {
+      "check": "zero_ambiguous_relationships",
+      "status": "PASS",
+      "detail": "rels=31, ambig=0"
+    },
+    {
+      "check": "pbir_json_and_resources",
+      "status": "PASS",
+      "detail": "bad_json=0, missing_resources=[]"
+    },
+    {
+      "check": "python_syntax_all_scripts",
+      "status": "PASS",
+      "detail": "syntax_errors=[]"
+    },
+    {
+      "check": "datafolderpath_parameterized",
+      "status": "PASS",
+      "detail": "Single configurable DataFolderPath parameter present"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+task_type,model_name,dataset_split,precision_val,recall_val,f1_val,roc_auc,pr_auc,brier_score,tp,fp,tn,fn
+Credit Default,Dummy Baseline,2025_Holdout,0.0587,0.0943,0.0724,0.5075,0.0507,0.1206,86,1379,15990,826
+Credit Default,Logistic Regression,2025_Holdout,0.1475,0.5077,0.2286,0.7694,0.1586,0.2038,463,2676,14693,449
+Credit Default,Random Forest,2025_Holdout,0.1773,0.3311,0.231,0.7591,0.1502,0.1696,302,1401,15968,610
+Credit Default,XGBoost (Weighted),2025_Holdout,0.1601,0.4309,0.2335,0.763,0.1534,0.1824,393,2061,15308,519
+Credit Default,XGBoost (Calibrated),2025_Holdout,0.1601,0.4309,0.2335,0.763,0.1534,0.0483,393,2061,15308,519
+Fraud Detection,Dummy Baseline,2025_Holdout,0.0214,0.021,0.0212,0.502,0.0176,0.0339,30,1372,78769,1396
+Fraud Detection,Logistic Regression,2025_Holdout,0.8224,0.7209,0.7683,0.9892,0.8292,0.0342,1028,222,79919,398
+Fraud Detection,Random Forest,2025_Holdout,0.7991,0.7279,0.7618,0.9923,0.8347,0.0243,1038,261,79880,388
+Fraud Detection,XGBoost (Imbalanced),2025_Holdout,0.8192,0.8008,0.8099,0.9947,0.8864,0.0224,1142,252,79889,284
+Fraud Detection,Isolation Forest (Unsupervised),2025_Holdout,0.4635,0.4944,0.4785,0.9398,0.4605,0.0293,705,816,79325,721

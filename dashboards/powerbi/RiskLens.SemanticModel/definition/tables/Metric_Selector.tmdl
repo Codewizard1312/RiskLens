@@ -1,0 +1,41 @@
+table Metric_Selector
+	lineageTag: 17af7b1e-e62b-4664-92aa-283a6526079f
+
+	column Metric_Selector
+		dataType: string
+		lineageTag: 759f22d0-f73f-4663-b4db-558fcbd1e18d
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Metric_Selector Order'
+
+	column 'Metric_Selector Fields'
+		dataType: string
+		isHidden
+		lineageTag: 11456970-55b9-41a1-9e73-85d05765bb0c
+		summarizeBy: none
+		sourceColumn: [Value2]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Metric_Selector Order'
+		dataType: int64
+		isHidden
+		lineageTag: b85c4cd4-6828-482f-8284-d209860b4cb8
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition Metric_Selector = calculated
+		mode: import
+		source =
+				{
+				    ("Outstanding Balance", NAMEOF('_Measures'[Total Outstanding Balance]), 0),
+				    ("Expected Credit Loss", NAMEOF('_Measures'[Expected Credit Loss (ECL)]), 1),
+				    ("Risk-Adjusted Profit", NAMEOF('_Measures'[Total Risk-Adjusted Profit]), 2),
+				    ("Interest Income", NAMEOF('_Measures'[Total Interest Income]), 3),
+				    ("Default Rate %", NAMEOF('_Measures'[Loan Default Rate %]), 4)
+				}
+

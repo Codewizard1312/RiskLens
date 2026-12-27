@@ -1,0 +1,18 @@
+table Param_Recovery_Multiplier
+	lineageTag: 4c28683a-b487-4a8a-a29b-2baec65cf5fa
+
+	measure 'Recovery Multiplier Value' = SELECTEDVALUE('Param_Recovery_Multiplier'[Recovery Multiplier], 1.0)
+		formatString: 0.00"x"
+		lineageTag: 677f2ebf-85b2-48ee-8d5f-45db149bfdde
+
+	column 'Recovery Multiplier'
+		dataType: double
+		formatString: 0.00"x"
+		lineageTag: 14dce90d-cabd-49c4-8b7e-47429d4cb036
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition Param_Recovery_Multiplier = calculated
+		mode: import
+		source = GENERATESERIES(0.5, 1.4, 0.05)
+

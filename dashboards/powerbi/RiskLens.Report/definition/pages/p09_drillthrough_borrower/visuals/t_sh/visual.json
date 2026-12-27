@@ -1,0 +1,179 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.3.0/schema.json",
+  "name": "t_sh",
+  "position": {
+    "x": 20,
+    "y": 560,
+    "z": 80,
+    "height": 320,
+    "width": 1560,
+    "tabOrder": 80
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Borrower ML Predictions & Top SHAP Drivers'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B1F3A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_risk_predictions"
+                    }
+                  },
+                  "Property": "loan_id"
+                }
+              },
+              "queryRef": "fact_risk_predictions.loan_id",
+              "nativeQueryRef": "loan_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_risk_predictions"
+                    }
+                  },
+                  "Property": "pred_pd_calibrated"
+                }
+              },
+              "queryRef": "fact_risk_predictions.pred_pd_calibrated",
+              "nativeQueryRef": "pred_pd_calibrated"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_risk_predictions"
+                    }
+                  },
+                  "Property": "predicted_risk_band"
+                }
+              },
+              "queryRef": "fact_risk_predictions.predicted_risk_band",
+              "nativeQueryRef": "predicted_risk_band"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_risk_predictions"
+                    }
+                  },
+                  "Property": "top_shap_driver_1"
+                }
+              },
+              "queryRef": "fact_risk_predictions.top_shap_driver_1",
+              "nativeQueryRef": "top_shap_driver_1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_risk_predictions"
+                    }
+                  },
+                  "Property": "top_shap_driver_2"
+                }
+              },
+              "queryRef": "fact_risk_predictions.top_shap_driver_2",
+              "nativeQueryRef": "top_shap_driver_2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_risk_predictions"
+                    }
+                  },
+                  "Property": "expected_loss_ml"
+                }
+              },
+              "queryRef": "fact_risk_predictions.expected_loss_ml",
+              "nativeQueryRef": "expected_loss_ml"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

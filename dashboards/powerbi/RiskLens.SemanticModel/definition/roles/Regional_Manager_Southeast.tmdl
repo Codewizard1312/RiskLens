@@ -1,0 +1,7 @@
+role Regional_Manager_Southeast
+	modelPermission: read
+
+	tablePermission dim_branch = [region] = "Southeast"
+
+	annotation PBI_Id = 266f26bd-8ff0-471a-a64b-6b4ec53efbc7
+

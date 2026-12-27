@@ -1,0 +1,431 @@
+{
+  "overall_status": "PASS",
+  "total_tables_checked": 12,
+  "total_rows": 663353,
+  "total_fk_checks": 27,
+  "failed_fk_checks": 0,
+  "table_checks": [
+    {
+      "table": "dim_date",
+      "rows": 1096,
+      "cols": 21,
+      "pk": "date_key",
+      "pk_nulls": 0,
+      "pk_dups": 0,
+      "total_nulls": 0,
+      "full_row_dups": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "dim_geography",
+      "rows": 60,
+      "cols": 11,
+      "pk": "geo_key",
+      "pk_nulls": 0,
+      "pk_dups": 0,
+      "total_nulls": 0,
+      "full_row_dups": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "dim_branch",
+      "rows": 60,
+      "cols": 13,
+      "pk": "branch_id",
+      "pk_nulls": 0,
+      "pk_dups": 0,
+      "total_nulls": 0,
+      "full_row_dups": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "dim_loan_product",
+      "rows": 6,
+      "cols": 12,
+      "pk": "product_id",
+      "pk_nulls": 0,
+      "pk_dups": 0,
+      "total_nulls": 0,
+      "full_row_dups": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "dim_macro_scenario",
+      "rows": 5,
+      "cols": 9,
+      "pk": "scenario_id",
+      "pk_nulls": 0,
+      "pk_dups": 0,
+      "total_nulls": 0,
+      "full_row_dups": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "dim_customer",
+      "rows": 28000,
+      "cols": 25,
+      "pk": "customer_id",
+      "pk_nulls": 0,
+      "pk_dups": 0,
+      "total_nulls": 0,
+      "full_row_dups": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "fact_credit_score_history",
+      "rows": 84000,
+      "cols": 11,
+      "pk": "snapshot_id",
+      "pk_nulls": 0,
+      "pk_dups": 0,
+      "total_nulls": 0,
+      "full_row_dups": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "fact_loan_applications",
+      "rows": 55000,
+      "cols": 19,
+      "pk": "application_id",
+      "pk_nulls": 0,
+      "pk_dups": 0,
+      "total_nulls": 0,
+      "full_row_dups": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "fact_loans",
+      "rows": 47036,
+      "cols": 38,
+      "pk": "loan_id",
+      "pk_nulls": 0,
+      "pk_dups": 0,
+      "total_nulls": 0,
+      "full_row_dups": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "fact_repayments",
+      "rows": 220052,
+      "cols": 19,
+      "pk": "repayment_id",
+      "pk_nulls": 0,
+      "pk_dups": 0,
+      "total_nulls": 0,
+      "full_row_dups": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "fact_transactions",
+      "rows": 220000,
+      "cols": 20,
+      "pk": "transaction_id",
+      "pk_nulls": 0,
+      "pk_dups": 0,
+      "total_nulls": 0,
+      "full_row_dups": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "fact_fraud_alerts",
+      "rows": 8038,
+      "cols": 15,
+      "pk": "alert_id",
+      "pk_nulls": 0,
+      "pk_dups": 0,
+      "total_nulls": 0,
+      "full_row_dups": 0,
+      "status": "PASS"
+    }
+  ],
+  "fk_checks": [
+    {
+      "child_table": "dim_branch",
+      "child_col": "geo_key",
+      "parent_table": "dim_geography",
+      "parent_col": "geo_key",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "dim_customer",
+      "child_col": "home_branch_id",
+      "parent_table": "dim_branch",
+      "parent_col": "branch_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "dim_customer",
+      "child_col": "geo_key",
+      "parent_table": "dim_geography",
+      "parent_col": "geo_key",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_credit_score_history",
+      "child_col": "customer_id",
+      "parent_table": "dim_customer",
+      "parent_col": "customer_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_credit_score_history",
+      "child_col": "date_key",
+      "parent_table": "dim_date",
+      "parent_col": "date_key",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_loan_applications",
+      "child_col": "customer_id",
+      "parent_table": "dim_customer",
+      "parent_col": "customer_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_loan_applications",
+      "child_col": "branch_id",
+      "parent_table": "dim_branch",
+      "parent_col": "branch_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_loan_applications",
+      "child_col": "geo_key",
+      "parent_table": "dim_geography",
+      "parent_col": "geo_key",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_loan_applications",
+      "child_col": "product_id",
+      "parent_table": "dim_loan_product",
+      "parent_col": "product_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_loan_applications",
+      "child_col": "application_date_key",
+      "parent_table": "dim_date",
+      "parent_col": "date_key",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_loans",
+      "child_col": "application_id",
+      "parent_table": "fact_loan_applications",
+      "parent_col": "application_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_loans",
+      "child_col": "customer_id",
+      "parent_table": "dim_customer",
+      "parent_col": "customer_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_loans",
+      "child_col": "branch_id",
+      "parent_table": "dim_branch",
+      "parent_col": "branch_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_loans",
+      "child_col": "geo_key",
+      "parent_table": "dim_geography",
+      "parent_col": "geo_key",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_loans",
+      "child_col": "product_id",
+      "parent_table": "dim_loan_product",
+      "parent_col": "product_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_loans",
+      "child_col": "origination_date_key",
+      "parent_table": "dim_date",
+      "parent_col": "date_key",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_repayments",
+      "child_col": "loan_id",
+      "parent_table": "fact_loans",
+      "parent_col": "loan_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_repayments",
+      "child_col": "customer_id",
+      "parent_table": "dim_customer",
+      "parent_col": "customer_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_repayments",
+      "child_col": "branch_id",
+      "parent_table": "dim_branch",
+      "parent_col": "branch_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_repayments",
+      "child_col": "due_date_key",
+      "parent_table": "dim_date",
+      "parent_col": "date_key",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_transactions",
+      "child_col": "customer_id",
+      "parent_table": "dim_customer",
+      "parent_col": "customer_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_transactions",
+      "child_col": "branch_id",
+      "parent_table": "dim_branch",
+      "parent_col": "branch_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_transactions",
+      "child_col": "date_key",
+      "parent_table": "dim_date",
+      "parent_col": "date_key",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_fraud_alerts",
+      "child_col": "transaction_id",
+      "parent_table": "fact_transactions",
+      "parent_col": "transaction_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_fraud_alerts",
+      "child_col": "customer_id",
+      "parent_table": "dim_customer",
+      "parent_col": "customer_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_fraud_alerts",
+      "child_col": "branch_id",
+      "parent_table": "dim_branch",
+      "parent_col": "branch_id",
+      "orphan_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "fact_fraud_alerts",
+      "child_col": "date_key",
+      "parent_table": "dim_date",
+      "parent_col": "date_key",
+      "orphan_rows": 0,
+      "status": "PASS"
+    }
+  ],
+  "logic_checks": [
+    {
+      "check": "Approved apps == loans count",
+      "status": "PASS",
+      "detail": "47,036 vs 47,036"
+    },
+    {
+      "check": "Credit scores in [400, 850]",
+      "status": "PASS",
+      "detail": "[430, 850]"
+    },
+    {
+      "check": "Outstanding balance <= Loan amount",
+      "status": "PASS",
+      "detail": "Checked all loans"
+    },
+    {
+      "check": "ECL formula (PD * LGD * EAD) max diff < $0.05",
+      "status": "PASS",
+      "detail": "max_diff=$0.0050"
+    },
+    {
+      "check": "Net loss == Gross charge-off - Recovery",
+      "status": "PASS",
+      "detail": "Checked all loans"
+    },
+    {
+      "check": "Loan PD strictly in (0, 1)",
+      "status": "PASS",
+      "detail": "[0.0040, 0.6484]"
+    },
+    {
+      "check": "Transactions amount > 0",
+      "status": "PASS",
+      "detail": "min=$8.00"
+    },
+    {
+      "check": "Alert net fraud loss == confirmed - recovered",
+      "status": "PASS",
+      "detail": "Checked all alerts"
+    },
+    {
+      "check": "Historical window 2023-2025 covered",
+      "status": "PASS",
+      "detail": "Years: 2023, 2024, 2025"
+    },
+    {
+      "check": "Requirement: 25k+ customers",
+      "status": "PASS",
+      "detail": "28,000"
+    },
+    {
+      "check": "Requirement: 50k+ applications",
+      "status": "PASS",
+      "detail": "55,000"
+    },
+    {
+      "check": "Requirement: 100k+ repayments",
+      "status": "PASS",
+      "detail": "220,052"
+    },
+    {
+      "check": "Requirement: 200k+ transactions",
+      "status": "PASS",
+      "detail": "220,000"
+    },
+    {
+      "check": "Requirement: 50+ branches",
+      "status": "PASS",
+      "detail": "60"
+    }
+  ]
+}

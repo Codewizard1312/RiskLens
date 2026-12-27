@@ -1,0 +1,7 @@
+role Branch_Manager_BR001
+	modelPermission: read
+
+	tablePermission dim_branch = [branch_id] = "BR-001"
+
+	annotation PBI_Id = 075bddc6-0ea2-4854-868e-a2218c36879f
+

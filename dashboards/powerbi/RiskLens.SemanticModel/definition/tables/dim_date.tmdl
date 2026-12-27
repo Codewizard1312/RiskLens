@@ -1,0 +1,163 @@
+table dim_date
+	lineageTag: 875e9ccf-d30a-4a1b-9cb8-3d71a57986ca
+	dataCategory: Time
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 94d91010-6d74-434a-b0c6-941932988e85
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ea03b8ee-e68f-4ace-befe-d1e638240d5a
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 75c3524d-11c4-43ad-bbae-1a3cb43221b8
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		formatString: #,0
+		lineageTag: 402570a4-9021-4b6e-9aa6-4daa5b59a589
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column quarter_label
+		dataType: string
+		lineageTag: b54ff4f4-c7e3-4e4a-8914-df5b59d32a49
+		summarizeBy: none
+		sourceColumn: quarter_label
+		sortByColumn: year_quarter_sort
+
+	column year_quarter_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: d5cbf6f8-b3d3-4f4f-908c-abf0e922ddbb
+		summarizeBy: sum
+		sourceColumn: year_quarter_sort
+
+	column month_num
+		dataType: int64
+		formatString: #,0
+		lineageTag: c1519d65-0dd1-42bf-b05f-395b8f9e8bc2
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		lineageTag: de64c673-2ab8-490f-9ab3-2bbf1dd867d7
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+	column month_short
+		dataType: string
+		lineageTag: 657fb91c-97b5-452b-96c0-e28c4a055ebe
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month_num
+
+	column year_month
+		dataType: string
+		lineageTag: 6fc9404c-49b7-42d2-9917-d4bb5ce6e069
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: year_month_sort
+
+	column month_year_label
+		dataType: string
+		lineageTag: e00dc8b5-ea7a-4634-b231-f59195f4182c
+		summarizeBy: none
+		sourceColumn: month_year_label
+		sortByColumn: year_month_sort
+
+	column year_month_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b5be94c-1df7-428d-b5ad-fc17c95cbcfa
+		summarizeBy: sum
+		sourceColumn: year_month_sort
+
+	column week_of_year
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0bb0b27a-5ebe-42d7-8105-03e1e631d1ba
+		summarizeBy: none
+		sourceColumn: week_of_year
+
+	column day_of_month
+		dataType: int64
+		formatString: #,0
+		lineageTag: a13ca8ad-8b97-4d63-ad4b-4c0e8b18b171
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	column day_of_week_num
+		dataType: int64
+		formatString: #,0
+		lineageTag: 31f6f72e-7659-46d1-981b-af8d5d84bcc6
+		summarizeBy: none
+		sourceColumn: day_of_week_num
+
+	column day_of_week_name
+		dataType: string
+		lineageTag: 58845c2a-df88-42d9-9a69-3d26622bb91a
+		summarizeBy: none
+		sourceColumn: day_of_week_name
+		sortByColumn: day_of_week_num
+
+	column is_weekend
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9d437aa9-fa53-4bd7-8cd5-74a66c322277
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column is_month_end
+		dataType: int64
+		formatString: #,0
+		lineageTag: 618036ba-ffbb-4089-a90e-ba452c5162cc
+		summarizeBy: none
+		sourceColumn: is_month_end
+
+	column is_quarter_end
+		dataType: int64
+		formatString: #,0
+		lineageTag: 93f20e5c-8732-491f-bc66-4bffa36e6f07
+		summarizeBy: none
+		sourceColumn: is_quarter_end
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: a062c485-65a9-4429-9ea8-53e5d8582147
+		summarizeBy: sum
+		sourceColumn: fiscal_year
+
+	column fiscal_quarter
+		dataType: string
+		lineageTag: 5a462da9-b1dd-484e-84a2-c84e4b0da88a
+		summarizeBy: none
+		sourceColumn: fiscal_quarter
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/dim_date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"full_date", type date}, {"date_key", Int64.Type}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"quarter_label", type text}, {"year_quarter_sort", Int64.Type}, {"month_num", Int64.Type}, {"month_name", type text}, {"month_short", type text}, {"year_month", type text}, {"month_year_label", type text}, {"year_month_sort", Int64.Type}, {"week_of_year", Int64.Type}, {"day_of_month", Int64.Type}, {"day_of_week_num", Int64.Type}, {"day_of_week_name", type text}, {"is_weekend", Int64.Type}, {"is_month_end", Int64.Type}, {"is_quarter_end", Int64.Type}, {"fiscal_year", Int64.Type}, {"fiscal_quarter", type text}})
+				in
+				    ChangedType
+

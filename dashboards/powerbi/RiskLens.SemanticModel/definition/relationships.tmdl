@@ -1,0 +1,134 @@
+relationship bce43293-932f-4839-bc3f-2925a3ab0567
+	fromColumn: dim_branch.geo_key
+	toColumn: dim_geography.geo_key
+
+relationship 5ef529da-d450-4174-a41c-cbc145dacd2a
+	fromColumn: fact_loan_applications.application_date_key
+	toColumn: dim_date.date_key
+
+relationship 43ac3e44-8756-45ee-975e-64d5a531c083
+	fromColumn: fact_loan_applications.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship d899b4fc-e316-430b-9641-5a82567b7a0e
+	fromColumn: fact_loan_applications.branch_id
+	toColumn: dim_branch.branch_id
+
+relationship 6f655247-aea0-434e-9b73-e6f907ad90d6
+	fromColumn: fact_loan_applications.product_id
+	toColumn: dim_loan_product.product_id
+
+relationship d6014004-1282-457e-9505-0e2591f0a605
+	fromColumn: fact_loans.origination_date_key
+	toColumn: dim_date.date_key
+
+relationship 342113ee-e91f-4fb6-acf4-283c08adf787
+	fromColumn: fact_loans.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship fb101ff7-2a42-4617-8496-15ebc1978ade
+	fromColumn: fact_loans.branch_id
+	toColumn: dim_branch.branch_id
+
+relationship a788a3d1-763e-4940-a8ab-e53c880a4853
+	fromColumn: fact_loans.product_id
+	toColumn: dim_loan_product.product_id
+
+relationship 3f0f528a-afd7-44dc-be52-aba9bf421cf3
+	fromColumn: fact_repayments.loan_id
+	toColumn: fact_loans.loan_id
+
+relationship f8227cd6-8a9e-4adc-bf56-d23fa78b6c91
+	isActive: false
+	fromColumn: fact_repayments.due_date_key
+	toColumn: dim_date.date_key
+
+relationship 70547a50-43ea-4d44-9ed5-03dbdf856dcc
+	fromColumn: fact_repayments.due_date_key
+	toColumn: dim_repayment_date.date_key
+
+relationship db6c2d6b-6a85-4988-b1cf-4dca3cc71bc8
+	fromColumn: fact_transactions.date_key
+	toColumn: dim_date.date_key
+
+relationship c3410369-fefb-4a6e-aa06-9ee2eb82bc2e
+	fromColumn: fact_transactions.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship 2ba4f27f-03da-4e29-9784-eaf88a842f05
+	fromColumn: fact_transactions.branch_id
+	toColumn: dim_branch.branch_id
+
+relationship 2e097a11-1039-4a55-9ec0-8cd352e145ff
+	fromColumn: fact_fraud_alerts.date_key
+	toColumn: dim_date.date_key
+
+relationship 58e55e4d-6e47-4ea7-a0af-7de9b367a021
+	fromColumn: fact_fraud_alerts.branch_id
+	toColumn: dim_branch.branch_id
+
+relationship 8737e837-8c91-4b8f-8346-63da48aa4850
+	fromColumn: fact_fraud_alerts.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship d2c32a09-9bd1-4831-9bec-4be033822cc9
+	fromColumn: fact_credit_score_history.date_key
+	toColumn: dim_date.date_key
+
+relationship 842d08b9-3d56-4144-8c53-0c2222d265db
+	fromColumn: fact_credit_score_history.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship 988fc200-cef0-45f1-99f1-b25fc989406a
+	fromColumn: fact_risk_predictions.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship b8bfb219-cb0d-418d-8b84-186facb6051f
+	fromColumn: fact_risk_predictions.product_id
+	toColumn: dim_loan_product.product_id
+
+relationship d55a2576-c04d-483f-a1a1-00e909c7a750
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customer.onboarding_date
+	toColumn: LocalDateTable_a6c51755-ade3-41e2-951d-b831599ff4be.Date
+
+relationship 26cddb23-4624-453c-949a-1de4ba38d2b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_loan_applications.application_date
+	toColumn: LocalDateTable_275b465b-a0fe-4495-b39c-44c6fd7c773e.Date
+
+relationship d6b1a211-9ea2-432a-a083-f67b0b550daa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_loans.origination_date
+	toColumn: LocalDateTable_db0805cb-b4b3-405f-82d5-ed32be967d79.Date
+
+relationship 0b15250b-ebd9-4b31-9472-d45d63416be3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_loans.maturity_date
+	toColumn: LocalDateTable_fd4b585e-741c-4698-b928-1072a377b274.Date
+
+relationship 85436cdd-70ed-4181-bf03-50179ce3d38d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_repayments.due_date
+	toColumn: LocalDateTable_1d34a499-f14a-4aec-9d5b-c75a050b61bf.Date
+
+relationship 74b8c304-66b0-4d2f-b055-73a3a12c98c7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_repayments.payment_date
+	toColumn: LocalDateTable_66caffa3-c06d-49e4-adf8-11ad1becfd16.Date
+
+relationship b932a732-3a0c-4fdf-ba19-cdfe7fb57400
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_transactions.transaction_date
+	toColumn: LocalDateTable_d116d4a6-1c59-4188-9e57-1d7e5f902e9b.Date
+
+relationship 5194f419-0d78-4b08-82c7-0bf53ec0f8fb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_fraud_alerts.alert_date
+	toColumn: LocalDateTable_eb83b198-b631-4024-97e2-6951343d9baf.Date
+
+relationship 6cc5b9d4-bd37-49dd-a421-3db38d2415f4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_loss_forecast.month_date
+	toColumn: LocalDateTable_09fa74eb-a217-44c4-b5cc-fe636859e09a.Date
+

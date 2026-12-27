@@ -1,0 +1,6 @@
+scenario_id,scenario_name,pd_multiplier,lgd_delta,rate_shock_bps,unemployment_delta_pp,recovery_multiplier,fraud_multiplier,description
+SCN-BASE,Base Case,1.0,0.0,0,0.0,1.0,1.0,Stable baseline macro trajectory.
+SCN-BEN,Benign Expansion,0.8,-0.04,-75,-0.7,1.12,0.92,"Falling inflation, lower rates, strong labor market."
+SCN-MILD,Mild Recession,1.35,0.06,50,1.5,0.85,1.18,Moderate slowdown with higher consumer delinquency.
+SCN-SEV,Severe Recession,2.15,0.14,125,3.8,0.65,1.42,CCAR-style severe credit cycle downturn.
+SCN-RATE,Interest Rate Shock,1.55,0.05,250,0.9,0.9,1.12,Rapid +250 bps tightening stressing debt service.

@@ -1,0 +1,151 @@
+table fact_transactions
+	lineageTag: 04b41090-4b5f-4e0b-bf9f-e1b41e402ace
+
+	column transaction_id
+		dataType: string
+		lineageTag: 07899129-036c-4f26-98fb-d0bcb86a51aa
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 8c1457d1-9ce1-49a1-b4fb-a7ba56e64dc1
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column branch_id
+		dataType: string
+		lineageTag: eceb730f-1f63-4872-8958-82bda37ef9fd
+		summarizeBy: none
+		sourceColumn: branch_id
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 43df8c87-4c55-459b-bec3-54eabbbef50f
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column transaction_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 93984fd9-2e7a-4a10-9d4d-50c9756f7260
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+		variation Variation
+			isDefault
+			relationship: b932a732-3a0c-4fdf-ba19-cdfe7fb57400
+			defaultHierarchy: LocalDateTable_d116d4a6-1c59-4188-9e57-1d7e5f902e9b.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column transaction_timestamp
+		dataType: string
+		lineageTag: eeeaa848-6cde-47e5-862a-af6c97d90e6d
+		summarizeBy: none
+		sourceColumn: transaction_timestamp
+
+	column transaction_hour
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8d4b10f0-29ef-4e19-ab1b-ac18361783f5
+		summarizeBy: sum
+		sourceColumn: transaction_hour
+
+	column transaction_type
+		dataType: string
+		lineageTag: 795591fe-1a3d-43e8-bf98-ecdbccb300ce
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+	column channel
+		dataType: string
+		lineageTag: 175067a3-be1d-4488-8e60-cbb4039dbf20
+		summarizeBy: none
+		sourceColumn: channel
+
+	column merchant_category
+		dataType: string
+		lineageTag: a2b07b4b-1edf-4c22-89a4-6e5d65a35d5f
+		summarizeBy: none
+		sourceColumn: merchant_category
+
+	column amount
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: daba70c0-a2f5-4cb4-bd60-4a43cf22f09d
+		summarizeBy: sum
+		sourceColumn: amount
+
+	column balance_before
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 8dc758b9-c9d8-4230-becd-2eca939ea470
+		summarizeBy: sum
+		sourceColumn: balance_before
+
+	column balance_after
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 64ae22ef-4099-4263-9f09-f547c21e557f
+		summarizeBy: sum
+		sourceColumn: balance_after
+
+	column is_international
+		dataType: int64
+		formatString: #,0
+		lineageTag: 00a847f8-bd76-49c0-8bb2-fa84e270578a
+		summarizeBy: sum
+		sourceColumn: is_international
+
+	column is_new_device
+		dataType: int64
+		formatString: #,0
+		lineageTag: f7ce1d84-a753-4ff8-93b3-4d3745d1ac0f
+		summarizeBy: sum
+		sourceColumn: is_new_device
+
+	column geo_distance_km
+		dataType: double
+		lineageTag: 36657879-48df-4caf-8b3f-488a3063d448
+		summarizeBy: sum
+		sourceColumn: geo_distance_km
+
+	column velocity_24h
+		dataType: int64
+		formatString: #,0
+		lineageTag: 95d49dca-fbba-45c8-badc-906d29459ebd
+		summarizeBy: sum
+		sourceColumn: velocity_24h
+
+	column amount_vs_avg_ratio
+		dataType: double
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: c3978713-e22c-4029-bd32-f432e2b2ea27
+		summarizeBy: sum
+		sourceColumn: amount_vs_avg_ratio
+
+	column is_fraud
+		dataType: int64
+		formatString: #,0
+		lineageTag: c0206cf6-021c-4c46-a113-d5f867e5e2c3
+		summarizeBy: sum
+		sourceColumn: is_fraud
+
+	column fraud_typology
+		dataType: string
+		lineageTag: 26f03f8d-4275-4b8c-a5b0-99f1d4877ab1
+		summarizeBy: none
+		sourceColumn: fraud_typology
+
+	partition fact_transactions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/fact_transactions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"transaction_id", type text}, {"customer_id", type text}, {"branch_id", type text}, {"date_key", Int64.Type}, {"transaction_date", type date}, {"transaction_timestamp", type text}, {"transaction_hour", Int64.Type}, {"transaction_type", type text}, {"channel", type text}, {"merchant_category", type text}, {"amount", type number}, {"balance_before", type number}, {"balance_after", type number}, {"is_international", Int64.Type}, {"is_new_device", Int64.Type}, {"geo_distance_km", type number}, {"velocity_24h", Int64.Type}, {"amount_vs_avg_ratio", type number}, {"is_fraud", Int64.Type}, {"fraud_typology", type text}})
+				in
+				    ChangedType
+

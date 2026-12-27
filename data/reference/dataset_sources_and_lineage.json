@@ -1,0 +1,97 @@
+{
+  "dataset_id": "RiskLens_Synthetic_Core_v1",
+  "data_origin": "SYNTHETIC_BENCHMARK_V1",
+  "seed": 42,
+  "historical_window": "2023-01-01 to 2025-12-31",
+  "total_rows": 663353,
+  "total_size_mb": 98.44,
+  "public_benchmarks_referenced_statistically": [
+    {
+      "name": "Home Credit Default Risk",
+      "usage": "Statistical reference for DTI/tenure/score risk mechanics. NO rows joined."
+    },
+    {
+      "name": "Lending Club Loan Data",
+      "usage": "Statistical reference for APR bands, terms, vintages & LGD. NO rows joined."
+    },
+    {
+      "name": "PaySim Financial Dataset",
+      "license": "CC BY-SA 4.0",
+      "usage": "Statistical reference for transfer/cash-out fraud velocity & anomalies. NO rows joined."
+    }
+  ],
+  "tables": {
+    "dim_date": {
+      "rows": 1096,
+      "cols": 21,
+      "size_mb": 0.12
+    },
+    "dim_geography": {
+      "rows": 60,
+      "cols": 11,
+      "size_mb": 0.0
+    },
+    "dim_branch": {
+      "rows": 60,
+      "cols": 13,
+      "size_mb": 0.01
+    },
+    "dim_loan_product": {
+      "rows": 6,
+      "cols": 12,
+      "size_mb": 0.0
+    },
+    "dim_macro_scenario": {
+      "rows": 5,
+      "cols": 9,
+      "size_mb": 0.0
+    },
+    "dim_customer": {
+      "rows": 28000,
+      "cols": 25,
+      "size_mb": 5.8
+    },
+    "fact_credit_score_history": {
+      "rows": 84000,
+      "cols": 11,
+      "size_mb": 8.44
+    },
+    "fact_loan_applications": {
+      "rows": 55000,
+      "cols": 19,
+      "size_mb": 8.48
+    },
+    "fact_loans": {
+      "rows": 47036,
+      "cols": 38,
+      "size_mb": 11.88
+    },
+    "fact_repayments": {
+      "rows": 220052,
+      "cols": 19,
+      "size_mb": 29.13
+    },
+    "fact_transactions": {
+      "rows": 220000,
+      "cols": 20,
+      "size_mb": 33.5
+    },
+    "fact_fraud_alerts": {
+      "rows": 8038,
+      "cols": 15,
+      "size_mb": 1.07
+    }
+  },
+  "summary_rates": {
+    "approval_rate": 0.8552,
+    "default_rate": 0.0688,
+    "npl_ratio_count": 0.0877,
+    "npl_ratio_balance": 0.0711,
+    "tx_fraud_rate": 0.0173,
+    "alert_count": 8038,
+    "confirmed_fraud_loss": 13314277.14,
+    "total_loan_portfolio": 3826188500.0,
+    "total_outstanding": 3182822511.96,
+    "total_ecl": 51862848.94
+  }
+}

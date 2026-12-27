@@ -1,0 +1,99 @@
+table dim_branch
+	lineageTag: bff21954-55be-497a-abe9-f091b0ab09dd
+
+	column branch_id
+		dataType: string
+		isKey
+		lineageTag: 91395084-e371-4ed4-8b11-91b18b94f319
+		summarizeBy: none
+		sourceColumn: branch_id
+
+	column branch_name
+		dataType: string
+		lineageTag: 0985fe40-5a8c-4f95-91a3-0796a8f171de
+		summarizeBy: none
+		sourceColumn: branch_name
+
+	column geo_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: 954ccf02-490c-4247-b407-771cf8fb395b
+		summarizeBy: none
+		sourceColumn: geo_key
+
+	column region
+		dataType: string
+		lineageTag: 83c8bed3-0e4c-45d1-83d8-219ad8e63f03
+		summarizeBy: none
+		sourceColumn: region
+
+	column state
+		dataType: string
+		lineageTag: f683bbf8-5805-4d67-8dba-17ba8877a3dd
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state
+
+	column city
+		dataType: string
+		lineageTag: 618f0476-5f36-45f7-a53e-a078cba262ae
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+
+	column branch_tier
+		dataType: string
+		lineageTag: 34ffec6d-3921-4fe1-9c9d-d9ef8e3c02d4
+		summarizeBy: none
+		sourceColumn: branch_tier
+
+	column opening_year
+		dataType: int64
+		formatString: 0
+		lineageTag: b134e6b0-3ab2-4c2c-95ff-6997624f7640
+		summarizeBy: none
+		sourceColumn: opening_year
+
+	column staff_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: f6bbfd6b-cba7-4428-8f1c-3cd954952fc3
+		summarizeBy: sum
+		sourceColumn: staff_count
+
+	column digital_adoption_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: eedc0ba9-e68d-4c71-86f6-55dbe7ced84a
+		summarizeBy: sum
+		sourceColumn: digital_adoption_pct
+
+	column annual_operating_cost
+		dataType: int64
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: c1665d2b-10f9-4809-8869-1eaae765e022
+		summarizeBy: sum
+		sourceColumn: annual_operating_cost
+
+	column branch_manager
+		dataType: string
+		lineageTag: 87c06890-94e3-4bca-b43f-6aa4cc7e4948
+		summarizeBy: none
+		sourceColumn: branch_manager
+
+	column branch_status
+		dataType: string
+		lineageTag: cd9b8c0d-e04a-4fa2-adff-db1779fd6d9e
+		summarizeBy: none
+		sourceColumn: branch_status
+
+	partition dim_branch = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/dim_branch.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"branch_id", type text}, {"branch_name", type text}, {"geo_key", Int64.Type}, {"region", type text}, {"state", type text}, {"city", type text}, {"branch_tier", type text}, {"opening_year", Int64.Type}, {"staff_count", Int64.Type}, {"digital_adoption_pct", type number}, {"annual_operating_cost", Int64.Type}, {"branch_manager", type text}, {"branch_status", type text}})
+				in
+				    ChangedType
+

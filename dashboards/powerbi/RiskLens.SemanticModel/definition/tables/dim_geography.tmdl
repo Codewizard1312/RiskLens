@@ -1,0 +1,88 @@
+table dim_geography
+	lineageTag: bd8d48c2-e6b7-45c9-ac21-0f72b9cf46c7
+
+	column geo_key
+		dataType: int64
+		isKey
+		formatString: #,0
+		lineageTag: f2c81b5a-85d4-4374-ac61-85a692d3c0f4
+		summarizeBy: none
+		sourceColumn: geo_key
+
+	column city
+		dataType: string
+		lineageTag: 88a1151a-24a7-4166-a352-545c64fcb00d
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+
+	column state
+		dataType: string
+		lineageTag: 2569eaab-aea5-4b0a-ab7c-baf1785fd2c8
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state
+
+	column country
+		dataType: string
+		lineageTag: a44522f0-1713-4f74-893f-3e0eb1ebf612
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country
+
+	column region
+		dataType: string
+		lineageTag: 037553ac-0064-4114-8f3a-395e23fcda00
+		summarizeBy: none
+		sourceColumn: region
+
+	column latitude
+		dataType: double
+		lineageTag: 8b4913a3-21df-4cc1-84d0-36f30c4b095e
+		dataCategory: Latitude
+		summarizeBy: sum
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		lineageTag: a954f635-779c-417e-a1fc-7c18c94ef3dc
+		dataCategory: Longitude
+		summarizeBy: sum
+		sourceColumn: longitude
+
+	column population_tier
+		dataType: string
+		lineageTag: 9d2cf964-09ed-4bf9-a9b3-167a7d79cbf9
+		summarizeBy: none
+		sourceColumn: population_tier
+
+	column median_household_income
+		dataType: int64
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 85831c45-e8bd-476b-8a13-08f6d9a2aa9e
+		summarizeBy: sum
+		sourceColumn: median_household_income
+
+	column unemployment_rate_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: d3701cb4-c446-48d3-aba5-dd51f578cad5
+		summarizeBy: sum
+		sourceColumn: unemployment_rate_pct
+
+	column region_risk_index
+		dataType: double
+		lineageTag: aa2d9d9f-938a-419a-a5a0-c17bf0ce56fc
+		summarizeBy: sum
+		sourceColumn: region_risk_index
+
+	partition dim_geography = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/dim_geography.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"geo_key", Int64.Type}, {"city", type text}, {"state", type text}, {"country", type text}, {"region", type text}, {"latitude", type number}, {"longitude", type number}, {"population_tier", type text}, {"median_household_income", Int64.Type}, {"unemployment_rate_pct", type number}, {"region_risk_index", type number}})
+				in
+				    ChangedType
+

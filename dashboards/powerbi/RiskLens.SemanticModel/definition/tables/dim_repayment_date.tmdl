@@ -1,0 +1,164 @@
+/// Role-playing date dimension for repayment due dates (eliminates ambiguous path with loan origination dim_date).
+table dim_repayment_date
+	lineageTag: c649549c-c420-435e-ba8e-6240bb0519f4
+	dataCategory: Time
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 8065e36c-04fa-45b9-a5e4-083d4f9decec
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 21b905c2-215b-477a-86b9-928cb6322183
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: c96c45e2-5d39-4d61-8d4c-974b787b06e9
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		formatString: #,0
+		lineageTag: e5ee7ed7-ac5b-4ac6-97da-4e1ac2186c29
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column quarter_label
+		dataType: string
+		lineageTag: 64d8eafe-6c40-49e2-9cbe-fb849ff66fc5
+		summarizeBy: none
+		sourceColumn: quarter_label
+		sortByColumn: year_quarter_sort
+
+	column year_quarter_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: be4e16a3-3aae-4f75-b9fc-670febced959
+		summarizeBy: sum
+		sourceColumn: year_quarter_sort
+
+	column month_num
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9cd69b46-2a3d-4b51-bd18-2bd44cb68b53
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		lineageTag: 61206190-a618-42f7-8e71-7f3aaa428ccf
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+	column month_short
+		dataType: string
+		lineageTag: 978f094f-b6c4-4eb3-a6c8-cb466c3aeeb4
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month_num
+
+	column year_month
+		dataType: string
+		lineageTag: 6cf9ae9d-cc2d-4031-a529-5ddf5a9b96ec
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: year_month_sort
+
+	column month_year_label
+		dataType: string
+		lineageTag: 3bade786-b501-4ebe-a80d-6889805109ee
+		summarizeBy: none
+		sourceColumn: month_year_label
+		sortByColumn: year_month_sort
+
+	column year_month_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 135b57f9-75db-49ed-a84c-ebed17d72ad1
+		summarizeBy: sum
+		sourceColumn: year_month_sort
+
+	column week_of_year
+		dataType: int64
+		formatString: #,0
+		lineageTag: e56cb1bc-f2ce-43be-bc6f-a386cbdc459e
+		summarizeBy: none
+		sourceColumn: week_of_year
+
+	column day_of_month
+		dataType: int64
+		formatString: #,0
+		lineageTag: 230dd237-37a6-4aea-880f-adb1f666494a
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	column day_of_week_num
+		dataType: int64
+		formatString: #,0
+		lineageTag: 733e9ad5-4582-4934-a316-929938720d8f
+		summarizeBy: none
+		sourceColumn: day_of_week_num
+
+	column day_of_week_name
+		dataType: string
+		lineageTag: f90ffef1-db04-4da5-b4ee-2791f7ca1035
+		summarizeBy: none
+		sourceColumn: day_of_week_name
+		sortByColumn: day_of_week_num
+
+	column is_weekend
+		dataType: int64
+		formatString: #,0
+		lineageTag: 14e16672-69a1-44ca-b875-f0090213bef6
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column is_month_end
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6ec9b121-4ef5-4a40-98be-e0de07e0f230
+		summarizeBy: none
+		sourceColumn: is_month_end
+
+	column is_quarter_end
+		dataType: int64
+		formatString: #,0
+		lineageTag: 85bbfca2-47e2-4057-8147-671db4d4df7d
+		summarizeBy: none
+		sourceColumn: is_quarter_end
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 85efb96c-553c-4fb6-8883-f2b04f2c892e
+		summarizeBy: sum
+		sourceColumn: fiscal_year
+
+	column fiscal_quarter
+		dataType: string
+		lineageTag: f4c85acd-e64e-4aba-bbcd-fed79711081e
+		summarizeBy: none
+		sourceColumn: fiscal_quarter
+
+	partition dim_repayment_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/dim_date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"full_date", type date}, {"date_key", Int64.Type}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"quarter_label", type text}, {"year_quarter_sort", Int64.Type}, {"month_num", Int64.Type}, {"month_name", type text}, {"month_short", type text}, {"year_month", type text}, {"month_year_label", type text}, {"year_month_sort", Int64.Type}, {"week_of_year", Int64.Type}, {"day_of_month", Int64.Type}, {"day_of_week_num", Int64.Type}, {"day_of_week_name", type text}, {"is_weekend", Int64.Type}, {"is_month_end", Int64.Type}, {"is_quarter_end", Int64.Type}, {"fiscal_year", Int64.Type}, {"fiscal_quarter", type text}})
+				in
+				    ChangedType
+

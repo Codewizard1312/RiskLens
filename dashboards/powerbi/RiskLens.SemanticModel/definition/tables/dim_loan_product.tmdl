@@ -1,0 +1,93 @@
+table dim_loan_product
+	lineageTag: 66d84225-3cd8-4b9f-b395-07a0eac64fa0
+
+	column product_id
+		dataType: string
+		isKey
+		lineageTag: 61900610-54bf-45d1-93f6-7c067b1a0a76
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		lineageTag: 5be1ff11-ba35-4e09-96f1-32d901e9977d
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column product_category
+		dataType: string
+		lineageTag: beea95cd-862c-480c-a938-b1a194c6bd20
+		summarizeBy: none
+		sourceColumn: product_category
+
+	column min_apr
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 0ceaabae-3592-4de2-832a-13a373ea4547
+		summarizeBy: sum
+		sourceColumn: min_apr
+
+	column max_apr
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 1f32a329-13d5-4ad5-90b5-e234bd1863f9
+		summarizeBy: sum
+		sourceColumn: max_apr
+
+	column min_amount
+		dataType: int64
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 3b307488-788d-49a8-aae6-c475bf1110ec
+		summarizeBy: sum
+		sourceColumn: min_amount
+
+	column max_amount
+		dataType: int64
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 8968b132-99d8-49dd-936a-c39725a45e9a
+		summarizeBy: sum
+		sourceColumn: max_amount
+
+	column max_term_months
+		dataType: int64
+		formatString: #,0
+		lineageTag: 806e7e3b-5dfb-4f5c-8360-0bd911da7b49
+		summarizeBy: sum
+		sourceColumn: max_term_months
+
+	column is_collateralized
+		dataType: int64
+		formatString: 0
+		lineageTag: f0119f97-e9ae-4726-97b0-d8d131fd832e
+		summarizeBy: sum
+		sourceColumn: is_collateralized
+
+	column base_lgd
+		dataType: double
+		lineageTag: 2cb0637a-5941-42ae-ac5d-433344e56776
+		summarizeBy: sum
+		sourceColumn: base_lgd
+
+	column servicing_cost_bps
+		dataType: int64
+		formatString: #,0
+		lineageTag: 11d18c2e-b643-4b1b-a133-0d625493ab5b
+		summarizeBy: sum
+		sourceColumn: servicing_cost_bps
+
+	column risk_weight_factor
+		dataType: double
+		lineageTag: c68820e2-02d8-4aff-a1ba-b5032f032f73
+		summarizeBy: sum
+		sourceColumn: risk_weight_factor
+
+	partition dim_loan_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "/dim_loan_product.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"product_id", type text}, {"product_name", type text}, {"product_category", type text}, {"min_apr", type number}, {"max_apr", type number}, {"min_amount", Int64.Type}, {"max_amount", Int64.Type}, {"max_term_months", Int64.Type}, {"is_collateralized", Int64.Type}, {"base_lgd", type number}, {"servicing_cost_bps", Int64.Type}, {"risk_weight_factor", type number}})
+				in
+				    ChangedType
+

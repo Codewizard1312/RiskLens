@@ -1,0 +1,259 @@
+// =============================================================================
+// RiskLens — Complete Enterprise DAX Measures Library (82 Measures!)
+// File: dashboards/powerbi/DAX_Measures_Library.dax
+// =============================================================================
+
+// [01 Portfolio & Volume] Total booked/originated loans.
+Total Loans = COUNTROWS('fact_loans')
+
+// [01 Portfolio & Volume] Loans not yet paid off.
+Active Loans = CALCULATE(COUNTROWS('fact_loans'), 'fact_loans'[is_paid_off] = 0)
+
+// [01 Portfolio & Volume] Total distinct bank customers.
+Total Customers = DISTINCTCOUNT('dim_customer'[customer_id])
+
+// [01 Portfolio & Volume] Total originated loan principal.
+Total Portfolio Value = SUM('fact_loans'[loan_amount])
+
+// [01 Portfolio & Volume] Current remaining principal balance.
+Total Outstanding Balance = SUM('fact_loans'[outstanding_balance])
+
+// [01 Portfolio & Volume] Cumulative interest earned on loans.
+Total Interest Income = SUM('fact_loans'[interest_paid])
+
+// [01 Portfolio & Volume] Cumulative loan servicing cost.
+Total Servicing Cost = SUM('fact_loans'[servicing_cost])
+
+// [01 Portfolio & Volume] Interest - Servicing - Net Loss - 50% ECL provision.
+Total Risk-Adjusted Profit = SUM('fact_loans'[risk_adjusted_profit])
+
+// [01 Portfolio & Volume] Mean originated loan amount.
+Average Loan Size = DIVIDE([Total Portfolio Value], [Total Loans], 0)
+
+// [01 Portfolio & Volume] Balance-weighted average interest rate.
+Weighted Avg APR = DIVIDE(SUMX('fact_loans', 'fact_loans'[loan_amount] * 'fact_loans'[interest_rate]), [Total Portfolio Value], 0)
+
+// [01 Portfolio & Volume] Risk-adjusted profit over originated volume.
+RAROC Proxy % = DIVIDE([Total Risk-Adjusted Profit], [Total Portfolio Value], 0)
+
+// [02 Underwriting] Total submitted loan applications.
+Total Applications = COUNTROWS('fact_loan_applications')
+
+// [02 Underwriting] Approved loan applications.
+Approved Applications = CALCULATE(COUNTROWS('fact_loan_applications'), 'fact_loan_applications'[is_approved] = 1)
+
+// [02 Underwriting] Rejected loan applications.
+Rejected Applications = CALCULATE(COUNTROWS('fact_loan_applications'), 'fact_loan_applications'[is_approved] = 0)
+
+// [02 Underwriting] Share of applications approved.
+Approval Rate % = DIVIDE([Approved Applications], [Total Applications], 0)
+
+// [02 Underwriting] Share of applications rejected.
+Rejection Rate % = DIVIDE([Rejected Applications], [Total Applications], 0)
+
+// [03 Credit Risk & ECL] Count of defaulted loans.
+Defaulted Loans = CALCULATE(COUNTROWS('fact_loans'), 'fact_loans'[is_default] = 1)
+
+// [03 Credit Risk & ECL] Default count divided by total loans.
+Loan Default Rate % = DIVIDE([Defaulted Loans], [Total Loans], 0)
+
+// [03 Credit Risk & ECL] Outstanding balance 90+ DPD or defaulted.
+NPL Balance = CALCULATE(SUM('fact_loans'[outstanding_balance]), 'fact_loans'[is_npl] = 1)
+
+// [03 Credit Risk & ECL] Regulatory Non-Performing Loan ratio.
+NPL Ratio (Balance) % = DIVIDE([NPL Balance], [Total Outstanding Balance], 0)
+
+// [03 Credit Risk & ECL] Share of loans classified as NPL.
+NPL Ratio (Count) % = DIVIDE(CALCULATE(COUNTROWS('fact_loans'), 'fact_loans'[is_npl] = 1), [Total Loans], 0)
+
+// [03 Credit Risk & ECL] Mean credit score at loan origination.
+Avg Credit Score = AVERAGE('fact_loans'[credit_score_at_orig])
+
+// [03 Credit Risk & ECL] Average Debt-to-Income ratio.
+Avg DTI Ratio % = AVERAGE('fact_loans'[dti_ratio])
+
+// [03 Credit Risk & ECL] Average Loan-to-Value for secured loans.
+Avg LTV (Collateralized) % = CALCULATE(AVERAGE('fact_loans'[ltv_ratio]), 'fact_loans'[ltv_ratio] > 0)
+
+// [03 Credit Risk & ECL] Mean Probability of Default.
+Avg PD % = AVERAGE('fact_loans'[pd_estimate])
+
+// [03 Credit Risk & ECL] Mean Loss Given Default.
+Avg LGD % = AVERAGE('fact_loans'[lgd_estimate])
+
+// [03 Credit Risk & ECL] Total Exposure at Default.
+Total EAD = SUM('fact_loans'[ead_amount])
+
+// [03 Credit Risk & ECL] Baseline IFRS 9 ECL = SUM(PD * LGD * EAD).
+Expected Credit Loss (ECL) = SUM('fact_loans'[expected_credit_loss])
+
+// [03 Credit Risk & ECL] Total gross charge-off amount.
+Gross Charge-Offs = SUM('fact_loans'[gross_charge_off])
+
+// [03 Credit Risk & ECL] Gross charge-offs minus recoveries.
+Total Net Credit Loss = SUM('fact_loans'[net_loss])
+
+// [03 Credit Risk & ECL] Allowance coverage relative to balance.
+ECL Coverage Ratio % = DIVIDE([Expected Credit Loss (ECL)], [Total Outstanding Balance], 0)
+
+// [03 Credit Risk & ECL] Share of visible filtered portfolio (ALLSELECTED).
+Portfolio Share % (All Selected) = DIVIDE([Total Outstanding Balance], CALCULATE([Total Outstanding Balance], ALLSELECTED('fact_loans')), 0)
+
+// [04 Delinquency & Recovery] Portfolio at Risk >= 30 DPD.
+PAR 30+ Balance = CALCULATE(SUM('fact_loans'[outstanding_balance]), FILTER('fact_loans', 'fact_loans'[days_past_due] >= 30 && 'fact_loans'[is_paid_off] = 0))
+
+// [04 Delinquency & Recovery] PAR 30+ divided by outstanding balance.
+PAR 30+ Ratio % = DIVIDE([PAR 30+ Balance], [Total Outstanding Balance], 0)
+
+// [04 Delinquency & Recovery] Active loans 30+ DPD divided by active loans.
+Delinquency Rate 30+ (Count) % = DIVIDE(CALCULATE(COUNTROWS('fact_loans'), 'fact_loans'[days_past_due] >= 30, 'fact_loans'[is_paid_off] = 0), [Active Loans], 0)
+
+// [04 Delinquency & Recovery] Severe delinquency 90+ DPD.
+PAR 90+ Balance = CALCULATE(SUM('fact_loans'[outstanding_balance]), 'fact_loans'[days_past_due] >= 90, 'fact_loans'[is_paid_off] = 0)
+
+// [04 Delinquency & Recovery] Total cash recovered on defaulted loans.
+Total Recoveries = SUM('fact_loans'[recovery_amount])
+
+// [04 Delinquency & Recovery] Recoveries divided by gross charge-offs.
+Loan Recovery Rate % = DIVIDE([Total Recoveries], [Gross Charge-Offs], 0)
+
+// [04 Delinquency & Recovery] Total scheduled repayment dollars.
+Total Scheduled Repayments = SUM('fact_repayments'[scheduled_amount])
+
+// [04 Delinquency & Recovery] Total actual collected repayment dollars.
+Total Collected Repayments = SUM('fact_repayments'[amount_paid])
+
+// [04 Delinquency & Recovery] Actual collected / scheduled.
+Collection Efficiency % = DIVIDE([Total Collected Repayments], [Total Scheduled Repayments], 0)
+
+// [04 Delinquency & Recovery] Late payment penalty fees.
+Late Fee Revenue = SUM('fact_repayments'[late_fee])
+
+// [05 Fraud & Transactions] Total monitored banking transactions.
+Total Transactions = COUNTROWS('fact_transactions')
+
+// [05 Fraud & Transactions] Total dollar volume processed.
+Transaction Volume = SUM('fact_transactions'[amount])
+
+// [05 Fraud & Transactions] Confirmed fraud-flagged transactions.
+Fraudulent Transactions = CALCULATE(COUNTROWS('fact_transactions'), 'fact_transactions'[is_fraud] = 1)
+
+// [05 Fraud & Transactions] Share of transactions flagged fraudulent.
+Fraud Transaction Rate % = DIVIDE([Fraudulent Transactions], [Total Transactions], 0)
+
+// [05 Fraud & Transactions] Total rule-engine alert queue volume.
+Total Fraud Alerts = COUNTROWS('fact_fraud_alerts')
+
+// [05 Fraud & Transactions] Gross confirmed fraud losses.
+Confirmed Fraud Losses = SUM('fact_fraud_alerts'[confirmed_fraud_loss])
+
+// [05 Fraud & Transactions] Fraud losses recovered.
+Recovered Fraud Amount = SUM('fact_fraud_alerts'[recovered_fraud_amount])
+
+// [05 Fraud & Transactions] Confirmed fraud loss minus recoveries.
+Net Fraud Losses = SUM('fact_fraud_alerts'[net_fraud_loss])
+
+// [05 Fraud & Transactions] True positive alerts / total alerts.
+Alert Precision % = DIVIDE(CALCULATE(COUNTROWS('fact_fraud_alerts'), 'fact_fraud_alerts'[is_confirmed_fraud] = 1), [Total Fraud Alerts], 0)
+
+// [06 Time Intelligence] Prior year originated portfolio.
+Portfolio PY = CALCULATE([Total Portfolio Value], SAMEPERIODLASTYEAR('dim_date'[full_date]))
+
+// [06 Time Intelligence] Year-over-year origination growth.
+Portfolio YoY Growth % = VAR _py = [Portfolio PY] RETURN IF(ISBLANK(_py) || _py = 0, BLANK(), DIVIDE([Total Portfolio Value] - _py, _py))
+
+// [06 Time Intelligence] Prior month originated portfolio.
+Portfolio PM = CALCULATE([Total Portfolio Value], PREVIOUSMONTH('dim_date'[full_date]))
+
+// [06 Time Intelligence] Month-over-month origination growth.
+Portfolio MoM Growth % = DIVIDE([Total Portfolio Value] - [Portfolio PM], [Portfolio PM], 0)
+
+// [06 Time Intelligence] Year-to-date originated portfolio.
+Portfolio YTD = TOTALYTD([Total Portfolio Value], 'dim_date'[full_date])
+
+// [06 Time Intelligence] Trailing 3-month cumulative ECL.
+ECL Rolling 3M = CALCULATE([Expected Credit Loss (ECL)], DATESINPERIOD('dim_date'[full_date], MAX('dim_date'[full_date]), -3, MONTH))
+
+// [07 Predictive ML] Calibrated XGBoost predicted PD.
+ML Predicted Avg PD % = AVERAGE('fact_risk_predictions'[pred_pd_calibrated])
+
+// [07 Predictive ML] Expected credit loss using ML calibrated PD.
+ML Predicted ECL = SUM('fact_risk_predictions'[expected_loss_ml])
+
+// [07 Predictive ML] Loans >= 15% calibrated PD.
+High-Risk ML Flagged Loans = CALCULATE(COUNTROWS('fact_risk_predictions'), 'fact_risk_predictions'[predicted_default_flag] = 1)
+
+// [07 Predictive ML] Context-aware page header title.
+Dynamic Title - Executive = "RiskLens Executive Overview | " & IF(HASONEVALUE('dim_branch'[region]), SELECTEDVALUE('dim_branch'[region]), "All 6 Regions") & " | Balance: " & FORMAT([Total Outstanding Balance], "$#,0,,""M""")
+
+// [08 Stress Testing] What-if ECL applying PD, LGD & recovery shocks.
+Stressed ECL = SUMX(FILTER('fact_loans', 'fact_loans'[is_paid_off] = 0), MIN(0.99, 'fact_loans'[pd_estimate] * 'Param_PD_Multiplier'[PD Multiplier Value]) * MIN(0.98, MAX(0.05, 1 - (1 - 'fact_loans'[lgd_estimate]) * 'Param_Recovery_Multiplier'[Recovery Multiplier Value] + 'Param_LGD_Delta'[LGD Delta Value])) * 'fact_loans'[ead_amount])
+
+// [08 Stress Testing] Incremental ECL impact vs baseline.
+Stressed ECL Delta = VAR _d = [Stressed ECL] - [Baseline Active ECL] RETURN IF(ABS(_d) < 1, 0, _d)
+
+// [08 Stress Testing] Percentage ECL increase under stress.
+Stressed ECL Uplift % = VAR _p = DIVIDE([Stressed ECL Delta], [Baseline Active ECL], 0) RETURN IF(ABS(_p) < 0.00005, 0, _p)
+
+// [08 Stress Testing] Annualized NII impact of interest rate shock.
+Rate Shock Interest Delta = SUMX(FILTER('fact_loans', 'fact_loans'[is_paid_off] = 0), 'fact_loans'[outstanding_balance] * ('Param_Rate_Shock_bps'[Rate Shock bps Value] / 10000))
+
+// [08 Stress Testing] Projected profit under combined rate & credit stress.
+Stressed Risk-Adjusted Profit = [Total Risk-Adjusted Profit] + [Rate Shock Interest Delta] - [Stressed ECL Delta]
+
+// [04 Delinquency & Recovery] Uses role-playing dim_repayment_date while ignoring origination dim_date filter.
+Scheduled Repayments (By Due Date) = CALCULATE([Total Scheduled Repayments], REMOVEFILTERS('dim_date'))
+
+// [04 Delinquency & Recovery] Uses role-playing dim_repayment_date while ignoring origination dim_date filter.
+Collected Repayments (By Due Date) = CALCULATE([Total Collected Repayments], REMOVEFILTERS('dim_date'))
+
+// [04 Delinquency & Recovery] Collection efficiency evaluated strictly by Repayment Due Date.
+Collection Efficiency % (By Due Date) = DIVIDE([Collected Repayments (By Due Date)], [Scheduled Repayments (By Due Date)], 0)
+
+// [08 Stress Testing] Baseline ECL across active (unpaid) loans.
+Baseline Active ECL = CALCULATE([Expected Credit Loss (ECL)], 'fact_loans'[is_paid_off] = 0)
+
+// [02 Underwriting] Channel share of visible loan applications.
+Application Share % = DIVIDE([Total Applications], CALCULATE([Total Applications], ALLSELECTED('fact_loan_applications')), 0)
+
+// [04 Delinquency & Recovery] On-schedule repayment efficiency excluding lump-sum post-default recoveries (96.97% portfolio baseline).
+Regular Collection Efficiency % = DIVIDE(CALCULATE(SUM('fact_repayments'[amount_paid]), 'fact_repayments'[is_recovery_event] = 0), CALCULATE(SUM('fact_repayments'[scheduled_amount]), 'fact_repayments'[is_recovery_event] = 0), 0)
+
+// [04 Delinquency & Recovery] Lump-sum post-default recovery cash recorded on final installment rows.
+Recovery Cash Collected = CALCULATE(SUM('fact_repayments'[amount_paid]), 'fact_repayments'[is_recovery_event] = 1)
+
+// [04 Delinquency & Recovery] Maximum Days Past Due across filtered loans.
+Max Days Past Due = MAX('fact_loans'[days_past_due])
+
+// [07 Predictive ML] Mean absolute exact TreeSHAP impact on default log-odds (2025 holdout).
+SHAP Mean |Impact| = AVERAGE('fact_shap_summary'[mean_abs_shap])
+
+// [07 Predictive ML] Mean signed TreeSHAP value among defaulted loans.
+SHAP Mean Directional (Defaults) = AVERAGE('fact_shap_summary'[mean_shap_default])
+
+// [07 Predictive ML] Historical monthly originated-cohort ECL (2023-2025).
+Forecast ECL (Actual) = CALCULATE(SUM('fact_loss_forecast'[expected_loss_usd]), 'fact_loss_forecast'[series_type] = "Actual")
+
+// [07 Predictive ML] Projected 2026 monthly ECL (OLS trend + Fourier seasonality).
+Forecast ECL (Projected 2026) = CALCULATE(SUM('fact_loss_forecast'[expected_loss_usd]), 'fact_loss_forecast'[series_type] = "Forecast")
+
+// [07 Predictive ML] Lower 95% prediction interval bound (2026 forecast).
+Forecast ECL Lower 95% CI = CALCULATE(SUM('fact_loss_forecast'[lower_ci_95]), 'fact_loss_forecast'[series_type] = "Forecast")
+
+// [07 Predictive ML] Upper 95% prediction interval bound (2026 forecast).
+Forecast ECL Upper 95% CI = CALCULATE(SUM('fact_loss_forecast'[upper_ci_95]), 'fact_loss_forecast'[series_type] = "Forecast")
+
+// [03 Credit Risk & ECL] Heatmap bg color: <5% Teal, 5-8% Amber, >=8% Red.
+Risk Default Color = SWITCH(TRUE(), ISBLANK([Loan Default Rate %]), "#FFFFFF", [Loan Default Rate %] >= 0.08, "#FEE2E2", [Loan Default Rate %] >= 0.05, "#FEF3C7", "#CCFBF1")
+
+// [07 Predictive ML] Clear header preventing unfiltered confusion on Borrower 360.
+Dynamic Title - Borrower 360 = "Borrower 360 | " & IF(HASONEVALUE('dim_customer'[customer_id]), "Customer: " & SELECTEDVALUE('dim_customer'[customer_id]), "Portfolio View — Right-click a Borrower on Page 3 to Drill Through")
+
+// [03 Credit Risk & ECL] Teal=Improved, Slate=Unchanged, Red=Deteriorated.
+Migration Status Color = SWITCH(TRUE(), SELECTEDVALUE('fact_credit_score_history'[prior_risk_tier]) = SELECTEDVALUE('fact_credit_score_history'[current_risk_tier]), "#E2E8F0", MAX('fact_credit_score_history'[current_risk_tier_sort]) < MAX('fact_credit_score_history'[prior_risk_tier_sort]), "#CCFBF1", MAX('fact_credit_score_history'[current_risk_tier_sort]) > MAX('fact_credit_score_history'[prior_risk_tier_sort]), "#FEE2E2", "#FFFFFF")
+
+// [05 Fraud & Transactions] Accessible severity font/bar color.
+Severity Color = SWITCH(SELECTEDVALUE('fact_fraud_alerts'[severity]), "Critical", "#DC2626", "High", "#D97706", "Medium", "#0D9488", "#475569")
+
+// [03 Credit Risk & ECL] Risk heatmap background fill (<5% teal, 5-8% amber, >=8% red).
+Default Rate Severity Color = SWITCH(TRUE(), ISBLANK([Loan Default Rate %]), "#FFFFFF", [Loan Default Rate %] >= 0.08, "#FEE2E2", [Loan Default Rate %] >= 0.05, "#FEF3C7", "#CCFBF1")

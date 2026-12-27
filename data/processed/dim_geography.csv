@@ -1,0 +1,61 @@
+geo_key,city,state,country,region,latitude,longitude,population_tier,median_household_income,unemployment_rate_pct,region_risk_index
+1,New York,NY,United States,Northeast,40.7128,-74.006,Metro-Tier 1,92000,4.1,0.96
+2,Boston,MA,United States,Northeast,42.3601,-71.0589,Metro-Tier 1,98000,3.2,0.85
+3,Newark,NJ,United States,Northeast,40.7357,-74.1724,Metro-Tier 2,68000,5.1,1.12
+4,Buffalo,NY,United States,Northeast,42.8864,-78.8784,Metro-Tier 2,58000,4.7,1.08
+5,Hartford,CT,United States,Northeast,41.7658,-72.6734,Metro-Tier 2,79000,3.9,0.94
+6,Providence,RI,United States,Northeast,41.824,-71.4128,Metro-Tier 2,71000,4.3,1.01
+7,Albany,NY,United States,Northeast,42.6526,-73.7562,Metro-Tier 3,69000,3.8,0.95
+8,Syracuse,NY,United States,Northeast,43.0481,-76.1474,Metro-Tier 3,57000,4.6,1.07
+9,Portland,ME,United States,Northeast,43.6591,-70.2568,Metro-Tier 3,73000,3.3,0.88
+10,Worcester,MA,United States,Northeast,42.2626,-71.8023,Metro-Tier 3,72000,4.0,0.97
+11,Philadelphia,PA,United States,Mid-Atlantic,39.9526,-75.1652,Metro-Tier 1,74000,4.8,1.09
+12,Washington,DC,United States,Mid-Atlantic,38.9072,-77.0369,Metro-Tier 1,108000,3.6,0.86
+13,Baltimore,MD,United States,Mid-Atlantic,39.2904,-76.6122,Metro-Tier 2,78000,4.9,1.11
+14,Pittsburgh,PA,United States,Mid-Atlantic,40.4406,-79.9959,Metro-Tier 2,67000,4.1,0.99
+15,Richmond,VA,United States,Mid-Atlantic,37.5407,-77.436,Metro-Tier 2,74000,3.7,0.95
+16,Virginia Beach,VA,United States,Mid-Atlantic,36.8529,-75.978,Metro-Tier 2,76000,3.8,0.93
+17,Wilmington,DE,United States,Mid-Atlantic,39.7447,-75.5484,Metro-Tier 3,75000,4.2,1.0
+18,Harrisburg,PA,United States,Mid-Atlantic,40.2732,-76.8867,Metro-Tier 3,66000,4.0,0.97
+19,Arlington,VA,United States,Mid-Atlantic,38.8816,-77.091,Metro-Tier 2,122000,2.8,0.78
+20,Allentown,PA,United States,Mid-Atlantic,40.6084,-75.4902,Metro-Tier 3,65000,4.4,1.03
+21,Atlanta,GA,United States,Southeast,33.749,-84.388,Metro-Tier 1,76000,4.3,1.05
+22,Miami,FL,United States,Southeast,25.7617,-80.1918,Metro-Tier 1,69000,4.5,1.16
+23,Charlotte,NC,United States,Southeast,35.2271,-80.8431,Metro-Tier 1,78000,3.5,0.92
+24,Tampa,FL,United States,Southeast,27.9506,-82.4572,Metro-Tier 2,70000,3.9,1.04
+25,Orlando,FL,United States,Southeast,28.5383,-81.3792,Metro-Tier 2,67000,4.2,1.08
+26,Nashville,TN,United States,Southeast,36.1627,-86.7816,Metro-Tier 2,75000,3.4,0.93
+27,Raleigh,NC,United States,Southeast,35.7796,-78.6382,Metro-Tier 2,85000,3.1,0.87
+28,Jacksonville,FL,United States,Southeast,30.3322,-81.6557,Metro-Tier 2,68000,4.1,1.03
+29,Charleston,SC,United States,Southeast,32.7765,-79.9311,Metro-Tier 3,73000,3.6,0.96
+30,Birmingham,AL,United States,Southeast,33.5186,-86.8104,Metro-Tier 3,58000,4.8,1.13
+31,Chicago,IL,United States,Midwest,41.8781,-87.6298,Metro-Tier 1,78000,4.9,1.08
+32,Minneapolis,MN,United States,Midwest,44.9778,-93.265,Metro-Tier 1,86000,3.3,0.86
+33,Detroit,MI,United States,Midwest,42.3314,-83.0458,Metro-Tier 2,62000,5.4,1.19
+34,Columbus,OH,United States,Midwest,39.9612,-82.9988,Metro-Tier 2,71000,3.7,0.95
+35,Indianapolis,IN,United States,Midwest,39.7684,-86.1581,Metro-Tier 2,66000,3.9,0.98
+36,Cleveland,OH,United States,Midwest,41.4993,-81.6944,Metro-Tier 2,59000,5.0,1.14
+37,Kansas City,MO,United States,Midwest,39.0997,-94.5786,Metro-Tier 2,68000,3.8,0.96
+38,Milwaukee,WI,United States,Midwest,43.0389,-87.9065,Metro-Tier 2,65000,4.3,1.03
+39,Cincinnati,OH,United States,Midwest,39.1031,-84.512,Metro-Tier 2,67000,4.0,0.99
+40,Omaha,NE,United States,Midwest,41.2565,-95.9345,Metro-Tier 3,72000,2.9,0.88
+41,Dallas,TX,United States,Southwest,32.7767,-96.797,Metro-Tier 1,79000,3.8,0.99
+42,Houston,TX,United States,Southwest,29.7604,-95.3698,Metro-Tier 1,74000,4.6,1.1
+43,Austin,TX,United States,Southwest,30.2672,-97.7431,Metro-Tier 1,89000,3.2,0.88
+44,Phoenix,AZ,United States,Southwest,33.4484,-112.074,Metro-Tier 1,74000,4.1,1.04
+45,San Antonio,TX,United States,Southwest,29.4241,-98.4936,Metro-Tier 2,64000,4.4,1.07
+46,Tucson,AZ,United States,Southwest,32.2226,-110.9747,Metro-Tier 3,61000,4.7,1.12
+47,Albuquerque,NM,United States,Southwest,35.0844,-106.6504,Metro-Tier 3,62000,4.9,1.14
+48,Oklahoma City,OK,United States,Southwest,35.4676,-97.5164,Metro-Tier 2,65000,3.9,1.01
+49,El Paso,TX,United States,Southwest,31.7619,-106.485,Metro-Tier 3,55000,5.2,1.17
+50,Fort Worth,TX,United States,Southwest,32.7555,-97.3308,Metro-Tier 2,75000,3.9,1.0
+51,San Francisco,CA,United States,West,37.7749,-122.4194,Metro-Tier 1,128000,3.7,0.89
+52,Los Angeles,CA,United States,West,34.0522,-118.2437,Metro-Tier 1,84000,5.1,1.13
+53,Seattle,WA,United States,West,47.6062,-122.3321,Metro-Tier 1,109000,3.5,0.86
+54,Denver,CO,United States,West,39.7392,-104.9903,Metro-Tier 1,91000,3.4,0.89
+55,San Diego,CA,United States,West,32.7157,-117.1611,Metro-Tier 1,96000,3.9,0.94
+56,Portland,OR,United States,West,45.5152,-122.6784,Metro-Tier 2,83000,4.2,0.99
+57,Las Vegas,NV,United States,West,36.1699,-115.1398,Metro-Tier 2,67000,5.3,1.18
+58,Salt Lake City,UT,United States,West,40.7608,-111.891,Metro-Tier 2,82000,2.9,0.85
+59,Sacramento,CA,United States,West,38.5816,-121.4944,Metro-Tier 2,80000,4.5,1.03
+60,Boise,ID,United States,West,43.615,-116.2023,Metro-Tier 3,74000,3.2,0.9
