@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiskLens — Enterprise Banking Intelligence (Portfolio Showcase)</title>
+  <style>
+    :root { --navy:#0F172A; --blue:#2563EB; --teal:#0D9488; --amber:#D97706; --red:#DC2626; --bg:#F1F5F9; --card:#FFFFFF; --text:#1E293B; --muted:#64748B; --border:#E2E8F0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    header { background:linear-gradient(135deg,#0F172A 0%,#1E293B 100%); color:#fff; padding:48px 24px 40px; border-bottom:4px solid var(--teal); }
+    .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
+    .badge { display:inline-block; background:rgba(13,148,136,.2); color:#5EEAD4; border:1px solid var(--teal); padding:4px 12px; border-radius:999px; font-size:12px; font-weight:600; margin-bottom:14px; }
+    h1 { margin:0 0 10px; font-size:clamp(32px,5vw,48px); letter-spacing:-.5px; }
+    .sub { color:#CBD5E1; font-size:18px; max-width:780px; margin:0 0 22px; }
+    .notice { background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; border-radius:8px; padding:12px 16px; font-size:13px; margin:20px 0; }
+    .btns { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
+    .btn { display:inline-block; padding:10px 18px; border-radius:8px; font-weight:600; text-decoration:none; font-size:14px; }
+    .btn-primary { background:var(--blue); color:#fff; }
+    .btn-teal { background:var(--teal); color:#fff; }
+    .btn-ghost { background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.25); }
+    section { padding:36px 0; }
+    h2 { color:var(--navy); font-size:24px; margin:0 0 16px; border-left:4px solid var(--blue); padding-left:12px; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-top:4px solid var(--navy); border-radius:10px; padding:18px; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+    .kpi.teal { border-top-color:var(--teal); } .kpi.red { border-top-color:var(--red); } .kpi.amber { border-top-color:var(--amber); } .kpi.blue { border-top-color:var(--blue); }
+    .kpi .lbl { font-size:12px; text-transform:uppercase; color:var(--muted); font-weight:700; letter-spacing:.4px; }
+    .kpi .val { font-size:30px; font-weight:700; color:var(--navy); margin:6px 0 4px; }
+    .kpi .dtl { font-size:12.5px; color:var(--muted); }
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; box-shadow:0 2px 6px rgba(15,23,42,.06); }
+    .card img { width:100%; display:block; }
+    .card .cap { padding:12px 16px; font-size:13.5px; font-weight:600; color:var(--navy); }
+    .stack { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { background:#fff; border:1px solid var(--border); padding:6px 12px; border-radius:999px; font-size:13px; color:var(--navy); font-weight:600; }
+    table { width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; border:1px solid var(--border); font-size:14px; }
+    th, td { padding:11px 14px; text-align:left; border-bottom:1px solid var(--border); }
+    th { background:var(--navy); color:#fff; font-weight:600; }
+    footer { background:var(--navy); color:#94A3B8; padding:26px 24px; font-size:13px; margin-top:32px; }
+    footer a { color:#93C5FD; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badge">PORTFOLIO SHOWCASE &bull; SYNTHETIC_BENCHMARK_V1 (seed=42)</div>
+    <h1>RiskLens</h1>
+    <p class="sub">Enterprise Banking, Credit Risk &amp; Fraud Intelligence — built natively with <strong>Microsoft Power BI (PBIP/TMDL/PBIR)</strong>, PostgreSQL 18, SQL, Python, XGBoost &amp; exact TreeSHAP.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://github.com/Codewizard1312/RiskLens">View GitHub Repository</a>
+      <a class="btn btn-teal" href="https://github.com/Codewizard1312/RiskLens/tree/main/dashboards/powerbi">Native Power BI PBIP Files</a>
+      <a class="btn btn-ghost" href="https://github.com/Codewizard1312/RiskLens/raw/main/dashboards/excel/RiskLens_Executive_Workbook.xlsx">Download Excel Stress Simulator</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice">
+    <strong>Transparency Notice:</strong> This web page is a <em>static portfolio showcase</em> — <strong>not</strong> an interactive Power BI Service report. Live Power BI Service publishing requires an authenticated Pro/tenant workspace. All figures represent verified calculations on reproducible synthetic data (<code>seed=42</code>, 2023–2025) for educational decision-support only.
+  </div>
+
+  <section>
+    <h2>Verified Portfolio KPIs (2023–2025)</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Total Portfolio Value</div><div class="val">$3.83B</div><div class="dtl">47,036 booked loans &bull; 55,000 apps</div></div>
+      <div class="kpi blue"><div class="lbl">Outstanding Balance</div><div class="val">$3.18B</div><div class="dtl">EAD: $3.19B &bull; 60 branches</div></div>
+      <div class="kpi teal"><div class="lbl">Risk-Adjusted Profit</div><div class="val">$233.5M</div><div class="dtl">Interest income: $344.5M</div></div>
+      <div class="kpi red"><div class="lbl">Loan Default Rate</div><div class="val">6.88%</div><div class="dtl">NPL Ratio (Bal): 7.11% &bull; PAR 30+: 11.23%</div></div>
+      <div class="kpi amber"><div class="lbl">Expected Credit Loss</div><div class="val">$51.86M</div><div class="dtl">Severe Recession stress: $227.89M (+339%)</div></div>
+      <div class="kpi red"><div class="lbl">Confirmed Fraud Loss</div><div class="val">$13.31M</div><div class="dtl">1.73% rate (3,809 / 220,000 tx)</div></div>
+      <div class="kpi teal"><div class="lbl">Collection Efficiency</div><div class="val">96.97%</div><div class="dtl">Regular installments &bull; 105.62% incl. recoveries</div></div>
+      <div class="kpi blue"><div class="lbl">Semantic Model</div><div class="val">85 DAX</div><div class="dtl">33 tables &bull; 31 rels (0 ambiguous) &bull; 10 pages</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technology Stack</h2>
+    <div class="stack">
+      <span class="chip">Power BI Desktop (PBIP / TMDL / PBIR)</span>
+      <span class="chip">DAX (85 Measures)</span>
+      <span class="chip">Power Query M</span>
+      <span class="chip">PostgreSQL 18 DDL</span>
+      <span class="chip">35 SQL Business Queries</span>
+      <span class="chip">Python 3.14 &bull; Pandas &bull; SciPy</span>
+      <span class="chip">XGBoost &bull; Exact TreeSHAP</span>
+      <span class="chip">Platt Calibration</span>
+      <span class="chip">Excel Stress Simulator</span>
+      <span class="chip">Tableau TWB Starter</span>
+      <span class="chip">GitHub Actions CI</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>2025 Chronological Holdout ML Results</h2>
+    <table>
+      <thead><tr><th>Task</th><th>Champion Model</th><th>ROC-AUC</th><th>PR-AUC</th><th>Precision</th><th>Recall</th><th>Brier Score</th></tr></thead>
+      <tbody>
+        <tr><td>Credit Default</td><td>Logistic Regression (Balanced)</td><td><strong>0.7694</strong></td><td>0.1586</td><td>0.1475</td><td>0.5077</td><td>0.2038</td></tr>
+        <tr><td>Credit Default</td><td>XGBoost (Platt Calibrated)</td><td>0.7630</td><td>0.1534</td><td>0.1601</td><td>0.4309</td><td><strong>0.0483</strong> (-73.5%)</td></tr>
+        <tr><td>Fraud Detection</td><td>XGBoost (Imbalanced)</td><td><strong>0.9947</strong></td><td><strong>0.8864</strong></td><td>0.8192</td><td>0.8008</td><td>0.0224</td></tr>
+        <tr><td>Fraud Detection</td><td>Isolation Forest (Unsupervised)</td><td>0.9398</td><td>0.4605</td><td>0.4635</td><td>0.4944</td><td>0.0293</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Analytical Visual Gallery (Python Exports from Verified Pipeline)</h2>
+    <div class="gallery">
+      <div class="card"><img src="https://raw.githubusercontent.com/Codewizard1312/RiskLens/main/screenshots/01_executive_kpi_summary.png" alt="Executive KPI Snapshot" /><div class="cap">Executive Banking KPI Snapshot</div></div>
+      <div class="card"><img src="https://raw.githubusercontent.com/Codewizard1312/RiskLens/main/screenshots/08_system_architecture_and_erd.png" alt="System Architecture" /><div class="cap">End-to-End Enterprise Architecture</div></div>
+      <div class="card"><img src="https://raw.githubusercontent.com/Codewizard1312/RiskLens/main/screenshots/04_ml_roc_pr_calibration.png" alt="ML ROC PR Calibration" /><div class="cap">ML ROC, Precision-Recall &amp; Platt Calibration</div></div>
+      <div class="card"><img src="https://raw.githubusercontent.com/Codewizard1312/RiskLens/main/screenshots/05_shap_feature_importance.png" alt="TreeSHAP Feature Importance" /><div class="cap">Exact TreeSHAP Global Feature Importance</div></div>
+      <div class="card"><img src="https://raw.githubusercontent.com/Codewizard1312/RiskLens/main/screenshots/03_delinquency_and_vintage.png" alt="Delinquency and Vintage" /><div class="cap">Delinquency Ageing &amp; Vintage Cohorts</div></div>
+      <div class="card"><img src="https://raw.githubusercontent.com/Codewizard1312/RiskLens/main/screenshots/06_ecl_loss_forecast.png" alt="ECL 2026 Forecast" /><div class="cap">Monthly ECL &amp; 2026 Forecast (95% CI)</div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    RiskLens Portfolio Showcase &bull; MIT License &bull; Built by Ayush Bhushan &bull; <a href="https://github.com/Codewizard1312/RiskLens">github.com/Codewizard1312/RiskLens</a>
+  </div>
+</footer>
+</body>
+</html>
